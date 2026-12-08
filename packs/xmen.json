@@ -1,0 +1,348 @@
+{
+    "$schema":  "./schema.json",
+    "id":  "xmen",
+    "name":  "X-Men Universe",
+    "version":  1,
+    "nodes":  [
+                  {
+                      "key":  "x-men",
+                      "tmdb":  36657,
+                      "type":  "movie",
+                      "title":  "X-Men",
+                      "year":  2000,
+                      "group":  "Original Trilogy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Wolverine",
+                                             "actor":  "Hugh Jackman"
+                                         },
+                                         {
+                                             "name":  "Professor X",
+                                             "actor":  "Patrick Stewart"
+                                         },
+                                         {
+                                             "name":  "Magneto",
+                                             "actor":  "Ian McKellen"
+                                         },
+                                         {
+                                             "name":  "Cyclops",
+                                             "actor":  "James Marsden"
+                                         },
+                                         {
+                                             "name":  "Jean Grey",
+                                             "actor":  "Famke Janssen"
+                                         },
+                                         {
+                                             "name":  "Storm",
+                                             "actor":  "Halle Berry"
+                                         },
+                                         {
+                                             "name":  "Rogue",
+                                             "actor":  "Anna Paquin"
+                                         },
+                                         {
+                                             "name":  "Mystique",
+                                             "actor":  "Rebecca Romijn"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "x2",
+                      "tmdb":  36658,
+                      "type":  "movie",
+                      "title":  "X2",
+                      "year":  2003,
+                      "group":  "Original Trilogy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Nightcrawler",
+                                             "actor":  "Alan Cumming"
+                                         },
+                                         {
+                                             "name":  "William Stryker",
+                                             "actor":  "Brian Cox"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "last-stand",
+                      "tmdb":  36668,
+                      "type":  "movie",
+                      "title":  "X-Men: The Last Stand",
+                      "year":  2006,
+                      "group":  "Original Trilogy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Beast",
+                                             "actor":  "Kelsey Grammer"
+                                         },
+                                         {
+                                             "name":  "Angel",
+                                             "actor":  "Ben Foster"
+                                         },
+                                         {
+                                             "name":  "Juggernaut",
+                                             "actor":  "Vinnie Jones"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "origins",
+                      "tmdb":  2080,
+                      "type":  "movie",
+                      "title":  "X-Men Origins: Wolverine",
+                      "year":  2009,
+                      "group":  "Wolverine",
+                      "introduces":  [
+                                         {
+                                             "name":  "Gambit",
+                                             "actor":  "Taylor Kitsch"
+                                         },
+                                         {
+                                             "name":  "Deadpool",
+                                             "actor":  "Ryan Reynolds"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "first-class",
+                      "tmdb":  49538,
+                      "type":  "movie",
+                      "title":  "X-Men: First Class",
+                      "year":  2011,
+                      "group":  "Prequel Timeline",
+                      "introduces":  [
+                                         {
+                                             "name":  "Sebastian Shaw",
+                                             "actor":  "Kevin Bacon"
+                                         },
+                                         {
+                                             "name":  "Emma Frost",
+                                             "actor":  "January Jones"
+                                         },
+                                         {
+                                             "name":  "Havok",
+                                             "actor":  "Lucas Till"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "the-wolverine",
+                      "tmdb":  76170,
+                      "type":  "movie",
+                      "title":  "The Wolverine",
+                      "year":  2013,
+                      "group":  "Wolverine",
+                      "introduces":  [
+                                         {
+                                             "name":  "Yukio",
+                                             "actor":  "Rila Fukushima"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "days-of-future-past",
+                      "tmdb":  127585,
+                      "type":  "movie",
+                      "title":  "X-Men: Days of Future Past",
+                      "year":  2014,
+                      "group":  "Prequel Timeline",
+                      "introduces":  [
+                                         {
+                                             "name":  "Quicksilver",
+                                             "actor":  "Evan Peters"
+                                         },
+                                         {
+                                             "name":  "Blink",
+                                             "actor":  "Fan Bingbing"
+                                         },
+                                         {
+                                             "name":  "Bishop",
+                                             "actor":  "Omar Sy"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "deadpool",
+                      "tmdb":  293660,
+                      "type":  "movie",
+                      "title":  "Deadpool",
+                      "year":  2016,
+                      "group":  "Deadpool",
+                      "introduces":  [
+                                         {
+                                             "name":  "Vanessa",
+                                             "actor":  "Morena Baccarin"
+                                         },
+                                         {
+                                             "name":  "Negasonic Teenage Warhead",
+                                             "actor":  "Brianna Hildebrand"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "apocalypse",
+                      "tmdb":  246655,
+                      "type":  "movie",
+                      "title":  "X-Men: Apocalypse",
+                      "year":  2016,
+                      "group":  "Prequel Timeline",
+                      "introduces":  [
+                                         {
+                                             "name":  "Apocalypse",
+                                             "actor":  "Oscar Isaac"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "logan",
+                      "tmdb":  263115,
+                      "type":  "movie",
+                      "title":  "Logan",
+                      "year":  2017,
+                      "group":  "Wolverine",
+                      "introduces":  [
+                                         {
+                                             "name":  "X-23",
+                                             "actor":  "Dafne Keen"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "deadpool-2",
+                      "tmdb":  383498,
+                      "type":  "movie",
+                      "title":  "Deadpool 2",
+                      "year":  2018,
+                      "group":  "Deadpool",
+                      "introduces":  [
+                                         {
+                                             "name":  "Cable",
+                                             "actor":  "Josh Brolin"
+                                         },
+                                         {
+                                             "name":  "Domino",
+                                             "actor":  "Zazie Beetz"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "dark-phoenix",
+                      "tmdb":  320288,
+                      "type":  "movie",
+                      "title":  "Dark Phoenix",
+                      "year":  2019,
+                      "group":  "Prequel Timeline",
+                      "introduces":  [
+                                         {
+                                             "name":  "Vuk",
+                                             "actor":  "Jessica Chastain"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "deadpool-wolverine",
+                      "tmdb":  533535,
+                      "type":  "movie",
+                      "title":  "Deadpool \u0026 Wolverine",
+                      "year":  2024,
+                      "group":  "Deadpool",
+                      "introduces":  [
+                                         {
+                                             "name":  "Cassandra Nova",
+                                             "actor":  "Emma Corrin"
+                                         }
+                                     ]
+                  }
+              ],
+    "routes":  {
+                   "release":  {
+                                   "name":  "Release Order",
+                                   "description":  "All films in theatrical release order.",
+                                   "keys":  [
+                                                "x-men",
+                                                "x2",
+                                                "last-stand",
+                                                "origins",
+                                                "first-class",
+                                                "the-wolverine",
+                                                "days-of-future-past",
+                                                "deadpool",
+                                                "apocalypse",
+                                                "logan",
+                                                "deadpool-2",
+                                                "dark-phoenix",
+                                                "deadpool-wolverine"
+                                            ]
+                               },
+                   "chronological":  {
+                                         "name":  "Timeline Order",
+                                         "description":  "Approximate viewing order across branching timelines.",
+                                         "keys":  [
+                                                      "first-class",
+                                                      "origins",
+                                                      "x-men",
+                                                      "x2",
+                                                      "last-stand",
+                                                      "the-wolverine",
+                                                      "days-of-future-past",
+                                                      "apocalypse",
+                                                      "dark-phoenix",
+                                                      "deadpool",
+                                                      "deadpool-2",
+                                                      "logan",
+                                                      "deadpool-wolverine"
+                                                  ]
+                                     },
+                   "wolverine":  {
+                                     "name":  "Wolverine Saga",
+                                     "description":  "Wolverine-focused films and major team appearances.",
+                                     "keys":  [
+                                                  "origins",
+                                                  "x-men",
+                                                  "x2",
+                                                  "last-stand",
+                                                  "the-wolverine",
+                                                  "days-of-future-past",
+                                                  "logan",
+                                                  "deadpool-wolverine"
+                                              ]
+                                 },
+                   "deadpool":  {
+                                    "name":  "Deadpool Trilogy",
+                                    "description":  "The three solo and crossover films.",
+                                    "keys":  [
+                                                 "deadpool",
+                                                 "deadpool-2",
+                                                 "deadpool-wolverine"
+                                             ]
+                                },
+                   "essentials":  {
+                                      "name":  "Road to Doomsday",
+                                      "description":  "Suggested preparation, not an official required list.",
+                                      "keys":  [
+                                                   "x-men",
+                                                   "x2",
+                                                   "last-stand",
+                                                   "first-class",
+                                                   "days-of-future-past",
+                                                   "logan",
+                                                   "deadpool-wolverine"
+                                               ]
+                                  }
+               },
+    "finale":  {
+                   "title":  "Avengers: Doomsday",
+                   "tmdb":  1003596,
+                   "type":  "movie",
+                   "releaseDate":  "2026-12-18",
+                   "backdrop":  "YFQKidKvY63lgYI2GQNGC3QTvz.jpg",
+                   "introduces":  [
+                                      {
+                                          "name":  "Doctor Doom",
+                                          "actor":  "Robert Downey Jr.",
+                                          "image":  "i4KbnnO2trctVL0e1XAAGT0cqc7.jpg"
+                                      }
+                                  ]
+               }
+}

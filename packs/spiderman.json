@@ -1,0 +1,301 @@
+{
+    "$schema":  "./schema.json",
+    "id":  "spiderman",
+    "name":  "Spider-Man Universe",
+    "version":  1,
+    "nodes":  [
+                  {
+                      "key":  "spider-man-2002",
+                      "tmdb":  557,
+                      "type":  "movie",
+                      "title":  "Spider-Man",
+                      "year":  2002,
+                      "group":  "The Raimi Trilogy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Spider-Man (Raimi)",
+                                             "actor":  "Tobey Maguire"
+                                         },
+                                         {
+                                             "name":  "Green Goblin",
+                                             "actor":  "Willem Dafoe"
+                                         },
+                                         {
+                                             "name":  "Mary Jane Watson",
+                                             "actor":  "Kirsten Dunst"
+                                         },
+                                         {
+                                             "name":  "Harry Osborn",
+                                             "actor":  "James Franco"
+                                         },
+                                         {
+                                             "name":  "Aunt May",
+                                             "actor":  "Rosemary Harris"
+                                         },
+                                         {
+                                             "name":  "Uncle Ben",
+                                             "actor":  "Cliff Robertson"
+                                         },
+                                         {
+                                             "name":  "J. Jonah Jameson",
+                                             "actor":  "J.K. Simmons"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "spider-man-2",
+                      "tmdb":  558,
+                      "type":  "movie",
+                      "title":  "Spider-Man 2",
+                      "year":  2004,
+                      "group":  "The Raimi Trilogy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Doctor Octopus",
+                                             "actor":  "Alfred Molina"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "spider-man-3",
+                      "tmdb":  559,
+                      "type":  "movie",
+                      "title":  "Spider-Man 3",
+                      "year":  2007,
+                      "group":  "The Raimi Trilogy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Sandman",
+                                             "actor":  "Thomas Haden Church"
+                                         },
+                                         {
+                                             "name":  "Venom",
+                                             "actor":  "Topher Grace"
+                                         },
+                                         {
+                                             "name":  "Gwen Stacy",
+                                             "actor":  "Bryce Dallas Howard"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "amazing-spider-man",
+                      "tmdb":  1930,
+                      "type":  "movie",
+                      "title":  "The Amazing Spider-Man",
+                      "year":  2012,
+                      "group":  "The Webb Duology",
+                      "introduces":  [
+                                         {
+                                             "name":  "Spider-Man (Webb)",
+                                             "actor":  "Andrew Garfield"
+                                         },
+                                         {
+                                             "name":  "Gwen Stacy (Webb)",
+                                             "actor":  "Emma Stone"
+                                         },
+                                         {
+                                             "name":  "The Lizard",
+                                             "actor":  "Rhys Ifans"
+                                         },
+                                         {
+                                             "name":  "Aunt May (Webb)",
+                                             "actor":  "Sally Field"
+                                         },
+                                         {
+                                             "name":  "Uncle Ben (Webb)",
+                                             "actor":  "Martin Sheen"
+                                         },
+                                         {
+                                             "name":  "Captain Stacy",
+                                             "actor":  "Denis Leary"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "amazing-spider-man-2",
+                      "tmdb":  102382,
+                      "type":  "movie",
+                      "title":  "The Amazing Spider-Man 2",
+                      "year":  2014,
+                      "group":  "The Webb Duology",
+                      "introduces":  [
+                                         {
+                                             "name":  "Electro",
+                                             "actor":  "Jamie Foxx"
+                                         },
+                                         {
+                                             "name":  "Green Goblin (Webb)",
+                                             "actor":  "Dane DeHaan"
+                                         },
+                                         {
+                                             "name":  "Rhino",
+                                             "actor":  "Paul Giamatti"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "into-the-spider-verse",
+                      "tmdb":  324857,
+                      "type":  "movie",
+                      "title":  "Spider-Man: Into the Spider-Verse",
+                      "year":  2018,
+                      "group":  "The Spider-Verse Saga",
+                      "introduces":  [
+                                         {
+                                             "name":  "Miles Morales",
+                                             "actor":  "Shameik Moore"
+                                         },
+                                         {
+                                             "name":  "Peter B. Parker",
+                                             "actor":  "Jake Johnson"
+                                         },
+                                         {
+                                             "name":  "Spider-Gwen",
+                                             "actor":  "Hailee Steinfeld"
+                                         },
+                                         {
+                                             "name":  "Spider-Man Noir",
+                                             "actor":  "Nicolas Cage"
+                                         },
+                                         {
+                                             "name":  "Peni Parker",
+                                             "actor":  "Kimiko Glenn"
+                                         },
+                                         {
+                                             "name":  "Spider-Ham",
+                                             "actor":  "John Mulaney"
+                                         },
+                                         {
+                                             "name":  "Kingpin",
+                                             "actor":  "Liev Schreiber"
+                                         },
+                                         {
+                                             "name":  "Prowler",
+                                             "actor":  "Mahershala Ali"
+                                         },
+                                         {
+                                             "name":  "Olivia Octavius",
+                                             "actor":  "Kathryn Hahn"
+                                         },
+                                         {
+                                             "name":  "Spider-Man 2099",
+                                             "actor":  "Oscar Isaac"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "across-the-spider-verse",
+                      "tmdb":  569094,
+                      "type":  "movie",
+                      "title":  "Spider-Man: Across the Spider-Verse",
+                      "year":  2023,
+                      "group":  "The Spider-Verse Saga",
+                      "introduces":  [
+                                         {
+                                             "name":  "Spider-Punk",
+                                             "actor":  "Daniel Kaluuya"
+                                         },
+                                         {
+                                             "name":  "Spider-Man India",
+                                             "actor":  "Karan Soni"
+                                         },
+                                         {
+                                             "name":  "Spider-Woman",
+                                             "actor":  "Issa Rae"
+                                         },
+                                         {
+                                             "name":  "The Spot",
+                                             "actor":  "Jason Schwartzman"
+                                         },
+                                         {
+                                             "name":  "Scarlet Spider",
+                                             "actor":  "Andy Samberg"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "no-way-home",
+                      "tmdb":  634649,
+                      "type":  "movie",
+                      "title":  "Spider-Man: No Way Home",
+                      "year":  2021,
+                      "group":  "Worlds Collide",
+                      "introduces":  [
+                                         {
+                                             "name":  "Spider-Man (MCU)",
+                                             "actor":  "Tom Holland"
+                                         }
+                                     ]
+                  }
+              ],
+    "routes":  {
+                   "release":  {
+                                   "name":  "Release Order",
+                                   "description":  "Live-action sagas followed by the animated Spider-Verse.",
+                                   "keys":  [
+                                                "spider-man-2002",
+                                                "spider-man-2",
+                                                "spider-man-3",
+                                                "amazing-spider-man",
+                                                "amazing-spider-man-2",
+                                                "no-way-home",
+                                                "into-the-spider-verse",
+                                                "across-the-spider-verse"
+                                            ]
+                               },
+                   "raimi":  {
+                                 "name":  "Raimi Trilogy",
+                                 "description":  "Tobey Maguire\u0027s Spider-Man saga.",
+                                 "keys":  [
+                                              "spider-man-2002",
+                                              "spider-man-2",
+                                              "spider-man-3"
+                                          ]
+                             },
+                   "webb":  {
+                                "name":  "Webb Duology",
+                                "description":  "Andrew Garfield\u0027s Spider-Man saga.",
+                                "keys":  [
+                                             "amazing-spider-man",
+                                             "amazing-spider-man-2"
+                                         ]
+                            },
+                   "spiderverse":  {
+                                       "name":  "Spider-Verse",
+                                       "description":  "Miles Morales and the animated Spider-Verse saga.",
+                                       "keys":  [
+                                                    "into-the-spider-verse",
+                                                    "across-the-spider-verse"
+                                                ]
+                                   },
+                   "saga":  {
+                                "name":  "Multiverse Saga",
+                                "description":  "The live-action sagas, their crossover and the animated Spider-Verse.",
+                                "keys":  [
+                                             "spider-man-2002",
+                                             "spider-man-2",
+                                             "spider-man-3",
+                                             "amazing-spider-man",
+                                             "amazing-spider-man-2",
+                                             "no-way-home",
+                                             "into-the-spider-verse",
+                                             "across-the-spider-verse"
+                                         ]
+                            }
+               },
+    "finale":  {
+                   "title":  "Avengers: Doomsday",
+                   "tmdb":  1003596,
+                   "type":  "movie",
+                   "releaseDate":  "2026-12-18",
+                   "backdrop":  "YFQKidKvY63lgYI2GQNGC3QTvz.jpg",
+                   "introduces":  [
+                                      {
+                                          "name":  "Doctor Doom",
+                                          "actor":  "Robert Downey Jr.",
+                                          "image":  "i4KbnnO2trctVL0e1XAAGT0cqc7.jpg"
+                                      }
+                                  ]
+               }
+}
