@@ -10,6 +10,9 @@
   <a href="https://github.com/Hammad-0824/jellyfin-doomsday-marvel-only/releases">
     <img src="https://img.shields.io/github/downloads/Hammad-0824/jellyfin-doomsday-marvel-only/total?style=for-the-badge" alt="Downloads">
   </a>
+  <a href="https://github.com/tjklint/jellyfin-doomsday">
+    <img src="https://img.shields.io/badge/Based%20on-Original%20Doomsday-238636?style=for-the-badge&logo=github" alt="Original Project">
+  </a>
 </p>
 
 A Marvel-exclusive edition of the Doomsday plugin for Jellyfin, bringing the Marvel Cinematic Universe, X-Men Universe and Spider-Man Universe together in an interactive cinematic roadmap.
