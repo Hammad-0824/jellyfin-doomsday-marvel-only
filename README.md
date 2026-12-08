@@ -1,144 +1,185 @@
-# DOOMSDAY — MARVEL EDITION
+﻿# DOOMSDAY — MARVEL EDITION
 
 **Three Marvel universes. One epic journey. The road to Avengers: Doomsday.**
 
-![Jellyfin](https://img.shields.io/badge/Jellyfin-12.4%2B-00a4dc?style=for-the-badge&logo=jellyfin)
-
-![.NET](https://img.shields.io/badge/.NET-10-512bd4?style=for-the-badge&logo=dotnet)
-
-![Svelte](https://img.shields.io/badge/Svelte-5-ff3e00?style=for-the-badge&logo=svelte)
-
-![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)
-
-[![Downloads](https://img.shields.io/github/downloads/Hammad-0824/jellyfin-doomsday-marvel-only/total?style=for-the-badge)](https://github.com/Hammad-0824/jellyfin-doomsday-marvel-only/releases)
+<p align="center">
+  <img src="https://img.shields.io/badge/Jellyfin-12.4%2B-00a4dc?style=for-the-badge&logo=jellyfin" alt="Jellyfin">
+  <img src="https://img.shields.io/badge/.NET-10-512bd4?style=for-the-badge&logo=dotnet" alt=".NET">
+  <img src="https://img.shields.io/badge/Svelte-5-ff3e00?style=for-the-badge&logo=svelte" alt="Svelte">
+  <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge" alt="License">
+  <a href="https://github.com/Hammad-0824/jellyfin-doomsday-marvel-only/releases">
+    <img src="https://img.shields.io/github/downloads/Hammad-0824/jellyfin-doomsday-marvel-only/total?style=for-the-badge" alt="Downloads">
+  </a>
+</p>
 
 A Marvel-exclusive edition of the Doomsday plugin for Jellyfin, bringing the Marvel Cinematic Universe, X-Men Universe and Spider-Man Universe together in an interactive cinematic roadmap.
+
+<p align="center">
+  <img src="docs/media/demo.gif" width="100%" alt="Doomsday Marvel Edition demonstration">
+</p>
+
+---
 
 ## Features
 
 - Three dedicated Marvel universes.
-
 - 78 curated movie and television entries.
-
 - 13 unique viewing routes.
-
 - Interactive cinematic watch maps.
-
 - Character introductions and actor portraits.
-
 - Automatic watch-progress tracking through Jellyfin.
-
 - Locked posters for titles missing from your library.
-
 - Native Jellyfin playlist creation.
-
 - A dedicated Spider-Man: No Way Home multiverse crossover milestone featuring all three live-action Spider-Men.
-
 - A live countdown to Avengers: Doomsday.
-
 - Optional native Jellyfin header and side-menu integration.
 
-## Universes and viewing routes
+## Choose Your Universe
+
+Explore three interconnected Marvel universes, each featuring its own curated viewing paths, cinematic presentation and character introductions.
+
+<p align="center">
+  <img src="docs/media/universes-and-countdown.png" width="100%" alt="Universe selection and countdown">
+</p>
+
+## Universes and Viewing Routes
 
 | Universe | Entries | Routes |
-
 |---|---:|---|
-
 | Marvel Cinematic Universe | 57 | Release, Chronological, Essentials |
-
 | X-Men Universe | 13 | Release, Chronological, Wolverine, Deadpool, Essentials |
-
 | Spider-Man Universe | 8 | Release, Raimi, Webb, Spider-Verse, Complete Saga |
-
 | **Total** | **78** | **13 routes** |
 
 The viewing paths are intentionally curated to deliver a cohesive cinematic experience rather than strictly following release dates.
 
 All three universes lead towards Avengers: Doomsday.
 
+## Desktop Experience
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <b>Marvel Cinematic Universe</b>
+      <img src="docs/media/mcu.png" width="100%" alt="MCU viewing routes">
+    </td>
+    <td align="center" width="50%">
+      <b>X-Men Universe</b>
+      <img src="docs/media/xmen.png" width="100%" alt="X-Men viewing routes">
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <b>Spider-Man Universe</b>
+      <img src="docs/media/spiderman.png" width="100%" alt="Spider-Man viewing routes">
+    </td>
+    <td align="center" width="50%">
+      <b>No Way Home — Multiverse Milestone</b>
+      <img src="docs/media/milestone.png" width="100%" alt="No Way Home crossover milestone">
+    </td>
+  </tr>
+</table>
+
+## The Road to Avengers: Doomsday
+
+Three universes. Different journeys. One destination.
+
+Experience the cinematic finale and prepare for Avengers: Doomsday with a live countdown.
+
+<p align="center">
+  <img src="docs/media/finale.png" width="100%" alt="Avengers Doomsday finale">
+</p>
+
+## Mobile Experience
+
+The cinematic roadmap is also accessible on mobile devices, allowing you to explore viewing routes and track your progress on the go.
+
+<p align="center">
+  <img src="docs/media/countdown-mobile.jpg" width="19%" alt="Mobile countdown">
+  <img src="docs/media/mcu-mobile.jpg" width="19%" alt="Mobile MCU">
+  <img src="docs/media/xmen-mobile.jpg" width="19%" alt="Mobile X-Men">
+  <img src="docs/media/spiderman-mobile.jpg" width="19%" alt="Mobile Spider-Man">
+  <img src="docs/media/finale-mobile.jpg" width="19%" alt="Mobile finale">
+</p>
+
+---
+
 ## Installation
 
 Requires Jellyfin 12.4.0 or a compatible later version.
 
-### Plugin repository
+> [!IMPORTANT]
+> Marvel Edition is an alternative to the original Doomsday plugin. Uninstall the original before installing Marvel Edition, as both currently share API endpoints and integration components.
+
+### Plugin Repository (Recommended)
 
 1. Open your Jellyfin Dashboard.
-
-2. Navigate to Plugins → Repositories.
-
-3. Add a new repository named Doomsday: Marvel Edition.
-
+2. Navigate to **Plugins → Repositories**.
+3. Add a new repository named **Doomsday: Marvel Edition**.
 4. Enter the following repository URL:
 
 ```
-
 https://raw.githubusercontent.com/Hammad-0824/jellyfin-doomsday-marvel-only/gh-pages/manifest.json
-
 ```
 
 5. Open the plugin catalogue.
-
-6. Install Doomsday: Marvel Edition.
-
+6. Install **Doomsday: Marvel Edition**.
 7. Restart Jellyfin.
 
-### Manual installation
+### Manual Installation
 
 Download the latest ZIP from the [Releases](https://github.com/Hammad-0824/jellyfin-doomsday-marvel-only/releases) page.
 
 Extract the DLL into a dedicated plugin directory and restart Jellyfin.
-
-**Important:** This edition is an alternative to the original Doomsday plugin. Uninstall the original before installing Marvel Edition, as both currently share API endpoints and integration components.
 
 ## Usage
 
 Open the following address on your Jellyfin server:
 
 ```
-
 https://YOUR-JELLYFIN-SERVER/Doomsday/
-
 ```
 
 Choose your universe, select a viewing route and begin your journey.
 
+### Optional Jellyfin Integrations
+
 For a more integrated experience, optionally install:
 
-- [File Transformation](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) — adds the Doomsday button to Jellyfin's header.
+| Plugin | Function |
+|---|---|
+| [File Transformation](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) | Adds the Doomsday button to Jellyfin's header. |
+| [Plugin Pages](https://github.com/IAmParadox27/jellyfin-plugin-pages) | Enables the embedded experience and side-menu integration. |
 
-- [Plugin Pages](https://github.com/IAmParadox27/jellyfin-plugin-pages) — enables the embedded experience and side-menu integration.
+These plugins are optional. The standalone Doomsday interface works without them.
 
-## Building from source
+## Building from Source
 
-Requirements:
+### Requirements
 
 - Node.js 22 or newer, compatible with the project's dependencies
-
 - .NET 10 SDK
-
 - Git
 
 ```bash
-
 git clone https://github.com/Hammad-0824/jellyfin-doomsday-marvel-only.git
-
 cd jellyfin-doomsday-marvel-only
 
 cd web
-
 npm ci
-
 npm run check
-
 npm run build
-
 cd ..
 
 dotnet build -c Release
-
 dotnet test -c Release
-
 ```
+
+## Feedback and Contributions
+
+Found a bug, have a suggestion or want to contribute?
+
+Visit the [GitHub Issues](https://github.com/Hammad-0824/jellyfin-doomsday-marvel-only/issues) page.
 
 ## Credits
 
@@ -159,3 +200,11 @@ All respective characters, films, trademarks and artwork belong to their respect
 ## License
 
 This project is distributed under the [GNU General Public License v3.0](LICENSE), retaining the license of the original Doomsday project.
+
+---
+
+<p align="center">
+  <b>Three universes. One destination.</b>
+  <br>
+  The road to Avengers: Doomsday.
+</p>
