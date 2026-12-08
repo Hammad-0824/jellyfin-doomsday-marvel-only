@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "guid": "925e994d-320a-4faa-a11a-6f371547a7ed",
+    "name": "Doomsday: Marvel Edition",
+    "owner": "Hammad-0824",
+    "category": "General",
+    "versions": [
+      {
+        "version": "1.0.0.0",
+        "changelog": "# Doomsday: Marvel Edition v1.0.0\n\nThe first independent release of Doomsday: Marvel Edition.\n\n## Highlights\n\n- Marvel Cinematic Universe \u2014 57 entries and 3 viewing routes.\n\n- X-Men Universe \u2014 13 entries and 5 viewing routes.\n\n- Spider-Man Universe \u2014 8 entries and 5 viewing routes.\n\n- Dedicated universe selection.\n\n- Spider-Man: No Way Home multiverse crossover milestone.\n\n- Expanded character introductions.\n\n- Live Avengers: Doomsday countdown.\n\n- Native Jellyfin playlists and watch-progress tracking.\n\n- Optional Jellyfin header and side-menu integration.\n\n## Compatibility\n\nBuilt against Jellyfin 12.4.0 using .NET 10.\n\n## Testing\n\n- All 38 automated tests passed locally.\n\n- Zero Svelte errors or warnings.\n\n- Successful production frontend and backend builds.\n\n## Installation\n\nAdd the following repository URL in Jellyfin's plugin repository settings:\n\nhttps://raw.githubusercontent.com/Hammad-0824/jellyfin-doomsday-marvel-only/gh-pages/manifest.json\n\nUninstall the original Doomsday plugin before installing Marvel Edition.\n\n## Credits\n\nBased on the original Jellyfin Doomsday project by tjklint.\n\nMarvel Edition is independently maintained by Hammad Ali and distributed under GPL-3.0.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/Hammad-0824/jellyfin-doomsday-marvel-only/releases/download/v1.0.0/doomsday_marvel_1.0.0.0.zip",
+        "checksum": "67457fdaedbc2f712328a2a487b39d1c",
+        "timestamp": "2026-12-08T08:39:44Z"
+      }
+    ],
+    "description": "Explore the MCU, X-Men and Spider-Man universes through curated watch paths, character introductions, native playlists and a countdown to Avengers: Doomsday.",
+    "overview": "Three Marvel universes, 78 entries and 13 curated viewing routes. Track your progress and experience the road to Avengers: Doomsday.",
+    "imageUrl": "https://raw.githubusercontent.com/Hammad-0824/jellyfin-doomsday-marvel-only/main/docs/media/plugin-card.jpg"
+  }
+]
