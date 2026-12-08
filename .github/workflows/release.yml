@@ -69,7 +69,8 @@ jobs:
         run: |
           url="https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/doomsday_marvel_$VERSION.zip"
           notes=$(gh release view "$TAG" --json body -q .body | head -c 2000)
-          git fetch origin gh-pages && git worktree add pages origin/gh-pages || { git worktree add --orphan -b gh-pages pages; }
+          git fetch origin gh-pages:refs/remotes/origin/gh-pages
+          git worktree add --detach pages refs/remotes/origin/gh-pages
           python3 scripts/update_manifest.py pages/manifest.json "$VERSION" "$url" "doomsday_marvel_$VERSION.zip" "$notes"
           cd pages
           git config user.name "github-actions[bot]"
