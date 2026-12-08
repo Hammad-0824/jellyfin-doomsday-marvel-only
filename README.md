@@ -1,4 +1,4 @@
-﻿# DOOMSDAY — MARVEL EDITION
+# DOOMSDAY — MARVEL EDITION
 
 **Three Marvel universes. One epic journey. The road to Avengers: Doomsday.**
 
@@ -15,12 +15,37 @@
   </a>
 </p>
 
+---
+
+## Acknowledgement — The Original Creator
+
+> [!IMPORTANT]
+> **Before anything else, full credit goes to [tjklint](https://github.com/tjklint), the original creator of [Jellyfin Doomsday](https://github.com/tjklint/jellyfin-doomsday).**
+>
+> This project is an independently maintained expansion of his original work, not a creation built from scratch. The core plugin architecture, cinematic roadmap, visual identity, Jellyfin integration and original MCU experience are the result of his work and creativity.
+>
+> Marvel Edition exists to expand upon that foundation with dedicated X-Men and Spider-Man experiences, additional viewing routes and multiverse milestones.
+>
+> **Without his original work, this edition would not have been possible.**
+>
+> If you enjoy Marvel Edition, please consider giving the original repository a star and supporting its creator. His work deserves the recognition.
+
+<p align="center">
+  <a href="https://github.com/tjklint/jellyfin-doomsday">
+    <img src="https://img.shields.io/badge/Star%20the-Original%20Project-238636?style=for-the-badge&logo=github" alt="Star the Original Project">
+  </a>
+  <a href="https://github.com/sponsors/tjklint">
+    <img src="https://img.shields.io/badge/Support%20the-Original%20Creator-ea4aaa?style=for-the-badge&logo=githubsponsors" alt="Support the Original Creator">
+  </a>
+</p>
+
+---
+
 A Marvel-exclusive edition of the Doomsday plugin for Jellyfin, bringing the Marvel Cinematic Universe, X-Men Universe and Spider-Man Universe together in an interactive cinematic roadmap.
 
 <p align="center">
   <img src="docs/media/demo.gif" width="100%" alt="Doomsday Marvel Edition demonstration">
 </p>
-
 ---
 
 ## Features
