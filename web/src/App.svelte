@@ -691,15 +691,14 @@ async function pickPack(id: string) {
     overflow: hidden;
   }
   .brandbar {
-    position: absolute;
-    z-index: 3;
-    top: 0;
-    left: 0;
-    right: 0;
+    position: relative;
+    z-index: 6;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: max(16px, env(safe-area-inset-top)) max(20px, 4vw) 0;
+    gap: 12px;
+    padding: 16px max(20px, 4vw) 12px;
+    box-sizing: border-box;
   }
   .brand {
     font-family: var(--display);
