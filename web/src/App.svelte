@@ -18,6 +18,7 @@
   } from './lib/preferences';
   import { effectiveExclusions } from './lib/collections';
   import BackToTop from './lib/BackToTop.svelte';
+  import MultiverseNavigation from './lib/MultiverseNavigation.svelte';
   import { readExclusions, saveExclusions, readCountdown, saveCountdown } from './lib/preferences';
   import Ticker from './lib/Ticker.svelte';
   import Chapter from './lib/Chapter.svelte';
@@ -670,104 +671,21 @@ async function pickPack(id: string) {
       <p class="loading">Loading your path</p>
     </section>
   {:else}
-    <nav class="brandbar" class:embedded-nav={embedded} aria-label="Doomsday navigation">
-        <div class="brand-navigation">
-          <a
-            class="jellyfin-home"
-            href={jellyfinHomeUrl()}
-            title="Return to Jellyfin homepage"
-            aria-label="Return to Jellyfin homepage"
-          >
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M19 12H5" />
-              <path d="m12 19-7-7 7-7" />
-            </svg>
-            <span>Jellyfin Home</span>
-          </a>
 
-          {#if !embedded}
-            <span class="brand">Doomsday</span>
-          {/if}
-        </div>
-
-
-        <button
-          type="button"
-          class="sync-indicator"
-          class:synced={syncStatus === 'synced'}
-          class:offline={syncStatus === 'offline'}
-          onclick={() => void refreshPreferences()}
-          disabled={syncStatus === 'syncing'}
-          title="Refresh synchronized preferences"
-          aria-live="polite"
-        >
-          <span class="sync-dot"></span>
-          {syncStatus === 'synced'
-            ? 'Synced'
-            : syncStatus === 'syncing'
-              ? 'Syncing...'
-              : 'Sync failed - Retry'}
-        </button>
-
-        {#if !embedded && session?.userName}
-          <button class="who" onclick={doSignOut} title="Sign out">
-            {session.userName}
-          </button>
-        {/if}
-      </nav>
 <div class="universe-navigation">
-{#if visiblePacks.length > 1 || optionalPacks.length}
-  <div class="franchise-selector" role="group" aria-label="Franchise">
-    {#each visiblePacks as p (p.Id)}
-      <button
-        class:active={p.Id === packId}
-        aria-pressed={p.Id === packId}
-        onclick={() => pickPack(p.Id)}
-      >
-        {p.Name}
-      </button>
-    {/each}
+  <MultiverseNavigation
+    packs={visiblePacks}
+    activeId={packId}
+    onselect={(id) => void pickPack(id)}
+    homeUrl={jellyfinHomeUrl()}
+    {syncStatus}
+    onsync={() => void refreshPreferences()}
+    showSettings={showUniverseSettings}
+    settingsAvailable={optionalPacks.length > 0 || !embedded}
+    ontoggleSettings={() => showUniverseSettings = !showUniverseSettings}
+  />
 
-    {#if optionalPacks.length}
-      <button
-        type="button"
-        class="universe-settings-button"
-        aria-label="Customize Universes"
-        aria-expanded={showUniverseSettings}
-        title="Customize Universes"
-        onclick={() => showUniverseSettings = !showUniverseSettings}
-      >
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          aria-hidden="true"
-        >
-          <path d="M4 6h16M4 12h16M4 18h16"/>
-          <circle cx="8" cy="6" r="2.5" fill="var(--ink)"/>
-          <circle cx="16" cy="12" r="2.5" fill="var(--ink)"/>
-          <circle cx="10" cy="18" r="2.5" fill="var(--ink)"/>
-        </svg>
-      </button>
-    {/if}
-  </div>
-{/if}
-
-{#if showUniverseSettings && optionalPacks.length}
+{#if showUniverseSettings}
   <section class="universe-settings" aria-label="Customize Universes">
     <div class="settings-heading">
       <h2>Customize Universes</h2>
@@ -806,6 +724,27 @@ async function pickPack(id: string) {
         </button>
       </div>
     {/each}
+
+
+    {#if !embedded && session}
+      <div class="universe-option">
+        <div class="legacy-copy">
+          <span class="legacy-title">Account</span>
+          <span class="legacy-description">
+            {session.userName ?? 'Jellyfin user'}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          class="settings-signout"
+          onclick={() => {
+            showUniverseSettings = false;
+            doSignOut();
+          }}
+        >Sign out</button>
+      </div>
+    {/if}
 
     <button
       type="button"
@@ -960,33 +899,7 @@ async function pickPack(id: string) {
     border-radius: 8px;
     overflow: hidden;
   }
-  .brandbar {
-    position: relative;
-    z-index: 6;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 16px max(20px, 4vw) 12px;
-    box-sizing: border-box;
-  }
-  .brand {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: 22px;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-  }
-  .who {
-    border: 1px solid var(--line-strong);
-    background: rgba(10, 10, 11, 0.5);
-    border-radius: 4px;
-    padding: 6px 12px;
-    color: var(--muted);
-    cursor: pointer;
-    font-size: 13px;
-    backdrop-filter: blur(6px);
-  }
+
   .page {
     max-width: 1180px;
     margin: 0 auto;
@@ -1145,56 +1058,9 @@ async function pickPack(id: string) {
       opacity: 0.35;
     }
   }
-.franchise-selector {
-  position: relative;
-  z-index: 4;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 26px;
-  padding: 60px 18px 0;
-  background: var(--ink);
-  border-bottom: 1px solid var(--line);
-}
 
-.embedded .franchise-selector {
-  padding-top: 18px;
-}
 
-.franchise-selector button {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 22px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0 0 12px;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  background: none;
-  color: var(--dim);
-  cursor: pointer;
-  transition: color 0.15s ease,
-              border-color 0.15s ease;
-}
 
-.franchise-selector button:hover {
-  color: var(--muted);
-}
-
-.franchise-selector button.active {
-  color: var(--fg);
-  border-bottom-color: var(--red);
-}
-
-@media (max-width: 600px) {
-  .franchise-selector {
-    gap: 16px;
-  }
-
-  .franchise-selector button {
-    font-size: 16px;
-  }
-}
 
   .legacy-copy {
     display: grid;
@@ -1249,14 +1115,8 @@ async function pickPack(id: string) {
     outline: 2px solid var(--fg);
     outline-offset: 4px;
   }
-  .franchise-selector .universe-settings-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 8px 12px;
-  }
 
-  .universe-settings-button:focus-visible,
+
   .settings-close:focus-visible,
   .settings-done:focus-visible {
     outline: 2px solid var(--fg);
@@ -1384,116 +1244,26 @@ async function pickPack(id: string) {
     padding-bottom: 0;
   }
 
-  .brand-navigation {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    min-width: 0;
-  }
 
-  .jellyfin-home {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 36px;
-    padding: 7px 12px;
-    box-sizing: border-box;
+
+
+
+
+
+
+  .settings-signout {
+    padding: 7px 14px;
     border: 1px solid var(--line-strong);
     border-radius: 5px;
-    background: rgba(10, 10, 11, 0.65);
-    color: var(--fg);
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: background 160ms ease, border-color 160ms ease;
-  }
-
-  .jellyfin-home:hover {
-    background: rgba(229, 72, 77, 0.15);
-    border-color: #e5484d;
-    color: var(--fg);
-  }
-
-  .jellyfin-home:focus-visible {
-    outline: 2px solid #e5484d;
-    outline-offset: 4px;
-  }
-
-  .jellyfin-home svg {
-    flex-shrink: 0;
-  }
-
-  .brandbar.embedded-nav {
-    position: relative;
-    padding: 12px 16px;
-  }
-
-  @media (max-width: 600px) {
-    .brand-navigation {
-      gap: 8px;
-    }
-
-    .brand-navigation .brand {
-      display: none;
-    }
-
-    .jellyfin-home {
-      min-height: 40px;
-      padding: 8px 10px;
-      font-size: 12px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .jellyfin-home {
-      transition: none;
-    }
-  }
-
-
-  .sync-indicator {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 7px 10px;
-    border: 1px solid var(--line);
-    border-radius: 5px;
-    background: var(--ink-2);
+    background: var(--ink);
     color: var(--muted);
-    font-size: 11px;
-    white-space: nowrap;
+    font-size: 12px;
     cursor: pointer;
   }
 
-  .sync-indicator:disabled {
-    cursor: wait;
-  }
-
-  .sync-indicator.synced {
-    color: #55c98b;
-  }
-
-  .sync-indicator.offline {
-    color: #e9b45c;
-  }
-
-  .sync-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: currentColor;
-    flex-shrink: 0;
-  }
-
-  @media (max-width: 600px) {
-    .sync-indicator {
-      padding: 6px 8px;
-      font-size: 10px;
-    }
+  .settings-signout:hover {
+    color: var(--fg);
+    border-color: var(--red);
   }
 
 </style>
