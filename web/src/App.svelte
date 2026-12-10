@@ -85,7 +85,9 @@ const PACK_KEY = 'doomsday_pack';
   const chapters = $derived.by(() => {
     const out: { key: string; title: string; nodes: NodeState[]; offset: number }[] = [];
     path?.Nodes.forEach((node, i) => {
-      const title = node.Group ?? 'The saga';
+      const title = packId === 'ssu' && routeId === 'release'
+        ? "Sony's Spider-Man Universe"
+        : (node.Group ?? 'The saga');
       const last = out[out.length - 1];
       if (last && last.title === title) last.nodes.push(node);
       else out.push({ key: `${title}-${i}`, title, nodes: [node], offset: i });

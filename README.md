@@ -1,6 +1,6 @@
 # DOOMSDAY — MARVEL EDITION
 
-**Three Marvel universes. One epic journey. The road to Avengers: Doomsday.**
+**Five Marvel universes. One epic journey. The road to Avengers: Doomsday.**
 
 <p align="center">
   <img src="https://img.shields.io/badge/Jellyfin-12.4%2B-00a4dc?style=for-the-badge&logo=jellyfin" alt="Jellyfin">
@@ -41,7 +41,7 @@
 
 ---
 
-A Marvel-exclusive edition of the Doomsday plugin for Jellyfin, bringing the Marvel Cinematic Universe, X-Men Universe and Spider-Man Universe together in an interactive cinematic roadmap.
+A Marvel-exclusive edition of the Doomsday plugin for Jellyfin, bringing the Marvel Cinematic Universe, X-Men, Spider-Man, Fantastic Four and Sony's Spider-Man Universe together in an interactive cinematic roadmap.
 
 <p align="center">
   <img src="docs/media/demo.gif" width="100%" alt="Doomsday Marvel Edition demonstration">
@@ -50,10 +50,15 @@ A Marvel-exclusive edition of the Doomsday plugin for Jellyfin, bringing the Mar
 
 ## Features
 
-- Three dedicated Marvel universes.
-- 78 curated movie and television entries.
-- 13 unique viewing routes.
+- Five dedicated Marvel universes, including two optional universes.
+- Up to 98 curated movie and television entries.
+- 21 curated viewing routes.
 - Interactive cinematic watch maps.
+- Optional Marvel Legacy chapter featuring 10 classic Marvel movies.
+- Optional Fantastic Four and Sony's Spider-Man Universe experiences.
+- Floating universe customization panel.
+- Persistent browser-local universe and Legacy Marvel preferences.
+- Dedicated Venom Trilogy and Beyond Venom viewing routes.
 - Character introductions and actor portraits.
 - Automatic watch-progress tracking through Jellyfin.
 - Locked posters for titles missing from your library.
@@ -64,7 +69,7 @@ A Marvel-exclusive edition of the Doomsday plugin for Jellyfin, bringing the Mar
 
 ## Choose Your Universe
 
-Explore three interconnected Marvel universes, each featuring its own curated viewing paths, cinematic presentation and character introductions.
+Explore five interconnected Marvel universes, each featuring its own curated viewing paths, cinematic presentation and character introductions.
 
 <p align="center">
   <img src="docs/media/universes-and-countdown.png" width="100%" alt="Universe selection and countdown">
@@ -77,11 +82,89 @@ Explore three interconnected Marvel universes, each featuring its own curated vi
 | Marvel Cinematic Universe | 57 | Release, Chronological, Essentials |
 | X-Men Universe | 13 | Release, Chronological, Wolverine, Deadpool, Essentials |
 | Spider-Man Universe | 8 | Release, Raimi, Webb, Spider-Verse, Complete Saga |
-| **Total** | **78** | **13 routes** |
+| Fantastic Four (Optional) | 4 | Release, Original Duology, Reboot, Complete Saga |
+| Sony's Spider-Man Universe (Optional) | 6 | Release, Venom Trilogy, Beyond Venom, Complete Saga |
+| Marvel Legacy (Optional MCU chapter) | 10 | Extends all three MCU routes |
+| **Total** | **98** | **21 routes** |
+
+> Title counts include overlapping entries across universes.
+
+## Customize Your Multiverse
+
+The original MCU, Spider-Man and X-Men universes remain enabled by default.
+
+Use the settings icon beside the universe selector to enable:
+
+- **Fantastic Four:** Explore the original duology, 2015 reboot and The Fantastic Four: First Steps.
+- **Sony's Spider-Man Universe:** Explore the Venom Trilogy and Beyond Venom, featuring Morbius, Madame Web and Kraven the Hunter.
+
+Within the MCU, enable **Include Legacy Marvel Movies** to unlock Chapter 00: Marvel Legacy.
+
+### Marvel Legacy
+
+| Movie | Year |
+|---|---:|
+| Howard the Duck | 1986 |
+| Blade | 1998 |
+| Blade II | 2002 |
+| Daredevil | 2003 |
+| The Punisher | 2004 |
+| Blade: Trinity | 2004 |
+| Elektra | 2005 |
+| Ghost Rider | 2007 |
+| Punisher: War Zone | 2008 |
+| Ghost Rider: Spirit of Vengeance | 2011 |
+
+Enabling Legacy Marvel expands the MCU release and chronological routes from 57 to 67 entries, and the Road to Doomsday route from 20 to 30 entries.
+
+Optional content is disabled by default. Preferences are saved locally in your browser or client.
 
 The viewing paths are intentionally curated to deliver a cohesive cinematic experience rather than strictly following release dates.
 
-All three universes lead towards Avengers: Doomsday.
+All five universes lead towards Avengers: Doomsday.
+
+## The Multiverse Expansion — v1.1.0
+
+Expand your cinematic journey with optional Marvel universes and classic Marvel movies.
+
+<p align="center">
+  <img src="docs/media/universes-expanded.png" width="100%" alt="All five Marvel universes">
+</p>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <b>Customize Your Multiverse</b>
+      <img src="docs/media/customize-universes.png" width="100%" alt="Universe customization panel">
+    </td>
+    <td align="center" width="50%">
+      <b>Marvel Legacy — Chapter 00</b>
+      <img src="docs/media/marvel-legacy.png" width="100%" alt="Legacy Marvel movies">
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <b>Fantastic Four</b>
+      <img src="docs/media/fantastic-four.png" width="100%" alt="Fantastic Four universe">
+    </td>
+    <td align="center" width="50%">
+      <b>Sony's Spider-Man Universe</b>
+      <img src="docs/media/ssu.png" width="100%" alt="Sony Marvel universe">
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <b>Venom Trilogy</b>
+      <img src="docs/media/venom-trilogy.png" width="100%" alt="Venom Trilogy">
+    </td>
+    <td align="center" width="50%">
+      <b>Beyond Venom</b>
+      <img src="docs/media/beyond-venom.png" width="100%" alt="Beyond Venom">
+    </td>
+  </tr>
+</table>
+
+---
 
 ## Desktop Experience
 
@@ -110,7 +193,7 @@ All three universes lead towards Avengers: Doomsday.
 
 ## The Road to Avengers: Doomsday
 
-Three universes. Different journeys. One destination.
+Five universes. Different journeys. One destination.
 
 Experience the cinematic finale and prepare for Avengers: Doomsday with a live countdown.
 
@@ -232,7 +315,7 @@ This project is distributed under the [GNU General Public License v3.0](LICENSE)
 ---
 
 <p align="center">
-  <b>Three universes. One destination.</b>
+  <b>Five universes. One destination.</b>
   <br>
   The road to Avengers: Doomsday.
 </p>
