@@ -27,8 +27,11 @@ import Milestone from './lib/Milestone.svelte';
   const ROUTE_KEY = 'doomsday_route';
 const PACK_KEY = 'doomsday_pack';
   const LEGACY_KEY = 'doomsday_legacy';
-  const F4_KEY = 'doomsday_enable_f4';
-  const SSU_KEY = 'doomsday_enable_ssu';
+  const OPTIONAL_UNIVERSES: Record<string, string> = {
+    'fantastic-four': 'doomsday_enable_f4',
+    'ssu': 'doomsday_enable_ssu',
+    'animation': 'doomsday_enable_animation'
+  };
 
   let session = $state<Session | null>(null);
   let phase = $state<'loading' | 'login' | 'ready' | 'error'>('loading');
@@ -37,8 +40,13 @@ const PACK_KEY = 'doomsday_pack';
   let packId = $state(readPack());
   let routeId = $state(readRoute());
   let includeLegacy = $state(readLegacy());
-  let enableF4 = $state(readPreference(F4_KEY));
-  let enableSsu = $state(readPreference(SSU_KEY));
+  let enabledUniverses = $state<Record<string, boolean>>(
+    Object.fromEntries(
+      Object.entries(OPTIONAL_UNIVERSES).map(
+        ([id, key]) => [id, readPreference(key)]
+      )
+    )
+  );
   let showUniverseSettings = $state(false);
   let path = $state<PathState | null>(null);
   let fullPath = $state<PathState | null>(null);
@@ -64,7 +72,8 @@ const PACK_KEY = 'doomsday_pack';
     'spiderman',
     'xmen',
     'fantastic-four',
-    'ssu'
+    'ssu',
+    'animation'
   ];
 
   function packRank(id: string): number {
@@ -79,9 +88,9 @@ const PACK_KEY = 'doomsday_pack';
   );
 
   const optionalPacks = $derived(
-    packs.filter((p) =>
-      p.Id === 'fantastic-four' || p.Id === 'ssu'
-    )
+    packs
+      .filter((p) => Object.hasOwn(OPTIONAL_UNIVERSES, p.Id))
+      .sort((a, b) => packRank(a.Id) - packRank(b.Id))
   );
 
   const pack = $derived(
@@ -134,25 +143,20 @@ const PACK_KEY = 'doomsday_pack';
   }
 
   function isPackEnabled(id: string): boolean {
-    if (id === 'fantastic-four') return enableF4;
-    if (id === 'ssu') return enableSsu;
-    return true;
+    return !Object.hasOwn(OPTIONAL_UNIVERSES, id)
+      || enabledUniverses[id] === true;
   }
 
   async function toggleUniverse(id: string) {
-    if (id !== 'fantastic-four' && id !== 'ssu') return;
+    if (!Object.hasOwn(OPTIONAL_UNIVERSES, id)) return;
 
     const enabled = !isPackEnabled(id);
 
-    if (id === 'fantastic-four') {
-      enableF4 = enabled;
-    } else {
-      enableSsu = enabled;
-    }
+    enabledUniverses[id] = enabled;
 
     try {
       localStorage.setItem(
-        id === 'fantastic-four' ? F4_KEY : SSU_KEY,
+        OPTIONAL_UNIVERSES[id],
         String(enabled)
       );
     } catch {
@@ -487,7 +491,7 @@ async function pickPack(id: string) {
           <span class="legacy-title">{p.Name}</span>
           <span class="legacy-description">
             {p.Routes.find((r) => r.Id === 'release')?.Count ?? 0}
-            movies · {p.Routes.length} viewing routes
+            entries · {p.Routes.length} viewing routes
           </span>
         </div>
 
@@ -525,7 +529,12 @@ async function pickPack(id: string) {
 
 
       <div class="controls">
-        <div class="routes" role="tablist" aria-label="Routes">
+        <div
+          class="routes"
+          class:many-routes={visibleRoutes.length > 4}
+          role="tablist"
+          aria-label="Routes"
+        >
           {#each visibleRoutes as r (r.Id)}
             <button role="tab" class:active={r.Id === routeId} aria-selected={r.Id === routeId} onclick={() => pickRoute(r.Id)}>
               <span class="r-name">{r.Name}</span>
@@ -764,6 +773,46 @@ async function pickPack(id: string) {
       display: none;
     }
   }
+  .routes.many-routes {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scroll-snap-type: x proximity;
+  }
+
+  .routes.many-routes button {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+
+  .routes.many-routes .r-name {
+    white-space: nowrap;
+  }
+
+  @container controls (max-width: 680px) {
+    .routes.many-routes {
+      gap: 20px;
+      padding-bottom: 4px;
+    }
+
+    .routes.many-routes button {
+      flex: 0 0 auto;
+      min-width: max-content;
+      justify-content: flex-start;
+    }
+
+    .routes.many-routes .r-name {
+      font-size: 17px;
+      white-space: nowrap;
+      text-align: left;
+    }
+
+    .routes.many-routes .r-count {
+      display: inline;
+    }
+  }
+
   .board {
     position: relative;
     display: grid;

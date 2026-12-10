@@ -67,7 +67,7 @@
       {/if}
       <div class="actions">
         {#if nextUp?.ItemId}
-          <a class="btn primary" href={itemUrl(nextUp.ItemId)} target="_top">
+          <a class="btn primary" href={itemUrl(nextUp.PlaybackItemId ?? nextUp.ItemId)} target="_top">
             <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
             {nextUp.Status === 'inProgress' ? 'Resume' : 'Watch'}
           </a>
