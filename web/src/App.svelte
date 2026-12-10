@@ -34,8 +34,23 @@ const PACK_KEY = 'doomsday_pack';
   let path = $state<PathState | null>(null);
   let selected = $state<NodeState | null>(null);
 
+  const PACK_ORDER = [
+    'mcu',
+    'spiderman',
+    'xmen',
+    'fantastic-four',
+    'ssu'
+  ];
+
+  function packRank(id: string): number {
+    const rank = PACK_ORDER.indexOf(id);
+    return rank === -1 ? PACK_ORDER.length : rank;
+  }
+
   const visiblePacks = $derived(
-    packs.filter((p) => isPackEnabled(p.Id))
+    packs
+      .filter((p) => isPackEnabled(p.Id))
+      .sort((a, b) => packRank(a.Id) - packRank(b.Id))
   );
 
   const optionalPacks = $derived(
@@ -323,6 +338,7 @@ async function pickPack(id: string) {
         {/if}
       </nav>
     {/if}
+<div class="universe-navigation">
 {#if visiblePacks.length > 1 || optionalPacks.length}
   <div class="franchise-selector" role="group" aria-label="Franchise">
     {#each visiblePacks as p (p.Id)}
@@ -411,6 +427,8 @@ async function pickPack(id: string) {
     >Done</button>
   </section>
 {/if}
+
+</div>
 
     <Hero packName={pack.Name} {path} {nextUp} {heroes} onopen={(n) => (selected = n)} />
 
@@ -789,13 +807,26 @@ async function pickPack(id: string) {
     outline-offset: 3px;
   }
 
+  .universe-navigation {
+    position: relative;
+    z-index: 5;
+  }
+
   .universe-settings {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65);
+    max-height: 70vh;
+    overflow-y: auto;
     box-sizing: border-box;
     display: grid;
     gap: 18px;
     width: calc(100% - 36px);
     max-width: 620px;
-    margin: 18px auto;
+    margin: 0;
     padding: 22px;
     background: var(--ink-3);
     border: 1px solid var(--line-strong);
