@@ -1,3 +1,4 @@
+using Jellyfin.Plugin.Doomsday.Preferences;
 using System.Net.Mime;
 using System.Reflection;
 using Jellyfin.Plugin.Doomsday.Artwork;
@@ -18,6 +19,90 @@ namespace Jellyfin.Plugin.Doomsday.Api;
 [Route("Doomsday")]
 public class DoomsdayController : ControllerBase
 {
+
+    /// <summary>Retrieves the authenticated user's preferences.</summary>
+    [HttpGet("api/preferences")]
+    [Authorize]
+    [Produces(MediaTypeNames.Application.Json)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<UserPreferences>> GetPreferences(
+        CancellationToken ct)
+    {
+        var userId = User.GetJellyfinUserId();
+
+        if (userId is null ||
+            _userManager.GetUserById(userId.Value) is null)
+        {
+            return Unauthorized();
+        }
+
+        Response.Headers.CacheControl = "no-store";
+
+        var preferences = await _preferences.GetAsync(
+            userId.Value, ct).ConfigureAwait(false);
+
+        return preferences is null
+            ? NotFound()
+            : Ok(preferences);
+    }
+
+    /// <summary>Initializes preferences from the first device.</summary>
+    [HttpPost("api/preferences/initialize")]
+    [Authorize]
+    [RequestSizeLimit(262144)]
+    [Produces(MediaTypeNames.Application.Json)]
+    public Task<ActionResult<UserPreferences>> InitializePreferences(
+        [FromBody] PreferenceUpdate update,
+        CancellationToken ct)
+    {
+        return SavePreferencesAsync(update, true, ct);
+    }
+
+    /// <summary>Updates the supplied personalization settings.</summary>
+    [HttpPut("api/preferences")]
+    [Authorize]
+    [RequestSizeLimit(262144)]
+    [Produces(MediaTypeNames.Application.Json)]
+    public Task<ActionResult<UserPreferences>> UpdatePreferences(
+        [FromBody] PreferenceUpdate update,
+        CancellationToken ct)
+    {
+        return SavePreferencesAsync(update, false, ct);
+    }
+
+    private async Task<ActionResult<UserPreferences>> SavePreferencesAsync(
+        PreferenceUpdate update,
+        bool initializeOnly,
+        CancellationToken ct)
+    {
+        var userId = User.GetJellyfinUserId();
+
+        if (userId is null ||
+            _userManager.GetUserById(userId.Value) is null)
+        {
+            return Unauthorized();
+        }
+
+        Response.Headers.CacheControl = "no-store";
+
+        try
+        {
+            var preferences = await _preferences.UpdateAsync(
+                userId.Value,
+                update,
+                initializeOnly,
+                ct).ConfigureAwait(false);
+
+            return Ok(preferences);
+        }
+        catch (ArgumentException)
+        {
+            return BadRequest("Invalid preference settings.");
+        }
+    }
+
     private const string WebPrefix = "web/";
     private static readonly Assembly PluginAssembly = typeof(DoomsdayController).Assembly;
     private static readonly FileExtensionContentTypeProvider ContentTypes = new();
@@ -31,14 +116,17 @@ public class DoomsdayController : ControllerBase
     private readonly PlaylistService _playlists;
     private readonly ArtworkCache _artwork;
     private readonly PackRegistry _packs;
+    private readonly UserPreferenceStore _preferences;
 
-    public DoomsdayController(IUserManager userManager, PathStateService paths, PlaylistService playlists, ArtworkCache artwork, PackRegistry packs)
+
+    public DoomsdayController(IUserManager userManager, PathStateService paths, PlaylistService playlists, ArtworkCache artwork, PackRegistry packs, UserPreferenceStore preferences)
     {
         _userManager = userManager;
         _paths = paths;
         _playlists = playlists;
         _artwork = artwork;
         _packs = packs;
+        _preferences = preferences;
     }
 
     /// <summary>
