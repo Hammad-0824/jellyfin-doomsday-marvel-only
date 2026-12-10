@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { api, HttpError } from './lib/api';
+  import { api, HttpError, jellyfinHomeUrl } from './lib/api';
   import { restoreSession, saveSession, signOut } from './lib/auth';
   import Login from './lib/Login.svelte';
   import NodeCard from './lib/NodeCard.svelte';
@@ -419,14 +419,42 @@ async function pickPack(id: string) {
       <p class="loading">Loading your path</p>
     </section>
   {:else}
-    {#if !embedded}
-      <nav class="brandbar">
-        <span class="brand">Doomsday</span>
-        {#if session?.userName}
-          <button class="who" onclick={doSignOut} title="Sign out">{session.userName}</button>
+    <nav class="brandbar" class:embedded-nav={embedded} aria-label="Doomsday navigation">
+        <div class="brand-navigation">
+          <a
+            class="jellyfin-home"
+            href={jellyfinHomeUrl()}
+            title="Return to Jellyfin homepage"
+            aria-label="Return to Jellyfin homepage"
+          >
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+            <span>Jellyfin Home</span>
+          </a>
+
+          {#if !embedded}
+            <span class="brand">Doomsday</span>
+          {/if}
+        </div>
+
+        {#if !embedded && session?.userName}
+          <button class="who" onclick={doSignOut} title="Sign out">
+            {session.userName}
+          </button>
         {/if}
       </nav>
-    {/if}
 <div class="universe-navigation">
 {#if visiblePacks.length > 1 || optionalPacks.length}
   <div class="franchise-selector" role="group" aria-label="Franchise">
@@ -1086,4 +1114,74 @@ async function pickPack(id: string) {
   .personalization-actions :global(.playlist) {
     padding-bottom: 0;
   }
+
+  .brand-navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .jellyfin-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 7px 12px;
+    box-sizing: border-box;
+    border: 1px solid var(--line-strong);
+    border-radius: 5px;
+    background: rgba(10, 10, 11, 0.65);
+    color: var(--fg);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 160ms ease, border-color 160ms ease;
+  }
+
+  .jellyfin-home:hover {
+    background: rgba(229, 72, 77, 0.15);
+    border-color: #e5484d;
+    color: var(--fg);
+  }
+
+  .jellyfin-home:focus-visible {
+    outline: 2px solid #e5484d;
+    outline-offset: 4px;
+  }
+
+  .jellyfin-home svg {
+    flex-shrink: 0;
+  }
+
+  .brandbar.embedded-nav {
+    position: relative;
+    padding: 12px 16px;
+  }
+
+  @media (max-width: 600px) {
+    .brand-navigation {
+      gap: 8px;
+    }
+
+    .brand-navigation .brand {
+      display: none;
+    }
+
+    .jellyfin-home {
+      min-height: 40px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jellyfin-home {
+      transition: none;
+    }
+  }
+
 </style>

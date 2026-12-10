@@ -148,3 +148,9 @@ export function itemUrl(itemId: string): string {
   if (embedded) return `#/details?id=${itemId}`;
   return `${serverBase}/web/#/details?id=${itemId}`;
 }
+
+/** Link to the connected Jellyfin server's homepage. */
+export function jellyfinHomeUrl(): string {
+  if (embedded) return '#/home';
+  return `${serverBase}/web/#/home`;
+}
