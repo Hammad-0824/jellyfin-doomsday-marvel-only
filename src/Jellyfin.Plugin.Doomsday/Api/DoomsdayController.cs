@@ -181,6 +181,33 @@ public class DoomsdayController : ControllerBase
         return PhysicalFile(path, file.EndsWith(".png", StringComparison.Ordinal) ? MediaTypeNames.Image.Png : MediaTypeNames.Image.Jpeg);
     }
 
+    /// <summary>Serves a curated poster listed in a pack.</summary>
+    /// <param name="file">TMDB poster file name.</param>
+    /// <param name="ct">Cancellation.</param>
+    /// <returns>The poster image.</returns>
+    [HttpGet("api/art/curated-poster/{file}")]
+    [AllowAnonymous]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetCuratedPoster(string file, CancellationToken ct)
+    {
+        if (!TmdbImageFile.IsValid(file) || !_packs.HasPoster(file))
+        {
+            return NotFound();
+        }
+
+        var path = await _artwork.GetCuratedPosterAsync(file, ct).ConfigureAwait(false);
+        if (path is null)
+        {
+            return NotFound();
+        }
+
+        Response.Headers.CacheControl = "public, max-age=604800";
+        return PhysicalFile(path, file.EndsWith(".png", StringComparison.Ordinal)
+            ? MediaTypeNames.Image.Png
+            : MediaTypeNames.Image.Jpeg);
+    }
+
     /// <summary>The signed-in user's progress on one route of a pack.</summary>
     /// <param name="packId">Pack id, e.g. "mcu".</param>
     /// <param name="routeId">Route id, e.g. "release".</param>

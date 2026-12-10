@@ -260,5 +260,6 @@ public sealed class PathStateService
         {
             Collections = node.Collections,
             EpisodeRange = node.EpisodeRange,
+            Poster = node.Poster,
         };
 }

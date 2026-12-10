@@ -151,6 +151,11 @@
                 "minimum": 1
               }
             }
+          },
+          "poster": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]{10,64}\\.(jpg|png)$",
+            "description": "Optional curated TMDB poster file for this title or season."
           }
         }
       }

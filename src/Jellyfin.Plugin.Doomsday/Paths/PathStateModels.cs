@@ -44,6 +44,9 @@ public sealed record NodeState(
     /// <summary>Gets which artwork the library has for this title (owned titles only).</summary>
     public Artwork? Art { get; init; }
 
+    /// <summary>Gets the curated TMDB poster file.</summary>
+    public string? Poster { get; init; }
+
     /// <summary>Gets the collections this node belongs to.</summary>
     public IReadOnlyList<string>? Collections { get; init; }
 

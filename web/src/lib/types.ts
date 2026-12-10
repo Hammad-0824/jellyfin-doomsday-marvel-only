@@ -35,6 +35,7 @@ export interface PackSummary {
 }
 
 export interface NodeState {
+  Poster?: string;
   Collections?: string[];
   Key: string;
   Title: string;

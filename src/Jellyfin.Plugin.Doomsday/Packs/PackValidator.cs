@@ -146,7 +146,9 @@ public static class PackValidator
         }
 
         // Curated artwork is a bare TMDB file name; anything else would make the art endpoint a proxy.
-        var images = debuts.Select(d => (file: d.c.Image, d.where)).Append((file: pack.Finale?.Backdrop, where: "finale"));
+        var images = debuts.Select(d => (file: d.c.Image, d.where))
+            .Concat(pack.Nodes.Select(n => (file: n.Poster, where: n.Key)))
+            .Append((file: pack.Finale?.Backdrop, where: "finale"));
         foreach (var (file, where) in images)
         {
             if (file is not null && !TmdbImageFile.IsValid(file))

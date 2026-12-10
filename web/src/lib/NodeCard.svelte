@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { itemUrl, posterUrl } from './api';
-  import { lockedPosterUrl } from './art';
+  import { itemUrl } from './api';
+  import { nodePosterUrl, recoverPoster } from './art';
   import type { NodeState } from './types';
 
   let { node, onclose }: { node: NodeState; onclose: () => void } = $props();
@@ -42,9 +42,9 @@
 <div class="sheet {node.Status}" role="dialog" aria-modal="true" aria-labelledby="dd-card-title">
   <div class="art">
     {#if owned}
-      <img src={posterUrl(node.ItemId!, 320)} alt="" />
+      <img src={nodePosterUrl(node, 320)} onerror={(e) => recoverPoster(e, node, 320)} alt="" />
     {:else}
-      <img class="locked-art" src={lockedPosterUrl(node.Type, node.Tmdb)} alt="" />
+      <img class="locked-art" src={nodePosterUrl(node, 320)} onerror={(e) => recoverPoster(e, node, 320)} alt="" />
       <div class="locked" aria-hidden="true">
         <svg viewBox="0 0 40 40" width="34" height="34"><path d="M12 18v-5a8 8 0 0 1 16 0v5M9 18h22v16H9z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" /></svg>
       </div>

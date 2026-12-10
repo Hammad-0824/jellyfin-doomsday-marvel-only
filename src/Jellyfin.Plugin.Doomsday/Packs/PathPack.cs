@@ -39,6 +39,10 @@ public sealed record PathNode
 
     public required int Year { get; init; }
 
+    /// <summary>Gets an optional curated TMDB poster file.</summary>
+    public string? Poster { get; init; }
+
+
     public string? Group { get; init; }
 
     /// <summary>Gets the collection IDs this title belongs to.</summary>

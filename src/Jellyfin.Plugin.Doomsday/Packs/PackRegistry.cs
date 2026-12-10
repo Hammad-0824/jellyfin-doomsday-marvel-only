@@ -55,7 +55,14 @@ public sealed class PackRegistry
     /// <returns>True if a pack uses it.</returns>
     public bool HasTmdbImage(string file) =>
         _packs.Values.Any(p => p.Finale?.Backdrop == file
+            || p.Nodes.Any(n => n.Poster == file)
             || p.Nodes.SelectMany(n => n.Introduces ?? []).Concat(p.Finale?.Introduces ?? []).Any(c => c.Image == file));
+
+    /// <summary>Whether a poster file is explicitly listed in a pack.</summary>
+    /// <param name="file">TMDB poster file name.</param>
+    /// <returns>True if a pack lists the poster.</returns>
+    public bool HasPoster(string file) =>
+        _packs.Values.Any(p => p.Nodes.Any(n => n.Poster == file));
 
     /// <summary>Parses and validates one pack.</summary>
     /// <param name="json">Pack JSON.</param>
