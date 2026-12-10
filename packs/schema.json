@@ -125,6 +125,14 @@
             "items": {
               "$ref": "#/$defs/character"
             }
+          },
+          "collections": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            }
           }
         }
       }
@@ -155,6 +163,12 @@
           }
         }
       }
+    },
+    "collections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/collection"
+      }
     }
   },
   "$defs": {
@@ -180,6 +194,31 @@
           "type": "string",
           "pattern": "^[A-Za-z0-9]{10,64}\\.(jpg|png)$",
           "description": "Optional TMDB image file (e.g. \"abc.jpg\") shown instead of the actor's headshot, for characters better shown in costume."
+        }
+      }
+    },
+    "collection": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "defaultEnabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "description": {
+          "type": "string"
         }
       }
     }

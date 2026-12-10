@@ -35,7 +35,10 @@ public sealed class PathStateService
             p.Id,
             p.Name,
             p.Routes.Select(r => new RouteSummary(r.Key, r.Value.Name, r.Value.Description, r.Value.Keys.Count)).ToList(),
-            p.Finale))
+            p.Finale)
+        {
+            Collections = p.Collections,
+        })
         .ToList();
 
     /// <summary>Builds the user's state for one route, or null if the pack or route doesn't exist.</summary>
@@ -237,5 +240,8 @@ public sealed class PathStateService
         new(item.HasImage(ImageType.Backdrop, 0), item.HasImage(ImageType.Logo, 0));
 
     private static NodeState ToState(PathNode node, NodeStatus status, Guid? itemId, EpisodeProgress? episodes) =>
-        new(node.Key, node.Title, node.Year, node.Type, node.Group, node.Seasons, node.Tmdb, status, itemId, episodes);
+        new(node.Key, node.Title, node.Year, node.Type, node.Group, node.Seasons, node.Tmdb, status, itemId, episodes)
+        {
+            Collections = node.Collections,
+        };
 }

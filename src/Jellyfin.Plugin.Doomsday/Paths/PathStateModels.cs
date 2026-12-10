@@ -3,7 +3,11 @@ using Jellyfin.Plugin.Doomsday.Packs;
 namespace Jellyfin.Plugin.Doomsday.Paths;
 
 /// <summary>A pack and its routes, for the route picker.</summary>
-public sealed record PackSummary(string Id, string Name, IReadOnlyList<RouteSummary> Routes, PackFinale? Finale);
+public sealed record PackSummary(string Id, string Name, IReadOnlyList<RouteSummary> Routes, PackFinale? Finale)
+{
+    /// <summary>Gets optional content collections.</summary>
+    public IReadOnlyList<PackCollection>? Collections { get; init; }
+}
 
 /// <summary>A route and how many nodes it has.</summary>
 public sealed record RouteSummary(string Id, string Name, string? Description, int Count);
@@ -39,6 +43,9 @@ public sealed record NodeState(
 {
     /// <summary>Gets which artwork the library has for this title (owned titles only).</summary>
     public Artwork? Art { get; init; }
+
+    /// <summary>Gets the collections this node belongs to.</summary>
+    public IReadOnlyList<string>? Collections { get; init; }
 
     /// <summary>Gets the characters who first appear in this title (curated in the pack), with portraits.</summary>
     public IReadOnlyList<CharacterState>? Introduces { get; init; }

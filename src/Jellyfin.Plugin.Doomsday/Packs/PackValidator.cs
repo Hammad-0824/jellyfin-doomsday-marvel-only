@@ -11,6 +11,45 @@ public static class PackValidator
         ArgumentNullException.ThrowIfNull(pack);
         var errors = new List<string>();
         var keys = new HashSet<string>(StringComparer.Ordinal);
+        var collectionIds = new HashSet<string>(StringComparer.Ordinal);
+
+        foreach (var collection in pack.Collections ?? [])
+        {
+            if (string.IsNullOrWhiteSpace(collection.Id)
+                || !System.Text.RegularExpressions.Regex.IsMatch(
+                    collection.Id, "^[a-z0-9-]+$"))
+            {
+                errors.Add($"invalid collection id '{collection.Id}'");
+            }
+
+            if (!collectionIds.Add(collection.Id))
+            {
+                errors.Add($"duplicate collection id '{collection.Id}'");
+            }
+
+            if (string.IsNullOrWhiteSpace(collection.Name))
+            {
+                errors.Add($"collection '{collection.Id}' has no name");
+            }
+        }
+
+        foreach (var node in pack.Nodes)
+        {
+            var memberships = new HashSet<string>(StringComparer.Ordinal);
+
+            foreach (var collectionId in node.Collections ?? [])
+            {
+                if (!collectionIds.Contains(collectionId))
+                {
+                    errors.Add($"node '{node.Key}' references unknown collection '{collectionId}'");
+                }
+
+                if (!memberships.Add(collectionId))
+                {
+                    errors.Add($"node '{node.Key}' lists collection '{collectionId}' twice");
+                }
+            }
+        }
 
         foreach (var node in pack.Nodes)
         {

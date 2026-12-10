@@ -19,7 +19,15 @@ export interface Finale {
   Backdrop?: string;
 }
 
+export interface PackCollection {
+  Id: string;
+  Name: string;
+  DefaultEnabled: boolean;
+  Description?: string;
+}
+
 export interface PackSummary {
+  Collections?: PackCollection[];
   Id: string;
   Name: string;
   Routes: RouteSummary[];
@@ -27,6 +35,7 @@ export interface PackSummary {
 }
 
 export interface NodeState {
+  Collections?: string[];
   Key: string;
   Title: string;
   Year: number;
