@@ -8,7 +8,7 @@
   import PlaylistButton from './lib/PlaylistButton.svelte';
   import Hero from './lib/Hero.svelte';
   import PathCustomizer from './lib/PathCustomizer.svelte';
-  import { readExclusions, saveExclusions } from './lib/preferences';
+  import { readExclusions, saveExclusions, readCountdown, saveCountdown } from './lib/preferences';
   import Ticker from './lib/Ticker.svelte';
   import Chapter from './lib/Chapter.svelte';
   import Finale from './lib/Finale.svelte';
@@ -37,6 +37,15 @@ const PACK_KEY = 'doomsday_pack';
   let fullPath = $state<PathState | null>(null);
   let excludedKeys = $state<string[]>([]);
   let showPathCustomizer = $state(false);
+  let customCountdown = $state<string | null>(null);
+
+  function updateCountdown(value: string | null) {
+    customCountdown = value;
+
+    if (session?.userId) {
+      saveCountdown(session.userId, value);
+    }
+  }
   let preferenceCache = new Map<string, string[]>();
   let selected = $state<NodeState | null>(null);
 
@@ -250,6 +259,9 @@ async function pickPack(id: string) {
   }
 
   async function loadPacks() {
+    customCountdown = session?.userId
+      ? readCountdown(session.userId)
+      : null;
     phase = 'loading';
     packs = await api.packs(session!.token);
     if (!packs.length) throw new Error('No path packs are installed.');
@@ -358,6 +370,7 @@ async function pickPack(id: string) {
   }
 
   function doSignOut() {
+    customCountdown = null;
     signOut();
     session = null;
     path = null;
@@ -484,7 +497,7 @@ async function pickPack(id: string) {
 
     <div class="page">
       {#if path.Finale}
-        <Ticker finale={path.Finale} />
+        <Ticker finale={path.Finale} customTarget={customCountdown} />
       {/if}
 
       {#if packId === 'mcu' && pack.Routes.some((r) => r.Id === 'release-legacy')}
@@ -533,7 +546,7 @@ async function pickPack(id: string) {
               <circle cx="16" cy="12" r="2.5" fill="var(--ink)"/>
               <circle cx="10" cy="18" r="2.5" fill="var(--ink)"/>
             </svg>
-            Customize Watch Path
+            Personalize
             {#if fullPath && fullPath.Nodes.length > path.Nodes.length}
               <span class="excluded-count">
                 {fullPath.Nodes.length - path.Nodes.length} hidden
@@ -590,6 +603,7 @@ async function pickPack(id: string) {
     <Finale
       finale={path.Finale}
       characters={path.FinaleIntroduces ?? []}
+      customTarget={customCountdown}
     />
   {/if}
 </section>
@@ -602,6 +616,9 @@ async function pickPack(id: string) {
         {excludedKeys}
         packName={pack.Name}
         routeName={fullPath.Route.Name}
+        releaseDate={path.Finale?.ReleaseDate}
+        {customCountdown}
+        oncountdownchange={updateCountdown}
         onapply={applyCustomization}
         onclose={() => showPathCustomizer = false}
       />

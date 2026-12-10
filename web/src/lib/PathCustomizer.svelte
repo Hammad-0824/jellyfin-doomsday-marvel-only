@@ -1,11 +1,15 @@
 <script lang="ts">
   import type { NodeState } from './types';
+  import CountdownCustomizer from './CountdownCustomizer.svelte';
 
   let {
     nodes,
     excludedKeys,
     packName,
     routeName,
+    releaseDate,
+    customCountdown,
+    oncountdownchange,
     onapply,
     onclose,
   }: {
@@ -13,10 +17,14 @@
     excludedKeys: string[];
     packName: string;
     routeName: string;
+    releaseDate?: string;
+    customCountdown: string | null;
+    oncountdownchange: (value: string | null) => void;
     onapply: (keys: string[]) => void;
     onclose: () => void;
   } = $props();
 
+  let activeTab = $state<'path' | 'countdown'>('path');
   let draft = $state<string[]>([]);
   let search = $state('');
   let filter = $state<'all' | 'movie' | 'tv'>('all');
@@ -99,8 +107,12 @@
   <header>
     <div>
       <p class="eyebrow">Make it yours</p>
-      <h2 id="customizer-title">Customize Watch Path</h2>
-      <p class="subtitle">{packName} · {routeName}</p>
+      <h2 id="customizer-title">Personalize</h2>
+      {#if activeTab === 'path'}
+        <p class="subtitle">{packName} · {routeName}</p>
+      {:else}
+        <p class="subtitle">Your personal screening</p>
+      {/if}
     </div>
 
     <button
@@ -110,6 +122,30 @@
       onclick={onclose}
     >&#215;</button>
   </header>
+
+  <div class="personalize-tabs" role="group" aria-label="Personalization settings">
+    <button
+      type="button"
+      class:active={activeTab === 'path'}
+      aria-pressed={activeTab === 'path'}
+      onclick={() => activeTab = 'path'}
+    >
+      Watch Path
+    </button>
+
+    {#if releaseDate}
+      <button
+        type="button"
+        class:active={activeTab === 'countdown'}
+        aria-pressed={activeTab === 'countdown'}
+        onclick={() => activeTab = 'countdown'}
+      >
+        Countdown
+      </button>
+    {/if}
+  </div>
+
+  {#if activeTab === 'path'}
 
   <p class="description">
     Choose the titles you want on your watch map.
@@ -199,6 +235,17 @@
       <button class="btn primary" onclick={apply}>Apply Changes</button>
     </div>
   </footer>
+  {:else if releaseDate}
+    <CountdownCustomizer
+      {releaseDate}
+      value={customCountdown}
+      onsave={(value) => {
+        oncountdownchange(value);
+        onclose();
+      }}
+      {onclose}
+    />
+  {/if}
 </dialog>
 
 <style>
@@ -389,5 +436,36 @@
     footer .actions .btn {
       flex: 1;
     }
+  }
+  .personalize-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    margin: 12px 0 18px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--ink);
+  }
+
+  .personalize-tabs button {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .personalize-tabs button:hover {
+    color: var(--fg);
+  }
+
+  .personalize-tabs button.active {
+    background: var(--ink-3);
+    border-color: var(--line-strong);
+    color: var(--fg);
   }
 </style>

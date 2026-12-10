@@ -2,10 +2,22 @@
   import { onDestroy } from 'svelte';
 import { releaseTarget } from './phases';
 
-  // Counts down to local midnight at the start of the release date (the viewer's own time zone).
-  let { date, title }: { date: string; title: string } = $props();
+  // Counts down to the default target or the viewer's personal screening time.
+  let {
+    date,
+    title,
+    customTarget = null,
+  }: {
+    date: string;
+    title: string;
+    customTarget?: string | null;
+  } = $props();
 
-  const target = $derived(releaseTarget(date));
+  const target = $derived(
+    customTarget && Number.isFinite(Date.parse(customTarget))
+      ? Date.parse(customTarget)
+      : releaseTarget(date)
+  );
   let now = $state(Date.now());
   const timer = setInterval(() => (now = Date.now()), 1000);
   onDestroy(() => clearInterval(timer));
@@ -21,7 +33,7 @@ import { releaseTarget } from './phases';
 
   // Screen readers get a calm summary that changes once a minute, not every second.
   const spoken = $derived(
-    released ? `${title} is out now` : `${parts[0].value} days, ${parts[1].value} hours and ${parts[2].value} minutes until ${title}`,
+    released ? (customTarget ? `It is time to watch ${title}` : `${title} countdown complete`) : `${parts[0].value} days, ${parts[1].value} hours and ${parts[2].value} minutes until ${title}`,
   );
   const pad = (n: number) => String(n).padStart(2, '0');
 </script>
@@ -29,7 +41,7 @@ import { releaseTarget } from './phases';
 <!-- Tiles size to this element's own width (a CSS container), so the clock always fits its panel. -->
 <div class="clock" role="timer" aria-label={spoken}>
   {#if released}
-    <p class="out">Out now</p>
+    <p class="out">{customTarget ? "It is time!" : "Countdown complete"}</p>
   {:else}
     <div class="row">
       {#each parts as p, i (p.label)}
