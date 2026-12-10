@@ -1,6 +1,7 @@
 <script lang="ts">
   import { backdropUrl, characterPhotoUrl, debutsIn } from './art';
   import type { NodeState } from './types';
+  import { animationEraColor } from './phases';
 
   // The opening card of a phase: a backdrop from the phase, its stats, and the characters who
   // first appear in it. Characters stay grayscale until you've watched their debut.
@@ -10,6 +11,8 @@
     nodes,
     onselect,
   }: { index: number; title: string; nodes: NodeState[]; onselect: (n: NodeState) => void } = $props();
+
+  const eraColor = $derived(animationEraColor(title));
 
   const years = $derived.by(() => {
     const ys = nodes.map((n) => n.Year);
@@ -32,7 +35,13 @@
       .toUpperCase();
 </script>
 
-<header class="chapter" class:has-scene={!!scene} class:legacy={title === 'Marvel Legacy'}>
+<header
+  class="chapter"
+  class:has-scene={!!scene}
+  class:legacy={title === 'Marvel Legacy'}
+  class:animation-era={!!eraColor}
+  style:--era-color={eraColor ?? 'var(--red)'}
+>
   {#if scene?.ItemId}
     <img class="scene" src={backdropUrl(scene.ItemId, 1600)} alt="" loading="lazy" />
   {/if}
@@ -290,5 +299,24 @@
 
   .chapter.legacy .met .face {
     box-shadow: 0 0 0 3px #e2a65c;
+  }
+
+  .chapter.animation-era {
+    border-color: color-mix(
+      in srgb, var(--era-color) 45%, transparent
+    );
+    border-inline-start: 4px solid var(--era-color);
+  }
+
+  .chapter.animation-era .num {
+    color: var(--era-color);
+  }
+
+  .chapter.animation-era .facts span + span::before {
+    background: var(--era-color);
+  }
+
+  .chapter.animation-era .met .face {
+    box-shadow: 0 0 0 3px var(--era-color);
   }
 </style>

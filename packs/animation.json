@@ -1,0 +1,4073 @@
+{
+  "id": "animation",
+  "name": "Marvel Animation",
+  "version": 1,
+  "finale": {
+    "title": "Avengers: Doomsday",
+    "tmdb": 1003596,
+    "type": "movie",
+    "releaseDate": "2026-12-18",
+    "backdrop": "YFQKidKvY63lgYI2GQNGC3QTvz.jpg",
+    "introduces": [
+      {
+        "name": "Doctor Doom",
+        "actor": "Robert Downey Jr.",
+        "image": "i4KbnnO2trctVL0e1XAAGT0cqc7.jpg"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "key": "animation-tv-2164-s1",
+      "tmdb": 2164,
+      "type": "tv",
+      "title": "The Marvel Super Heroes (Season 1)",
+      "year": 1966,
+      "group": "Classic Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Thor (Dr. Donald Blake) (1966)",
+          "actor": "Chris Wiggins",
+          "image": "HMpppR5Jc1YX9YfTUE3jlvJOlf.jpg"
+        },
+        {
+          "name": "Iron Man (Tony Stark) (1966)",
+          "actor": "John Vernon",
+          "image": "xlHU7X2FhjnZVxu7fjoguCWlXeC.jpg"
+        },
+        {
+          "name": "Rick Jones (1966)",
+          "actor": "Paul Soles",
+          "image": "96fdxpuz3gUUMWhvpPQXrsiUGmh.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-1482-s1",
+      "tmdb": 1482,
+      "type": "tv",
+      "title": "Spider-Man (1967) (Season 1)",
+      "year": 1967,
+      "group": "Classic Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Peter Parker / Spider-Man (1967)",
+          "actor": "Paul Soles",
+          "image": "96fdxpuz3gUUMWhvpPQXrsiUGmh.jpg"
+        },
+        {
+          "name": "J. Jonah Jameson (1967)",
+          "actor": "Paul Kligman"
+        },
+        {
+          "name": "Mary Jane Watson / May Parker / Betty Brant (1967)",
+          "actor": "Peg Dixon",
+          "image": "Uzq5erjo25AuXBC17iMWdPEE5q.jpg"
+        },
+        {
+          "name": "Green Goblin (1967)",
+          "actor": "Len Carlson",
+          "image": "xmj4nwXFymJHFjrEErQ1aiFl16M.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-1651-s1",
+      "tmdb": 1651,
+      "type": "tv",
+      "title": "Fantastic Four (1967) (Season 1)",
+      "year": 1967,
+      "group": "Classic Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Invisible Girl (1967)",
+          "actor": "Jo Ann Pflug",
+          "image": "45DWVSsyyUyLGSxEOqzjbzLpiwB.jpg"
+        },
+        {
+          "name": "Mr. Fantastic (1967)",
+          "actor": "Gerald Mohr",
+          "image": "jJx5f6K7OkDD2LcHZTPtYYd4T97.jpg"
+        },
+        {
+          "name": "The Thing (1967)",
+          "actor": "Paul Frees",
+          "image": "pACT0LYkEyff7PGt88iqr5u9T7u.jpg"
+        },
+        {
+          "name": "The Human Torch (1967)",
+          "actor": "Jack DeLeon"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-1482-s2",
+      "tmdb": 1482,
+      "type": "tv",
+      "title": "Spider-Man (1967) (Season 2)",
+      "year": 1968,
+      "group": "Classic Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-1482-s3",
+      "tmdb": 1482,
+      "type": "tv",
+      "title": "Spider-Man (1967) (Season 3)",
+      "year": 1970,
+      "group": "Classic Era",
+      "seasons": [
+        3
+      ]
+    },
+    {
+      "key": "animation-tv-2373-s1",
+      "tmdb": 2373,
+      "type": "tv",
+      "title": "Fantastic Four (1978) (Season 1)",
+      "year": 1978,
+      "group": "Classic Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Mr. Fantastic (1978)",
+          "actor": "Mike Road",
+          "image": "hpwTh1tUxNcNBDkZnNXbZYkMTDr.jpg"
+        },
+        {
+          "name": "The Thing (1978)",
+          "actor": "Ted Cassidy",
+          "image": "w3KffYtOTw4bf0a72FUFVkVa3au.jpg"
+        },
+        {
+          "name": "Invisible Girl (1978)",
+          "actor": "Ginny Tyler",
+          "image": "suST6Ql6kGHsfA1eWNfEvSSm1mj.jpg"
+        },
+        {
+          "name": "H.E.R.B.I.E. (1978)",
+          "actor": "Frank Welker",
+          "image": "aC37aQtsfZZDZN5y3paDTLJJHCi.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-2271-s1",
+      "tmdb": 2271,
+      "type": "tv",
+      "title": "Fred and Barney Meet The Thing (Season 1)",
+      "year": 1979,
+      "group": "Classic Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-4784-s1",
+      "tmdb": 4784,
+      "type": "tv",
+      "title": "Spider-Woman (Season 1)",
+      "year": 1979,
+      "group": "Classic Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Spider-Woman / Jessica Drew (1979)",
+          "actor": "Joan Van Ark",
+          "image": "kaFX2j8kclLUYHkNBoBIJySTMqT.jpg"
+        },
+        {
+          "name": "Jeff Hunt (1979)",
+          "actor": "Bruce Millar"
+        },
+        {
+          "name": "Billy (1979)",
+          "actor": "Bryan Scott"
+        },
+        {
+          "name": "Chief Cooper / General / Admiral Hubbard (1979)",
+          "actor": "Lou Krugman",
+          "image": "A0E6io5FCn52tVzDXy0zG4dST4U.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-movie-90450",
+      "tmdb": 90450,
+      "type": "movie",
+      "title": "The Tomb of Dracula",
+      "year": 1980,
+      "group": "Classic Era"
+    },
+    {
+      "key": "animation-movie-3066",
+      "tmdb": 3066,
+      "type": "movie",
+      "title": "The Monster of Frankenstein",
+      "year": 1981,
+      "group": "Classic Era"
+    },
+    {
+      "key": "animation-tv-1269-s1",
+      "tmdb": 1269,
+      "type": "tv",
+      "title": "Spider-Man and His Amazing Friends (Season 1)",
+      "year": 1981,
+      "group": "Classic Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Spider-Man / Peter Parker (1981)",
+          "actor": "Dan Gilvezan",
+          "image": "tgJVkPQm2ZqeOGocsN4ikeJbycG.jpg"
+        },
+        {
+          "name": "Firestar / Angelica Jones (1981)",
+          "actor": "Kathy Garver",
+          "image": "fdRtDVk0uoXkImDbhDTVhgSFe0n.jpg"
+        },
+        {
+          "name": "Iceman / Bobby Drake (1981)",
+          "actor": "Frank Welker",
+          "image": "aC37aQtsfZZDZN5y3paDTLJJHCi.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-3973-s1",
+      "tmdb": 3973,
+      "type": "tv",
+      "title": "Spider-Man (1981) (Season 1)",
+      "year": 1981,
+      "group": "Classic Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Peter Parker / Spider-Man (1981)",
+          "actor": "Ted Schwartz"
+        },
+        {
+          "name": "Aunt May Parker (1981)",
+          "actor": "Morgan Lofting"
+        },
+        {
+          "name": "Betty Brant (1981)",
+          "actor": "Mona Marshall",
+          "image": "A2RCAt0Xmm3jLBKZogQAJX6eD9n.jpg"
+        },
+        {
+          "name": "J. Jonah Jameson (1981)",
+          "actor": "William Woodson",
+          "image": "sNKELHCKM8KzFuaFn30llbgvv7W.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-1269-s2",
+      "tmdb": 1269,
+      "type": "tv",
+      "title": "Spider-Man and His Amazing Friends (Season 2)",
+      "year": 1982,
+      "group": "Classic Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-11328-s1",
+      "tmdb": 11328,
+      "type": "tv",
+      "title": "The Incredible Hulk (1982) (Season 1)",
+      "year": 1982,
+      "group": "Classic Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Rick Jones (1982)",
+          "actor": "Michael Horton",
+          "image": "dZYbFrlmgcEedka8SsaFkGWwKh0.jpg"
+        },
+        {
+          "name": "Betty Ross (1982)",
+          "actor": "B.J. Ward",
+          "image": "kD8iaIEmdsqURAbebzsox40EJAQ.jpg"
+        },
+        {
+          "name": "Bruce Banner (1982)",
+          "actor": "Michael Bell",
+          "image": "qZrtEHcKOFCbxtSedcdTU8f2uyW.jpg"
+        },
+        {
+          "name": "General Ross (1982)",
+          "actor": "Robert Ridgely",
+          "image": "9KXMqTrSeIxcW6hlCJZ6CTzNeMB.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-1269-s3",
+      "tmdb": 1269,
+      "type": "tv",
+      "title": "Spider-Man and His Amazing Friends (Season 3)",
+      "year": 1983,
+      "group": "Classic Era",
+      "seasons": [
+        3
+      ]
+    },
+    {
+      "key": "animation-movie-201685",
+      "tmdb": 201685,
+      "type": "movie",
+      "title": "Solarman",
+      "year": 1986,
+      "group": "Classic Era"
+    },
+    {
+      "key": "animation-tv-225656-s1",
+      "tmdb": 225656,
+      "type": "tv",
+      "title": "X-Men: Pryde of the X-Men (Season 1)",
+      "year": 1989,
+      "group": "Classic Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-4574-s1",
+      "tmdb": 4574,
+      "type": "tv",
+      "title": "X-Men (1992) (Season 1)",
+      "year": 1992,
+      "group": "Golden Age",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Professor X (1992)",
+          "actor": "Cedric Smith",
+          "image": "wW6TtXWBChAD4ANSxVV8r6g8aw5.jpg"
+        },
+        {
+          "name": "Cyclops (1992)",
+          "actor": "Norm Spencer",
+          "image": "2UgkhRFpZtGhEdbCkkeBfuwujTk.jpg"
+        },
+        {
+          "name": "Jean Grey (1992)",
+          "actor": "Catherine Disher",
+          "image": "4KQR1ke8UdW4y0HMUCARIAG4Dwk.jpg"
+        },
+        {
+          "name": "Rogue (1992)",
+          "actor": "Lenore Zann",
+          "image": "qOuxxt2zybggVDl1NiQloVIVFNU.jpg"
+        },
+        {
+          "name": "Gambit (1992)",
+          "actor": "Chris Potter",
+          "image": "buOqRGFZH26b3E9UnxFBphRg9ON.jpg"
+        },
+        {
+          "name": "Wolverine (1992)",
+          "actor": "Cal Dodd",
+          "image": "lnBlxGfIGnXxKkULmQ2bJYYbFNf.jpg"
+        },
+        {
+          "name": "Jubilee (1992)",
+          "actor": "Alyson Court",
+          "image": "kPeTYEV6vyyAJEsUlomVpiLcd6v.jpg"
+        },
+        {
+          "name": "Beast (1992)",
+          "actor": "George Buza",
+          "image": "dQ3auD3785T0o5kJK67HmocMQR2.jpg"
+        },
+        {
+          "name": "Storm (1992)",
+          "actor": "Iona Morris",
+          "image": "4Ij1bKHykl7w61Vqnygz17djyPp.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-4574-s2",
+      "tmdb": 4574,
+      "type": "tv",
+      "title": "X-Men (1992) (Season 2)",
+      "year": 1993,
+      "group": "Golden Age",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-4574-s3",
+      "tmdb": 4574,
+      "type": "tv",
+      "title": "X-Men (1992) (Season 3)",
+      "year": 1994,
+      "group": "Golden Age",
+      "seasons": [
+        3
+      ]
+    },
+    {
+      "key": "animation-tv-2901-s1",
+      "tmdb": 2901,
+      "type": "tv",
+      "title": "Fantastic Four (1994) (Season 1)",
+      "year": 1994,
+      "group": "Golden Age",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Reed Richards / Mr. Fantastic (1994)",
+          "actor": "Beau Weaver",
+          "image": "iglQVrUA0T7phEWd0c6Qq5oucMx.jpg"
+        },
+        {
+          "name": "Sue Storm / Invisible Woman (1994)",
+          "actor": "Lori Alan",
+          "image": "cavATg4fX0zAl2MHwlt1IZei7EI.jpg"
+        },
+        {
+          "name": "Ben Grimm / The Thing (1994)",
+          "actor": "Chuck McCann",
+          "image": "s3qNTQbRHRfbLd2rdtEl0Lmh2va.jpg"
+        },
+        {
+          "name": "Johnny Storm / The Human Torch (1994)",
+          "actor": "Quinton Flynn",
+          "image": "utjvtCcIfqsxr3QdtVx3wF94mY4.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-3097-s1",
+      "tmdb": 3097,
+      "type": "tv",
+      "title": "Iron Man (1994) (Season 1)",
+      "year": 1994,
+      "group": "Golden Age",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Iron Man (1994)",
+          "actor": "Robert Hays",
+          "image": "pqu0hSAdHGItjP0iqkbTg4Ocv9w.jpg"
+        },
+        {
+          "name": "War Machine (1994)",
+          "actor": "Dorian Harewood",
+          "image": "2esRIntMQCkmpcwsfvTfiS20Boq.jpg"
+        },
+        {
+          "name": "Spider-Woman (1994)",
+          "actor": "Jennifer Hale",
+          "image": "oNQCrdiSm0mABCcE5YaHwuZQK8X.jpg"
+        },
+        {
+          "name": "The Mandarin (1994)",
+          "actor": "Robert Ito",
+          "image": "9QDa4UAvCWlNyzPP2exAHDcsN5g.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-888-s1",
+      "tmdb": 888,
+      "type": "tv",
+      "title": "Spider-Man (1994) (Season 1)",
+      "year": 1994,
+      "group": "Golden Age",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Peter Parker / Spider-Man (1994)",
+          "actor": "Christopher Daniel Barnes",
+          "image": "dE99eEJ9F8RweONabFIzb2p57iK.jpg"
+        },
+        {
+          "name": "Mary Jane Watson (1994)",
+          "actor": "Sara Ballantine",
+          "image": "1U5cbBlLEWGvtFY0fCgevwVNWQ4.jpg"
+        },
+        {
+          "name": "Felicia Hardy (1994)",
+          "actor": "Jennifer Hale",
+          "image": "oNQCrdiSm0mABCcE5YaHwuZQK8X.jpg"
+        },
+        {
+          "name": "J. Jonah Jameson (1994)",
+          "actor": "Ed Asner",
+          "image": "AeVizz1AfAB2TbsfyzgBvqeSR3G.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-888-s2",
+      "tmdb": 888,
+      "type": "tv",
+      "title": "Spider-Man (1994) (Season 2)",
+      "year": 1995,
+      "group": "Golden Age",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-4574-s4",
+      "tmdb": 4574,
+      "type": "tv",
+      "title": "X-Men (1992) (Season 4)",
+      "year": 1995,
+      "group": "Golden Age",
+      "seasons": [
+        4
+      ]
+    },
+    {
+      "key": "animation-tv-2901-s2",
+      "tmdb": 2901,
+      "type": "tv",
+      "title": "Fantastic Four (1994) (Season 2)",
+      "year": 1995,
+      "group": "Golden Age",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-3097-s2",
+      "tmdb": 3097,
+      "type": "tv",
+      "title": "Iron Man (1994) (Season 2)",
+      "year": 1995,
+      "group": "Golden Age",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-888-s3",
+      "tmdb": 888,
+      "type": "tv",
+      "title": "Spider-Man (1994) (Season 3)",
+      "year": 1996,
+      "group": "Golden Age",
+      "seasons": [
+        3
+      ]
+    },
+    {
+      "key": "animation-tv-4574-s5",
+      "tmdb": 4574,
+      "type": "tv",
+      "title": "X-Men (1992) (Season 5)",
+      "year": 1996,
+      "group": "Golden Age",
+      "seasons": [
+        5
+      ]
+    },
+    {
+      "key": "animation-tv-6332-s1",
+      "tmdb": 6332,
+      "type": "tv",
+      "title": "The Incredible Hulk (1996) (Season 1)",
+      "year": 1996,
+      "group": "Golden Age",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "The Hulk (1996)",
+          "actor": "Lou Ferrigno",
+          "image": "obTtRrm8EbDzuiKpLjAd9s1i9v5.jpg"
+        },
+        {
+          "name": "Bruce Banner (1996)",
+          "actor": "Neal McDonough",
+          "image": "3mI3i1CpjATSCta1Tb2qsyl1KCh.jpg"
+        },
+        {
+          "name": "Jennifer Walters / She-Hulk (1996)",
+          "actor": "Cree Summer",
+          "image": "7DRq0zPUUWu55pUbnc2roVnzOJ9.jpg"
+        },
+        {
+          "name": "General Ross (1996)",
+          "actor": "John Vernon",
+          "image": "xlHU7X2FhjnZVxu7fjoguCWlXeC.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-888-s4",
+      "tmdb": 888,
+      "type": "tv",
+      "title": "Spider-Man (1994) (Season 4)",
+      "year": 1997,
+      "group": "Golden Age",
+      "seasons": [
+        4
+      ]
+    },
+    {
+      "key": "animation-tv-888-s5",
+      "tmdb": 888,
+      "type": "tv",
+      "title": "Spider-Man (1994) (Season 5)",
+      "year": 1997,
+      "group": "Golden Age",
+      "seasons": [
+        5
+      ]
+    },
+    {
+      "key": "animation-tv-6332-s2",
+      "tmdb": 6332,
+      "type": "tv",
+      "title": "The Incredible Hulk (1996) (Season 2)",
+      "year": 1997,
+      "group": "Golden Age",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-1130-s1",
+      "tmdb": 1130,
+      "type": "tv",
+      "title": "Silver Surfer (Season 1)",
+      "year": 1998,
+      "group": "Golden Age",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Silver Surfer (1998)",
+          "actor": "Paul Essiembre",
+          "image": "cM9uhNoWtNBfjVpmESoL0HJf9UX.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-10079-s1",
+      "tmdb": 10079,
+      "type": "tv",
+      "title": "Spider-Man Unlimited (Season 1)",
+      "year": 1999,
+      "group": "Golden Age",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Spider-Man (1999)",
+          "actor": "Rino Romano",
+          "image": "rpyq7xdQ5zSCHYiwnlPvkx7gLrl.jpg"
+        },
+        {
+          "name": "John Jameson (1999)",
+          "actor": "John Payne",
+          "image": "btMhXmLswTUqBZaUqxVBaUls032.jpg"
+        },
+        {
+          "name": "Venom (1999)",
+          "actor": "Brian Drummond",
+          "image": "oNKCHFuMZTASvyayEj3cRXLEjJL.jpg"
+        },
+        {
+          "name": "Carnage (1999)",
+          "actor": "Michael Donovan",
+          "image": "yutmM2NruR2oCWSESSPu3PG7g11.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-1300-s1",
+      "tmdb": 1300,
+      "type": "tv",
+      "title": "The Avengers: United They Stand (Season 1)",
+      "year": 1999,
+      "group": "Golden Age",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Wasp (1999)",
+          "actor": "Linda Ballantyne",
+          "image": "sCyTies9tcMuL0SNBrPc2l22BvV.jpg"
+        },
+        {
+          "name": "Hawkeye (1999)",
+          "actor": "Tony Daniels",
+          "image": "4gfMyePGYM1D4AuoMPPd7zbKbhE.jpg"
+        },
+        {
+          "name": "Vision (1999)",
+          "actor": "Ron Rubin",
+          "image": "f7C52auBxmr2VSt2zQkIqcplypC.jpg"
+        },
+        {
+          "name": "Falcon (1999)",
+          "actor": "Martin Roach",
+          "image": "tTyxAqRDIhyfqRQjM2Opeo42ESc.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-668-s1",
+      "tmdb": 668,
+      "type": "tv",
+      "title": "X-Men: Evolution (Season 1)",
+      "year": 2000,
+      "group": "New Millennium",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Cyclops (2000)",
+          "actor": "Kirby Morrow",
+          "image": "nnxjEsC4LxwIfMZ3EXGgpcDfI8v.jpg"
+        },
+        {
+          "name": "Jean Grey (2000)",
+          "actor": "Venus Terzo",
+          "image": "pzDAljgejPs0lieYRE8dGPt3Xdl.jpg"
+        },
+        {
+          "name": "Professor X (2000)",
+          "actor": "David Kaye",
+          "image": "izxtFSio5twcVA1oJWPvobxpcZj.jpg"
+        },
+        {
+          "name": "Nightcrawler (2000)",
+          "actor": "Brad Swaile",
+          "image": "w94IguNRiehB5GpytaYsoPVXCvv.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-668-s2",
+      "tmdb": 668,
+      "type": "tv",
+      "title": "X-Men: Evolution (Season 2)",
+      "year": 2001,
+      "group": "New Millennium",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-668-s3",
+      "tmdb": 668,
+      "type": "tv",
+      "title": "X-Men: Evolution (Season 3)",
+      "year": 2002,
+      "group": "New Millennium",
+      "seasons": [
+        3
+      ]
+    },
+    {
+      "key": "animation-tv-1664-s1",
+      "tmdb": 1664,
+      "type": "tv",
+      "title": "Spider-Man: The New Animated Series (Season 1)",
+      "year": 2003,
+      "group": "New Millennium",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Peter Parker / Spider-Man (2003)",
+          "actor": "Neil Patrick Harris",
+          "image": "r2twLWLwDpKJ7JyhWsD1YsL7rJV.jpg"
+        },
+        {
+          "name": "Mary Jane Watson (2003)",
+          "actor": "Lisa Loeb",
+          "image": "hNBhj3OSWjUopfVspS4BsT4o3Xj.jpg"
+        },
+        {
+          "name": "Harry Osborn (2003)",
+          "actor": "Ian Ziering",
+          "image": "keJ4aYXWzUD1MOTDNrKDAXUstW0.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-668-s4",
+      "tmdb": 668,
+      "type": "tv",
+      "title": "X-Men: Evolution (Season 4)",
+      "year": 2003,
+      "group": "New Millennium",
+      "seasons": [
+        4
+      ]
+    },
+    {
+      "key": "animation-movie-14609",
+      "tmdb": 14609,
+      "type": "movie",
+      "title": "Ultimate Avengers: The Movie",
+      "year": 2006,
+      "group": "New Millennium",
+      "introduces": [
+        {
+          "name": "Steve Rogers / Captain America (2006)",
+          "actor": "Justin Gross"
+        },
+        {
+          "name": "Janet Pym / The Wasp (2006)",
+          "actor": "Grey DeLisle",
+          "image": "anib3yRL9GyUvTkYNHWxQPlXLUH.jpg"
+        },
+        {
+          "name": "Hank Pym / Giant Man (2006)",
+          "actor": "Nolan North",
+          "image": "gb499KZIoBTZnKCGKE4zwzlcfSe.jpg"
+        },
+        {
+          "name": "Natalia Romanoff / Black Widow (2006)",
+          "actor": "Olivia D'Abo",
+          "image": "sQTqkjNyUSl25cIDr8xhjmO4DhA.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-movie-14611",
+      "tmdb": 14611,
+      "type": "movie",
+      "title": "Ultimate Avengers 2",
+      "year": 2006,
+      "group": "New Millennium"
+    },
+    {
+      "key": "animation-tv-132-s1",
+      "tmdb": 132,
+      "type": "tv",
+      "title": "Fantastic Four: World's Greatest Heroes (Season 1)",
+      "year": 2006,
+      "group": "New Millennium",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Mr. Fantastic (2006)",
+          "actor": "Hiro Kanagawa",
+          "image": "oXpKxlNED8KApjGOK75q8OF3zMs.jpg"
+        },
+        {
+          "name": "Invisible Woman (2006)",
+          "actor": "Lara Gilchrist",
+          "image": "6B09ra6qjcoQlWCOZSi6TA5jrys.jpg"
+        },
+        {
+          "name": "Johnny Storm (2006)",
+          "actor": "Christopher Jacot",
+          "image": "988yC8uMpunCzIVCNUv8AyzbWIA.jpg"
+        },
+        {
+          "name": "Ben Grimm (2006)",
+          "actor": "Brian Dobson",
+          "image": "3klT2K1UGl1wvmHKuDcSPuUFasV.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-movie-13647",
+      "tmdb": 13647,
+      "type": "movie",
+      "title": "The Invincible Iron Man",
+      "year": 2007,
+      "group": "New Millennium",
+      "introduces": [
+        {
+          "name": "Tony Stark / Iron Man (2007)",
+          "actor": "Marc Worden",
+          "image": "d91IoBbnS5HX2I8lzGosvc39PgS.jpg"
+        },
+        {
+          "name": "Li Mei (2007)",
+          "actor": "Gwendoline Yeo",
+          "image": "qcT51wtWxdS51q9FQcDC455HrqY.jpg"
+        },
+        {
+          "name": "Howard Stark (2007)",
+          "actor": "John McCook",
+          "image": "oGk0S0V8EoXXlIinU3rGMUSPbsH.jpg"
+        },
+        {
+          "name": "The Mandarin (2007)",
+          "actor": "Fred Tatasciore",
+          "image": "8YCIAGSWcxeTmPfOWMtVjLSwGOH.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-movie-14830",
+      "tmdb": 14830,
+      "type": "movie",
+      "title": "Doctor Strange",
+      "year": 2007,
+      "group": "New Millennium",
+      "introduces": [
+        {
+          "name": "Doctor Strange (2007)",
+          "actor": "Bryce Johnson",
+          "image": "m27ITiYlBJ4biPS8dmZ9W5QOPZX.jpg"
+        },
+        {
+          "name": "Wong (2007)",
+          "actor": "Paul Nakauchi",
+          "image": "oKBP7IPy3OdGGNePltjdPVaMd5x.jpg"
+        },
+        {
+          "name": "Mordo (2007)",
+          "actor": "Kevin Michael Richardson",
+          "image": "xXt9Nh7RAT5bOen66TaXreNYmCl.jpg"
+        },
+        {
+          "name": "Ancient One (2007)",
+          "actor": "Michael Yama",
+          "image": "1TaxJr5SkPg2EdWGcMRE59NpXEF.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-3854-s1",
+      "tmdb": 3854,
+      "type": "tv",
+      "title": "The Spectacular Spider-Man (Season 1)",
+      "year": 2008,
+      "group": "New Millennium",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Peter Parker / Spider Man (2008)",
+          "actor": "Josh Keaton",
+          "image": "9ss2EXbN0VarF1tM2Qotwxy6fJs.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-movie-14613",
+      "tmdb": 14613,
+      "type": "movie",
+      "title": "Next Avengers: Heroes of Tomorrow",
+      "year": 2008,
+      "group": "New Millennium",
+      "introduces": [
+        {
+          "name": "James Rogers (2008)",
+          "actor": "Noah Crawford",
+          "image": "c3R1GuH9wzKUlyZIM8f6uzY0lG9.jpg"
+        },
+        {
+          "name": "Torunn (2008)",
+          "actor": "Brenna O'Brien",
+          "image": "uELRo1iat97rVeyBxCrpqy6v1OR.jpg"
+        },
+        {
+          "name": "Pym (2008)",
+          "actor": "Aidan Drummond",
+          "image": "atlly2oEm9ng6baREYcIuZc3EYN.jpg"
+        },
+        {
+          "name": "Azari (2008)",
+          "actor": "Dempsey Pappion",
+          "image": "jPqHoYUzlo5MwZbvFUKi2XqNYaN.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-6549-s1",
+      "tmdb": 6549,
+      "type": "tv",
+      "title": "Wolverine and the X-Men (Season 1)",
+      "year": 2009,
+      "group": "New Millennium",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Logan (2009)",
+          "actor": "Steve Blum",
+          "image": "qgI8Lvzjpo4d7eMEdnahtDkPmiv.jpg"
+        },
+        {
+          "name": "Professor Charles Xavier (2009)",
+          "actor": "Jim Ward",
+          "image": "7Um56ftGoxN6c5GxJSNckeARCDy.jpg"
+        },
+        {
+          "name": "Cyclops (2009)",
+          "actor": "Nolan North",
+          "image": "gb499KZIoBTZnKCGKE4zwzlcfSe.jpg"
+        },
+        {
+          "name": "Beast (2009)",
+          "actor": "Fred Tatasciore",
+          "image": "8YCIAGSWcxeTmPfOWMtVjLSwGOH.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-movie-394355",
+      "tmdb": 394355,
+      "type": "movie",
+      "title": "Hulk Vs.",
+      "year": 2009,
+      "group": "New Millennium",
+      "introduces": [
+        {
+          "name": "Hulk (Hulk Vs., 2009)",
+          "actor": "Fred Tatasciore",
+          "image": "8YCIAGSWcxeTmPfOWMtVjLSwGOH.jpg"
+        },
+        {
+          "name": "Thor (Hulk Vs., 2009)",
+          "actor": "Matthew Wolf",
+          "image": "x3Lrc41VrY5wf0KsJNCUvyCjHhc.jpg"
+        },
+        {
+          "name": "Sif (Hulk Vs., 2009)",
+          "actor": "Grey DeLisle",
+          "image": "anib3yRL9GyUvTkYNHWxQPlXLUH.jpg"
+        },
+        {
+          "name": "Amora (Hulk Vs., 2009)",
+          "actor": "Kari Wahlgren",
+          "image": "kc0BOnSdzCfq8w9qoNVEm5K12x1.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-212344-s0-e1-1",
+      "tmdb": 212344,
+      "type": "tv",
+      "title": "Marvel Super Heroes: What the--?! - Pilot",
+      "year": 2009,
+      "group": "New Millennium",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 1,
+        "end": 1
+      }
+    },
+    {
+      "key": "animation-tv-212344-s1",
+      "tmdb": 212344,
+      "type": "tv",
+      "title": "Marvel Super Heroes: What the--?! (Season 1)",
+      "year": 2009,
+      "group": "New Millennium",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-7330-s1",
+      "tmdb": 7330,
+      "type": "tv",
+      "title": "Iron Man: Armored Adventures (Season 1)",
+      "year": 2009,
+      "group": "New Millennium",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Tony Stark (2009)",
+          "actor": "Adrian Petriw",
+          "image": "3jbR14GEKoUCbrs3NVmQw8eWRvu.jpg"
+        },
+        {
+          "name": "Pepper Potts (2009)",
+          "actor": "Anna Cummer",
+          "image": "8LpZ95uYfhjdx0wTSGB0HMOQUTB.jpg"
+        },
+        {
+          "name": "James Rhodey Rhodes (2009)",
+          "actor": "Daniel Bacon",
+          "image": "sgY9taaUQ6cATpd4nWCq4wALqVm.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-3854-s2",
+      "tmdb": 3854,
+      "type": "tv",
+      "title": "The Spectacular Spider-Man (Season 2)",
+      "year": 2009,
+      "group": "New Millennium",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-77269-s1",
+      "tmdb": 77269,
+      "type": "tv",
+      "title": "Marvel Knights: Spider-Woman, Agent of S.W.O.R.D. (Season 1)",
+      "year": 2009,
+      "group": "New Millennium",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-21781-s1",
+      "tmdb": 21781,
+      "type": "tv",
+      "title": "The Super Hero Squad Show (Season 1)",
+      "year": 2009,
+      "group": "New Millennium",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Iron Man / Captain America / MODOK (2009)",
+          "actor": "Tom Kenny",
+          "image": "kftXtExrcoTTjyeYmSXJ0Ogr3R7.jpg"
+        },
+        {
+          "name": "Dr. Doom (2009)",
+          "actor": "Charlie Adler",
+          "image": "hVENHdlEqsX6vhBW4MTpfYEFFQ3.jpg"
+        },
+        {
+          "name": "Falcon / Thunderball (2009)",
+          "actor": "Alimi Ballard",
+          "image": "7gIoTGYnLZ24tc1GXQq5TUayE6g.jpg"
+        },
+        {
+          "name": "Hulk (2009)",
+          "actor": "Travis Willingham",
+          "image": "clvP30k6cUMf4hukRQqZD3k9z4S.jpg"
+        },
+        {
+          "name": "Thor (2009)",
+          "actor": "David Boat",
+          "image": "tuuqOfuwPGLqICofgPhHceIDhOX.jpg"
+        },
+        {
+          "name": "Silver Surfer / Iron Fist (2009)",
+          "actor": "Mikey Kelley",
+          "image": "pXxi5KjwpYacmaKAXYfTiOkAlTF.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-117657-s1",
+      "tmdb": 117657,
+      "type": "tv",
+      "title": "Astonishing X-Men (Season 1)",
+      "year": 2009,
+      "group": "New Millennium",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-19757-s1",
+      "tmdb": 19757,
+      "type": "tv",
+      "title": "Black Panther (2010) (Season 1)",
+      "year": 2010,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Black Panther (2010)",
+          "actor": "Djimon Hounsou",
+          "image": "tpvtxxvCx2Mb5DV632hmuYlHoiY.jpg"
+        },
+        {
+          "name": "Princess Shuri (2010)",
+          "actor": "Kerry Washington",
+          "image": "zgyjYlxmHG6Ntbg16JcTp8Vu8M3.jpg"
+        },
+        {
+          "name": "Dondi Reece (2010)",
+          "actor": "Alfre Woodard",
+          "image": "erXesg092Pi7SHKEK2UHeimPPKf.jpg"
+        },
+        {
+          "name": "Klaw (2010)",
+          "actor": "Stephen Stanton",
+          "image": "kAz8Ja6SdB2gzabQEgMG2Hb1H5w.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-movie-30675",
+      "tmdb": 30675,
+      "type": "movie",
+      "title": "Planet Hulk",
+      "year": 2010,
+      "group": "Modern Era",
+      "introduces": [
+        {
+          "name": "Hulk (2010)",
+          "actor": "Rick D. Wasserman",
+          "image": "gjjsSK4WMvDQhComOC02ht1Yo26.jpg"
+        },
+        {
+          "name": "Caiera (2010)",
+          "actor": "Lisa Ann Beley",
+          "image": "5Lz5k8JKoCE4NFK82gMOlMx6cK2.jpg"
+        },
+        {
+          "name": "Red King (2010)",
+          "actor": "Mark Hildreth",
+          "image": "pHkXbCjIPbUSeOZLV3z6dnj8WVB.jpg"
+        },
+        {
+          "name": "Hiroim (2010)",
+          "actor": "Liam O'Brien",
+          "image": "ko7Bba6fQEaAbVFAp1kQHTzuYCp.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-212344-s0-e7-17",
+      "tmdb": 212344,
+      "type": "tv",
+      "title": "Marvel Super Heroes: Winter Games",
+      "year": 2010,
+      "group": "Modern Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 7,
+        "end": 17
+      }
+    },
+    {
+      "key": "animation-tv-45418-s1",
+      "tmdb": 45418,
+      "type": "tv",
+      "title": "Marvel Anime: Iron Man (Season 1)",
+      "year": 2010,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Tony Stark / Iron Man (2010)",
+          "actor": "Keiji Fujiwara",
+          "image": "hbfBiFiEvD8u3vikl6hUNLKF7Lv.jpg"
+        },
+        {
+          "name": "Dr. Chika Tanaka (2010)",
+          "actor": "Takako Honda",
+          "image": "LekbnCX6TcabG3EjSOKOgIGrvJ.jpg"
+        },
+        {
+          "name": "Nanami Ota (2010)",
+          "actor": "Shizuka Itoh",
+          "image": "n47YvFPlJzl8HnsoDBtM8SUqG8q.jpg"
+        },
+        {
+          "name": "Nagato Sakurai (2010)",
+          "actor": "Jin Yamanoi",
+          "image": "sYo0kbKrEN3WPXs7TyHGyekeo8J.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-33623-s1",
+      "tmdb": 33623,
+      "type": "tv",
+      "title": "The Avengers: Earth's Mightiest Heroes (Season 1)",
+      "year": 2010,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Iron Man (2010)",
+          "actor": "Eric Loomis",
+          "image": "mMkBVLILNIghc4zUNn8BmSzsnvD.jpg"
+        },
+        {
+          "name": "Captain America (2010)",
+          "actor": "Brian Bloom",
+          "image": "9mZKhI3aVbzZ5Xq43n7fGzWAqi0.jpg"
+        },
+        {
+          "name": "Thor (2010)",
+          "actor": "Rick D. Wasserman",
+          "image": "gjjsSK4WMvDQhComOC02ht1Yo26.jpg"
+        },
+        {
+          "name": "Wasp (2010)",
+          "actor": "Colleen O'Shaughnessey",
+          "image": "y3Kl5tCX1XD6uyL9wefTRbEXTwj.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-21781-s2",
+      "tmdb": 21781,
+      "type": "tv",
+      "title": "The Super Hero Squad Show (Season 2)",
+      "year": 2010,
+      "group": "Modern Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-77362-s1",
+      "tmdb": 77362,
+      "type": "tv",
+      "title": "Iron Man: Extremis (Season 1)",
+      "year": 2010,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-38247-s1",
+      "tmdb": 38247,
+      "type": "tv",
+      "title": "Marvel Anime: Wolverine (Season 1)",
+      "year": 2011,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Mariko Yashida (2011)",
+          "actor": "Fumiko Orikasa",
+          "image": "f5d1J13fksa1hK8u7AS95aO8b9.jpg"
+        },
+        {
+          "name": "Shingen Yashida (2011)",
+          "actor": "Hidekatsu Shibata",
+          "image": "hnKQe1GpuLAZY8pDnJc6eXIQzfv.jpg"
+        },
+        {
+          "name": "Hideki Kurohagi (2011)",
+          "actor": "Kazuki Yao",
+          "image": "kjETB1FaDaGozGjdq4Hu1UjrQDf.jpg"
+        },
+        {
+          "name": "Wolverine / Logan (2011)",
+          "actor": "Rikiya Koyama",
+          "image": "hsZm87BORLpzhaycBaWOD5xpjVC.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-212344-s0-e23-25",
+      "tmdb": 212344,
+      "type": "tv",
+      "title": "Marvel Super Heroes: For Your Consideration",
+      "year": 2011,
+      "group": "Modern Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 23,
+        "end": 25
+      }
+    },
+    {
+      "key": "animation-tv-61753-s1",
+      "tmdb": 61753,
+      "type": "tv",
+      "title": "Thor & Loki: Blood Brothers (Season 1)",
+      "year": 2011,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-43146-s1",
+      "tmdb": 43146,
+      "type": "tv",
+      "title": "Marvel Anime: X-Men (Season 1)",
+      "year": 2011,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Cyclops / Scott Summers (2011)",
+          "actor": "Toshiyuki Morikawa",
+          "image": "hrzGBe4nokgkBNFekNo5hlXB2Bv.jpg"
+        },
+        {
+          "name": "Emma Frost (2011)",
+          "actor": "Kaori Yamagata",
+          "image": "bhtFlZCoBxhq1FeNwx7ODNOZ73R.jpg"
+        },
+        {
+          "name": "Wolverine / Logan (X-Men, 2011)",
+          "actor": "Rikiya Koyama",
+          "image": "hsZm87BORLpzhaycBaWOD5xpjVC.jpg"
+        },
+        {
+          "name": "Beast / Hank McCoy (2011)",
+          "actor": "Hideyuki Tanaka",
+          "image": "1D1PmELZexM6aod77gbh9GwvvGG.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-movie-63686",
+      "tmdb": 63686,
+      "type": "movie",
+      "title": "Thor: Tales of Asgard",
+      "year": 2011,
+      "group": "Modern Era",
+      "introduces": [
+        {
+          "name": "Thor (2011)",
+          "actor": "Matthew Wolf",
+          "image": "x3Lrc41VrY5wf0KsJNCUvyCjHhc.jpg"
+        },
+        {
+          "name": "Loki (2011)",
+          "actor": "Rick Gomez",
+          "image": "gmVYPHJgmRVIzhaVYMns4kgBVqm.jpg"
+        },
+        {
+          "name": "Fandral (2011)",
+          "actor": "Alistair Abell",
+          "image": "3IAmQJ8s2WqZDQscbVoyWFV7LaL.jpg"
+        },
+        {
+          "name": "Sif (2011)",
+          "actor": "Tara Strong",
+          "image": "Cm3X7CCSuYbjW1ZKJ8vxCj4SI7.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-62798-s1",
+      "tmdb": 62798,
+      "type": "tv",
+      "title": "Marvel Anime: Blade (Season 1)",
+      "year": 2011,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Blade (2011)",
+          "actor": "Akio Otsuka",
+          "image": "uH9oiqOOgrsz2zNnouVZ1qPzDyb.jpg"
+        },
+        {
+          "name": "Makoto (2011)",
+          "actor": "Maaya Sakamoto",
+          "image": "jcjTJbxN3rYOtjSJihvbygvEFFZ.jpg"
+        },
+        {
+          "name": "Deacon Frost (2011)",
+          "actor": "Tsutomu Isobe",
+          "image": "qP5vQMIbLNvSsSFkEMLZRVt4ZW5.jpg"
+        },
+        {
+          "name": "Noah Van Helsing (2011)",
+          "actor": "Osamu Saka",
+          "image": "9H4Mr8CuifB8rtah1Psh6RpXE1d.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-7330-s2",
+      "tmdb": 7330,
+      "type": "tv",
+      "title": "Iron Man: Armored Adventures (Season 2)",
+      "year": 2011,
+      "group": "Modern Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-212344-s0-e34-36",
+      "tmdb": 212344,
+      "type": "tv",
+      "title": "Marvel Super Heroes: Avengers vs. X-Men",
+      "year": 2012,
+      "group": "Modern Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 34,
+        "end": 36
+      }
+    },
+    {
+      "key": "animation-tv-33623-s2",
+      "tmdb": 33623,
+      "type": "tv",
+      "title": "The Avengers: Earth's Mightiest Heroes (Season 2)",
+      "year": 2012,
+      "group": "Modern Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-34391-s1",
+      "tmdb": 34391,
+      "type": "tv",
+      "title": "Marvel's Ultimate Spider-Man (Season 1)",
+      "year": 2012,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Peter Parker / Spider-Man (2012)",
+          "actor": "Drake Bell",
+          "image": "6KxFiHrqiniS3oxV4NCz0sYNTuo.jpg"
+        },
+        {
+          "name": "Aunt May Parker (2012)",
+          "actor": "Misty Lee",
+          "image": "wftoOAJvHYYuBOI0TjMfudxTnr0.jpg"
+        },
+        {
+          "name": "J. Jonah Jameson (2012)",
+          "actor": "J.K. Simmons",
+          "image": "ScmKoJ9eiSUOthAt1PDNLi8Fkw.jpg"
+        },
+        {
+          "name": "Nick Fury (2012)",
+          "actor": "Chi McBride",
+          "image": "cesCeJZ5gSywA9lTYReB5uhkfek.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-57083-s1",
+      "tmdb": 57083,
+      "type": "tv",
+      "title": "Marvel Mash-Up (Season 1)",
+      "year": 2012,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-34391-s2",
+      "tmdb": 34391,
+      "type": "tv",
+      "title": "Marvel's Ultimate Spider-Man (Season 2)",
+      "year": 2013,
+      "group": "Modern Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-212344-s0-e39-39",
+      "tmdb": 212344,
+      "type": "tv",
+      "title": "Marvel Super Heroes: Valentine's Day Special",
+      "year": 2013,
+      "group": "Modern Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 39,
+        "end": 39
+      }
+    },
+    {
+      "key": "animation-tv-65364-s1",
+      "tmdb": 65364,
+      "type": "tv",
+      "title": "Marvel Knights: Inhumans (Season 1)",
+      "year": 2013,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-movie-169934",
+      "tmdb": 169934,
+      "type": "movie",
+      "title": "Iron Man: Rise of Technovore",
+      "year": 2013,
+      "group": "Modern Era",
+      "introduces": [
+        {
+          "name": "Frank Castle / The Punisher (2013)",
+          "actor": "Tessyo Genda",
+          "image": "7eJeYv2OCHKAadeFVdabVkpWldo.jpg"
+        },
+        {
+          "name": "Tony Stark / Iron Man (2013)",
+          "actor": "Keiji Fujiwara",
+          "image": "hbfBiFiEvD8u3vikl6hUNLKF7Lv.jpg"
+        },
+        {
+          "name": "Ezekiel Stane / Technovore (2013)",
+          "actor": "Miyu Irino",
+          "image": "8qEEhHUObNvGQr4e6eqLu5z4qTz.jpg"
+        },
+        {
+          "name": "Pepper Potts (2013)",
+          "actor": "Hiroe Oka",
+          "image": "uaYG3IGiIpDpz9P7C9fkL2Z7kAr.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-117657-s2",
+      "tmdb": 117657,
+      "type": "tv",
+      "title": "Astonishing X-Men (Season 2)",
+      "year": 2013,
+      "group": "Modern Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-117657-s3",
+      "tmdb": 117657,
+      "type": "tv",
+      "title": "Astonishing X-Men (Season 3)",
+      "year": 2013,
+      "group": "Modern Era",
+      "seasons": [
+        3
+      ]
+    },
+    {
+      "key": "animation-tv-117657-s4",
+      "tmdb": 117657,
+      "type": "tv",
+      "title": "Astonishing X-Men (Season 4)",
+      "year": 2013,
+      "group": "Modern Era",
+      "seasons": [
+        4
+      ]
+    },
+    {
+      "key": "animation-tv-59427-s1",
+      "tmdb": 59427,
+      "type": "tv",
+      "title": "Avengers Assemble (Season 1)",
+      "year": 2013,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Iron Man / Tony Stark (2013)",
+          "actor": "Adrian Pasdar",
+          "image": "4KdM69ljovbLumGoVe8ct9s6GJm.jpg"
+        },
+        {
+          "name": "Captain America / Steve Rogers (2013)",
+          "actor": "Roger Craig Smith",
+          "image": "6oE356GbRHAf91Llw7LDpvsAf5L.jpg"
+        },
+        {
+          "name": "Thor (2013)",
+          "actor": "Travis Willingham",
+          "image": "clvP30k6cUMf4hukRQqZD3k9z4S.jpg"
+        },
+        {
+          "name": "Hawkeye / Clint Barton (2013)",
+          "actor": "Troy Baker",
+          "image": "mppX8pDkwNvx3dJzclwcGkngEb3.jpg"
+        },
+        {
+          "name": "Black Widow / Natasha Romanoff (2013)",
+          "actor": "Laura Bailey",
+          "image": "xrq33v9N78hhmApcfkoYx0TAw1A.jpg"
+        },
+        {
+          "name": "Falcon / Sam Wilson (2013)",
+          "actor": "Bumper Robinson",
+          "image": "9KU72zZXIfsGAPgHmhlJmTYvor9.jpg"
+        },
+        {
+          "name": "Hulk / Bruce Banner (2013)",
+          "actor": "Fred Tatasciore",
+          "image": "8YCIAGSWcxeTmPfOWMtVjLSwGOH.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-movie-219225",
+      "tmdb": 219225,
+      "type": "movie",
+      "title": "Wolverine: Origin",
+      "year": 2013,
+      "group": "Modern Era"
+    },
+    {
+      "key": "animation-tv-40044-s1",
+      "tmdb": 40044,
+      "type": "tv",
+      "title": "Marvel's Hulk and the Agents of S.M.A.S.H. (Season 1)",
+      "year": 2013,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Hulk (2013)",
+          "actor": "Fred Tatasciore",
+          "image": "8YCIAGSWcxeTmPfOWMtVjLSwGOH.jpg"
+        },
+        {
+          "name": "Red Hulk (2013)",
+          "actor": "Clancy Brown",
+          "image": "1JeBRNG7VS7r64V9lOvej9bZXW5.jpg"
+        },
+        {
+          "name": "Skaar (2013)",
+          "actor": "Ben Diskin",
+          "image": "4RWjcrPgfTG1yp19kFKRZYimv2B.jpg"
+        },
+        {
+          "name": "She-Hulk (2013)",
+          "actor": "Eliza Dushku",
+          "image": "bNy4TSYriOsSbn13LNZaYSzKS1K.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-65487-s1",
+      "tmdb": 65487,
+      "type": "tv",
+      "title": "Ultimate Wolverine vs. Hulk (Season 1)",
+      "year": 2013,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-movie-763861",
+      "tmdb": 763861,
+      "type": "movie",
+      "title": "LEGO Marvel Super Heroes: Maximum Overload",
+      "year": 2013,
+      "group": "Modern Era"
+    },
+    {
+      "key": "animation-movie-230896",
+      "tmdb": 230896,
+      "type": "movie",
+      "title": "Iron Man & Hulk: Heroes United",
+      "year": 2013,
+      "group": "Modern Era"
+    },
+    {
+      "key": "animation-tv-79936-s1",
+      "tmdb": 79936,
+      "type": "tv",
+      "title": "Wolverine Versus Sabretooth (Season 1)",
+      "year": 2014,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-70801-s1",
+      "tmdb": 70801,
+      "type": "tv",
+      "title": "Marvel Disk Wars: The Avengers (Season 1)",
+      "year": 2014,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Steve Rogers / Captain America (2014)",
+          "actor": "Kazuhiro Nakaya",
+          "image": "vUvylrrCbHswwckUovCkeMrFWcz.jpg"
+        },
+        {
+          "name": "Akira Akatsuki (2014)",
+          "actor": "Mitsuki Saiga",
+          "image": "qjRHodCBpKY8nEa4p8dZriDoil4.jpg"
+        },
+        {
+          "name": "Hikaru Akatsuki (2014)",
+          "actor": "Yuichi Iguchi",
+          "image": "yYl2M7ou5X9d9BmNzsPYrrdPutC.jpg"
+        },
+        {
+          "name": "Chris Taylor (2014)",
+          "actor": "Yusuke Kuwahata",
+          "image": "dxBxaV9QVmkcdkJKjJ7Y07C6vOW.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-movie-257346",
+      "tmdb": 257346,
+      "type": "movie",
+      "title": "Avengers Confidential: Black Widow & Punisher",
+      "year": 2014,
+      "group": "Modern Era",
+      "introduces": [
+        {
+          "name": "Natasha Romanoff / Black Widow (2014)",
+          "actor": "Miyuki Sawashiro",
+          "image": "11mGqwpmu8CoEy1YJgabj2g7MIv.jpg"
+        },
+        {
+          "name": "Frank Castle / The Punisher (2014)",
+          "actor": "Tessyo Genda",
+          "image": "7eJeYv2OCHKAadeFVdabVkpWldo.jpg"
+        },
+        {
+          "name": "Nick Fury (2014)",
+          "actor": "Hideaki Tezuka",
+          "image": "9zJhLamvMx9cUgBAl8i0lmXUfo0.jpg"
+        },
+        {
+          "name": "Elihas Starr (2014)",
+          "actor": "Hiroki Touchi",
+          "image": "bU2vogWmnTWiQEwUADWlnBqAPhJ.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-130805-s1",
+      "tmdb": 130805,
+      "type": "tv",
+      "title": "Wolverine Weapon X: Tomorrow Dies Today (Season 1)",
+      "year": 2014,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-34391-s3",
+      "tmdb": 34391,
+      "type": "tv",
+      "title": "Marvel's Ultimate Spider-Man (Season 3)",
+      "year": 2014,
+      "group": "Modern Era",
+      "seasons": [
+        3
+      ]
+    },
+    {
+      "key": "animation-movie-284274",
+      "tmdb": 284274,
+      "type": "movie",
+      "title": "Iron Man & Captain America: Heroes United",
+      "year": 2014,
+      "group": "Modern Era"
+    },
+    {
+      "key": "animation-tv-125540-s1",
+      "tmdb": 125540,
+      "type": "tv",
+      "title": "Marvel Knights: Eternals (Season 1)",
+      "year": 2014,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-59427-s2",
+      "tmdb": 59427,
+      "type": "tv",
+      "title": "Avengers Assemble (Season 2)",
+      "year": 2014,
+      "group": "Modern Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-40044-s2",
+      "tmdb": 40044,
+      "type": "tv",
+      "title": "Marvel's Hulk and the Agents of S.M.A.S.H. (Season 2)",
+      "year": 2014,
+      "group": "Modern Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-movie-177572",
+      "tmdb": 177572,
+      "type": "movie",
+      "title": "Big Hero 6",
+      "year": 2014,
+      "group": "Modern Era",
+      "introduces": [
+        {
+          "name": "Baymax (2014)",
+          "actor": "Scott Adsit",
+          "image": "hhFWlYAasLldXD1fvzwmmzo9X43.jpg"
+        },
+        {
+          "name": "Hiro Hamada (2014)",
+          "actor": "Ryan Potter",
+          "image": "f5AwjHKCWFD5K6YbesbMGSHEchs.jpg"
+        },
+        {
+          "name": "Tadashi Hamada (2014)",
+          "actor": "Daniel Henney",
+          "image": "elAolohpUG5nS99EZxHZjd44DsS.jpg"
+        },
+        {
+          "name": "Fred (2014)",
+          "actor": "T.J. Miller",
+          "image": "rRrVvBxOkyYM5XdLXimShHR1Itn.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-93331-s1",
+      "tmdb": 93331,
+      "type": "tv",
+      "title": "Wolverine Versus Sabretooth: Reborn (Season 1)",
+      "year": 2015,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-212344-s0-e47-47",
+      "tmdb": 212344,
+      "type": "tv",
+      "title": "Marvel Super Heroes: The Lost Episode",
+      "year": 2015,
+      "group": "Modern Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 47,
+        "end": 47
+      }
+    },
+    {
+      "key": "animation-tv-63181-s0-e1-10",
+      "tmdb": 63181,
+      "type": "tv",
+      "title": "Guardians of the Galaxy: Origins",
+      "year": 2015,
+      "group": "Modern Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 1,
+        "end": 10
+      }
+    },
+    {
+      "key": "animation-tv-63181-s1",
+      "tmdb": 63181,
+      "type": "tv",
+      "title": "Marvel's Guardians of the Galaxy (Season 1)",
+      "year": 2015,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Peter Quill / Star-Lord (2015)",
+          "actor": "Will Friedle",
+          "image": "Ao3fp9f4loVQ1Vvk6ph8HU5p0Lu.jpg"
+        },
+        {
+          "name": "Rocket Raccoon (2015)",
+          "actor": "Trevor Devall",
+          "image": "iCFqgVzkhLkMOw9DKmUmfQ3OyCZ.jpg"
+        },
+        {
+          "name": "Gamora (2015)",
+          "actor": "Vanessa Marshall",
+          "image": "yZsWfaiOxaN5MZkWIKPbxz1KKS1.jpg"
+        },
+        {
+          "name": "Drax the Destroyer (2015)",
+          "actor": "David Sobolov",
+          "image": "eOBHvvlfQQ4b4120YJ2c2C7anKR.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-movie-368304",
+      "tmdb": 368304,
+      "type": "movie",
+      "title": "LEGO Marvel Super Heroes: Avengers Reassembled!",
+      "year": 2015,
+      "group": "Modern Era"
+    },
+    {
+      "key": "animation-movie-372631",
+      "tmdb": 372631,
+      "type": "movie",
+      "title": "Marvel Super Hero Adventures: Frost Fight!",
+      "year": 2015,
+      "group": "Modern Era"
+    },
+    {
+      "key": "animation-tv-34391-s4",
+      "tmdb": 34391,
+      "type": "tv",
+      "title": "Marvel's Ultimate Spider-Man (Season 4)",
+      "year": 2016,
+      "group": "Modern Era",
+      "seasons": [
+        4
+      ]
+    },
+    {
+      "key": "animation-tv-59427-s3",
+      "tmdb": 59427,
+      "type": "tv",
+      "title": "Avengers Assemble (Season 3)",
+      "year": 2016,
+      "group": "Modern Era",
+      "seasons": [
+        3
+      ]
+    },
+    {
+      "key": "animation-movie-422153",
+      "tmdb": 422153,
+      "type": "movie",
+      "title": "Hulk: Where Monsters Dwell",
+      "year": 2016,
+      "group": "Modern Era"
+    },
+    {
+      "key": "animation-tv-112193-s1",
+      "tmdb": 112193,
+      "type": "tv",
+      "title": "Marvel's Ultimate Comics (Season 1)",
+      "year": 2016,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-85324-s1",
+      "tmdb": 85324,
+      "type": "tv",
+      "title": "Marvel Funko Shorts (Season 1)",
+      "year": 2016,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-63181-s0-e11-16",
+      "tmdb": 63181,
+      "type": "tv",
+      "title": "Guardians of the Galaxy: Shorts",
+      "year": 2017,
+      "group": "Modern Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 11,
+        "end": 16
+      }
+    },
+    {
+      "key": "animation-tv-70784-s1",
+      "tmdb": 70784,
+      "type": "tv",
+      "title": "Marvel's Rocket & Groot (Season 1)",
+      "year": 2017,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-63181-s2",
+      "tmdb": 63181,
+      "type": "tv",
+      "title": "Marvel's Guardians of the Galaxy (Season 2)",
+      "year": 2017,
+      "group": "Modern Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-59427-s0-e1-5",
+      "tmdb": 59427,
+      "type": "tv",
+      "title": "Avengers Assemble: Secret Wars Shorts",
+      "year": 2017,
+      "group": "Modern Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 1,
+        "end": 5
+      }
+    },
+    {
+      "key": "animation-tv-73919-s1",
+      "tmdb": 73919,
+      "type": "tv",
+      "title": "Marvel's Ant-Man (Season 1)",
+      "year": 2017,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-59427-s4",
+      "tmdb": 59427,
+      "type": "tv",
+      "title": "Avengers Assemble (Season 4)",
+      "year": 2017,
+      "group": "Modern Era",
+      "seasons": [
+        4
+      ]
+    },
+    {
+      "key": "animation-tv-91278-s1",
+      "tmdb": 91278,
+      "type": "tv",
+      "title": "Marvel's Future Avengers (Season 1)",
+      "year": 2017,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Makoto / Hurricane (2017)",
+          "actor": "Aki Kanada",
+          "image": "bieLnY3pDp3cK081Bopr9DBqMqA.jpg"
+        },
+        {
+          "name": "Chloe / Charade (2017)",
+          "actor": "Juri Kimura",
+          "image": "rZ5bMRKTgZw2DQyIwdp6FkbPl1t.jpg"
+        },
+        {
+          "name": "Adi / Codec (2017)",
+          "actor": "Atsushi Tamaru",
+          "image": "coh8N88X0eBIHfPgHE9qFMrUMCD.jpg"
+        },
+        {
+          "name": "Bruno / Twister (2017)",
+          "actor": "Shinya Hamazoe",
+          "image": "cO0iNO9YfiO91rzabUmu05AaJGf.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-72705-s0-e1-1",
+      "tmdb": 72705,
+      "type": "tv",
+      "title": "Marvel's Spider-Man: Origins",
+      "year": 2017,
+      "group": "Modern Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 1,
+        "end": 1
+      }
+    },
+    {
+      "key": "animation-tv-72705-s1",
+      "tmdb": 72705,
+      "type": "tv",
+      "title": "Marvel's Spider-Man (Season 1)",
+      "year": 2017,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Peter Parker / Spider-Man (2017)",
+          "actor": "Robbie Daymond",
+          "image": "1Wu13TUN1FiTOx6K7nIDQo63SAX.jpg"
+        },
+        {
+          "name": "Miles Morales (2017)",
+          "actor": "Nadji Jeter",
+          "image": "cG48MotQHIvqIe6Vz82TiXXWFDz.jpg"
+        },
+        {
+          "name": "Max Modell (2017)",
+          "actor": "Fred Tatasciore",
+          "image": "8YCIAGSWcxeTmPfOWMtVjLSwGOH.jpg"
+        },
+        {
+          "name": "Gwen Stacy (2017)",
+          "actor": "Laura Bailey",
+          "image": "xrq33v9N78hhmApcfkoYx0TAw1A.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-93508-s1",
+      "tmdb": 93508,
+      "type": "tv",
+      "title": "Marvel Super Hero Adventures (Season 1)",
+      "year": 2017,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-103396-s1",
+      "tmdb": 103396,
+      "type": "tv",
+      "title": "The Fury Files (Season 1)",
+      "year": 2017,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-68665-s1",
+      "tmdb": 68665,
+      "type": "tv",
+      "title": "Big Hero 6 The Series (Season 1)",
+      "year": 2017,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Baymax (2017)",
+          "actor": "Scott Adsit",
+          "image": "hhFWlYAasLldXD1fvzwmmzo9X43.jpg"
+        },
+        {
+          "name": "Hiro (2017)",
+          "actor": "Ryan Potter",
+          "image": "f5AwjHKCWFD5K6YbesbMGSHEchs.jpg"
+        },
+        {
+          "name": "Aunt Cass (2017)",
+          "actor": "Maya Rudolph",
+          "image": "bpEVMFMyHEQ8wLdii9WKB279w8p.jpg"
+        },
+        {
+          "name": "Honey Lemon (2017)",
+          "actor": "Genesis Rodriguez",
+          "image": "gUI9KADVjfHiI8nMc87hkeaWEF3.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-103212-s1",
+      "tmdb": 103212,
+      "type": "tv",
+      "title": "LEGO Marvel Super Heroes - Guardians of the Galaxy: The Thanos Threat (Season 1)",
+      "year": 2017,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-103396-s2",
+      "tmdb": 103396,
+      "type": "tv",
+      "title": "The Fury Files (Season 2)",
+      "year": 2017,
+      "group": "Modern Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-63181-s3",
+      "tmdb": 63181,
+      "type": "tv",
+      "title": "Marvel's Guardians of the Galaxy (Season 3)",
+      "year": 2018,
+      "group": "Modern Era",
+      "seasons": [
+        3
+      ]
+    },
+    {
+      "key": "animation-tv-103213-s1",
+      "tmdb": 103213,
+      "type": "tv",
+      "title": "LEGO Marvel Super Heroes - Black Panther: Trouble in Wakanda (Season 1)",
+      "year": 2018,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-68665-s0-e1-6",
+      "tmdb": 68665,
+      "type": "tv",
+      "title": "Big Hero 6: Baymax Shorts",
+      "year": 2018,
+      "group": "Modern Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 1,
+        "end": 6
+      }
+    },
+    {
+      "key": "animation-tv-72705-s2",
+      "tmdb": 72705,
+      "type": "tv",
+      "title": "Marvel's Spider-Man (Season 2)",
+      "year": 2018,
+      "group": "Modern Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-91278-s2",
+      "tmdb": 91278,
+      "type": "tv",
+      "title": "Marvel's Future Avengers (Season 2)",
+      "year": 2018,
+      "group": "Modern Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-83043-s1",
+      "tmdb": 83043,
+      "type": "tv",
+      "title": "Marvel Rising: Initiation (Season 1)",
+      "year": 2018,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-68665-s0-e7-9",
+      "tmdb": 68665,
+      "type": "tv",
+      "title": "Big Hero 6: Baymax Dreams",
+      "year": 2018,
+      "group": "Modern Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 7,
+        "end": 9
+      }
+    },
+    {
+      "key": "animation-tv-59427-s5",
+      "tmdb": 59427,
+      "type": "tv",
+      "title": "Avengers Assemble (Season 5)",
+      "year": 2018,
+      "group": "Modern Era",
+      "seasons": [
+        5
+      ]
+    },
+    {
+      "key": "animation-movie-491633",
+      "tmdb": 491633,
+      "type": "movie",
+      "title": "Marvel Rising: Secret Warriors",
+      "year": 2018,
+      "group": "Modern Era",
+      "introduces": [
+        {
+          "name": "Carol Danvers / Captain Marvel (2018)",
+          "actor": "Kim Raver",
+          "image": "o9OYkG0b48125tim78ebyGeC4lO.jpg"
+        },
+        {
+          "name": "Daisy Johnson / Quake (2018)",
+          "actor": "Chloe Bennet",
+          "image": "xVBralOFNCG3sXTcrd4d0wgaB42.jpg"
+        },
+        {
+          "name": "Doreen Green / Squirrel Girl (2018)",
+          "actor": "Milana Vayntrub",
+          "image": "i5Cou9ExwTZvRRtl79V75CsI7oC.jpg"
+        },
+        {
+          "name": "Kamala Khan / Ms. Marvel (2018)",
+          "actor": "Kathreen Khavari",
+          "image": "maa5uhT9np44gi1lNWBAbOyOrWv.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-93508-s2",
+      "tmdb": 93508,
+      "type": "tv",
+      "title": "Marvel Super Hero Adventures (Season 2)",
+      "year": 2018,
+      "group": "Modern Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-68665-s0-e10-14",
+      "tmdb": 68665,
+      "type": "tv",
+      "title": "Big Hero 6: Big Chibi 6 (2018)",
+      "year": 2018,
+      "group": "Modern Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 10,
+        "end": 14
+      }
+    },
+    {
+      "key": "animation-movie-576743",
+      "tmdb": 576743,
+      "type": "movie",
+      "title": "Marvel Rising: Chasing Ghosts",
+      "year": 2019,
+      "group": "Modern Era"
+    },
+    {
+      "key": "animation-tv-68665-s0-e15-21",
+      "tmdb": 68665,
+      "type": "tv",
+      "title": "Big Hero 6: Big Chibi 6 (2019)",
+      "year": 2019,
+      "group": "Modern Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 15,
+        "end": 21
+      }
+    },
+    {
+      "key": "animation-tv-231212-s1",
+      "tmdb": 231212,
+      "type": "tv",
+      "title": "Marvel Rising: Ultimate Comics (Season 1)",
+      "year": 2019,
+      "group": "Modern Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-93508-s0-e1-15",
+      "tmdb": 93508,
+      "type": "tv",
+      "title": "Marvel Super Hero Adventures: Shorts (2019)",
+      "year": 2019,
+      "group": "Modern Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 1,
+        "end": 15
+      }
+    },
+    {
+      "key": "animation-movie-583055",
+      "tmdb": 583055,
+      "type": "movie",
+      "title": "Spider-Ham: Caught in a Ham",
+      "year": 2019,
+      "group": "Modern Era"
+    },
+    {
+      "key": "animation-movie-583209",
+      "tmdb": 583209,
+      "type": "movie",
+      "title": "Marvel Rising: Heart of Iron",
+      "year": 2019,
+      "group": "Modern Era"
+    },
+    {
+      "key": "animation-tv-93508-s3",
+      "tmdb": 93508,
+      "type": "tv",
+      "title": "Marvel Super Hero Adventures (Season 3)",
+      "year": 2019,
+      "group": "Modern Era",
+      "seasons": [
+        3
+      ]
+    },
+    {
+      "key": "animation-tv-68665-s0-e22-24",
+      "tmdb": 68665,
+      "type": "tv",
+      "title": "Big Hero 6: Baymax & Mochi",
+      "year": 2019,
+      "group": "Modern Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 22,
+        "end": 24
+      }
+    },
+    {
+      "key": "animation-tv-68665-s2",
+      "tmdb": 68665,
+      "type": "tv",
+      "title": "Big Hero 6 The Series (Season 2)",
+      "year": 2019,
+      "group": "Modern Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-movie-622230",
+      "tmdb": 622230,
+      "type": "movie",
+      "title": "LEGO Marvel Spider-Man: Vexed by Venom",
+      "year": 2019,
+      "group": "Modern Era"
+    },
+    {
+      "key": "animation-movie-592687",
+      "tmdb": 592687,
+      "type": "movie",
+      "title": "Marvel Rising: Battle of the Bands",
+      "year": 2019,
+      "group": "Modern Era"
+    },
+    {
+      "key": "animation-movie-592688",
+      "tmdb": 592688,
+      "type": "movie",
+      "title": "Marvel Rising: Operation Shuri",
+      "year": 2019,
+      "group": "Modern Era"
+    },
+    {
+      "key": "animation-movie-592689",
+      "tmdb": 592689,
+      "type": "movie",
+      "title": "Marvel Rising: Playing with Fire",
+      "year": 2019,
+      "group": "Modern Era"
+    },
+    {
+      "key": "animation-tv-93508-s4",
+      "tmdb": 93508,
+      "type": "tv",
+      "title": "Marvel Super Hero Adventures (Season 4)",
+      "year": 2020,
+      "group": "Multiverse Era",
+      "seasons": [
+        4
+      ]
+    },
+    {
+      "key": "animation-tv-72705-s3",
+      "tmdb": 72705,
+      "type": "tv",
+      "title": "Marvel's Spider-Man (Season 3)",
+      "year": 2020,
+      "group": "Multiverse Era",
+      "seasons": [
+        3
+      ]
+    },
+    {
+      "key": "animation-tv-113903-s1",
+      "tmdb": 113903,
+      "type": "tv",
+      "title": "Marvel Battleworld: Mystery of the Thanostones (Season 1)",
+      "year": 2020,
+      "group": "Multiverse Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-68665-s0-e25-26",
+      "tmdb": 68665,
+      "type": "tv",
+      "title": "Big Hero 6: Baymax Dreams (2020)",
+      "year": 2020,
+      "group": "Multiverse Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 25,
+        "end": 26
+      }
+    },
+    {
+      "key": "animation-tv-68665-s3",
+      "tmdb": 68665,
+      "type": "tv",
+      "title": "Big Hero 6 The Series (Season 3)",
+      "year": 2020,
+      "group": "Multiverse Era",
+      "seasons": [
+        3
+      ]
+    },
+    {
+      "key": "animation-tv-112851-s1",
+      "tmdb": 112851,
+      "type": "tv",
+      "title": "LEGO Marvel Avengers: Climate Conundrum (Season 1)",
+      "year": 2020,
+      "group": "Multiverse Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-68665-s0-e27-27",
+      "tmdb": 68665,
+      "type": "tv",
+      "title": "Big Hero 6: Fred's Glitch",
+      "year": 2021,
+      "group": "Multiverse Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 27,
+        "end": 27
+      }
+    },
+    {
+      "key": "animation-tv-93508-s0-e16-16",
+      "tmdb": 93508,
+      "type": "tv",
+      "title": "Marvel Super Hero Adventures: Meet Miles Morales",
+      "year": 2021,
+      "group": "Multiverse Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 16,
+        "end": 16
+      }
+    },
+    {
+      "key": "animation-tv-111312-s1",
+      "tmdb": 111312,
+      "type": "tv",
+      "title": "Marvel's M.O.D.O.K. (Season 1)",
+      "year": 2021,
+      "group": "Multiverse Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "George Tarleton / M.O.D.O.K. (2021)",
+          "actor": "Patton Oswalt",
+          "image": "ljQvjbPmcIAl205Lb2Mu4CW8WO7.jpg"
+        },
+        {
+          "name": "Melissa Tarleton (2021)",
+          "actor": "Melissa Fumero",
+          "image": "mKwnGOzHr0lSIs8BzPGoJhT3F7I.jpg"
+        },
+        {
+          "name": "Jodie Ramirez-Tarleton (2021)",
+          "actor": "Aimee Garcia",
+          "image": "n0hKZHujbdzjkti2y4s7w48boTB.jpg"
+        },
+        {
+          "name": "Louis 'Lou' Tarleton (2021)",
+          "actor": "Ben Schwartz",
+          "image": "hWEQe66jXUAGVhbU5dy8s0IrrAQ.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-136455-s1",
+      "tmdb": 136455,
+      "type": "tv",
+      "title": "Marvel Battleworld: Treachery at Twilight (Season 1)",
+      "year": 2021,
+      "group": "Multiverse Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-127635-s0-e1-11",
+      "tmdb": 127635,
+      "type": "tv",
+      "title": "Spidey and His Amazing Friends: Shorts (2021)",
+      "year": 2021,
+      "group": "Multiverse Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 1,
+        "end": 11
+      }
+    },
+    {
+      "key": "animation-tv-127635-s1",
+      "tmdb": 127635,
+      "type": "tv",
+      "title": "Spidey and His Amazing Friends (Season 1)",
+      "year": 2021,
+      "group": "Multiverse Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Peter Parker / Spider-Man (Spidey) (2021)",
+          "actor": "Benjamin Valic",
+          "image": "vpedWcdmhA9Fa6SiRDD7IKwgDey.jpg"
+        },
+        {
+          "name": "Gwen Stacy / Ghost-Spider (2021)",
+          "actor": "Lily Sanfelippo",
+          "image": "cbHIRjyzzFlbabaz6C0BQWNZCa2.jpg"
+        },
+        {
+          "name": "Miles Morales / Spider-Man (Spin) (2021)",
+          "actor": "Jakari Fraser",
+          "image": "bjlJKjrptiCJ3kt8u8F6tkFDHne.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-movie-899249",
+      "tmdb": 899249,
+      "type": "movie",
+      "title": "LEGO Marvel Avengers: Loki in Training",
+      "year": 2021,
+      "group": "Multiverse Era"
+    },
+    {
+      "key": "animation-tv-133903-s1",
+      "tmdb": 133903,
+      "type": "tv",
+      "title": "Marvel's Hit-Monkey (Season 1)",
+      "year": 2021,
+      "group": "Multiverse Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Monkey (2021)",
+          "actor": "Fred Tatasciore",
+          "image": "8YCIAGSWcxeTmPfOWMtVjLSwGOH.jpg"
+        },
+        {
+          "name": "Bryce (2021)",
+          "actor": "Jason Sudeikis",
+          "image": "uuacnP9DOHMsmj8FhBi0cWWDgrn.jpg"
+        },
+        {
+          "name": "Akiko (2021)",
+          "actor": "Olivia Munn",
+          "image": "ha4W3WfxBopQK2FZmVochNrN1GT.jpg"
+        },
+        {
+          "name": "Haruka (2021)",
+          "actor": "Ally Maki",
+          "image": "jLeL0NSbV1j0snQugmFGzXhFbmv.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-movie-940543",
+      "tmdb": 940543,
+      "type": "movie",
+      "title": "LEGO Marvel Avengers: Time Twisted",
+      "year": 2022,
+      "group": "Multiverse Era"
+    },
+    {
+      "key": "animation-tv-114466-s1",
+      "tmdb": 114466,
+      "type": "tv",
+      "title": "Baymax! (Season 1)",
+      "year": 2022,
+      "group": "Multiverse Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Baymax (2022)",
+          "actor": "Scott Adsit",
+          "image": "hhFWlYAasLldXD1fvzwmmzo9X43.jpg"
+        },
+        {
+          "name": "Hiro (2022)",
+          "actor": "Ryan Potter",
+          "image": "f5AwjHKCWFD5K6YbesbMGSHEchs.jpg"
+        },
+        {
+          "name": "Aunt Cass (2022)",
+          "actor": "Maya Rudolph",
+          "image": "bpEVMFMyHEQ8wLdii9WKB279w8p.jpg"
+        },
+        {
+          "name": "Ali (2022)",
+          "actor": "Zeno Robinson",
+          "image": "PyoUSDPm4AiGcp6W2WTBD2zSMt.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-127635-s0-e12-21",
+      "tmdb": 127635,
+      "type": "tv",
+      "title": "Spidey and His Amazing Friends: Shorts (2022)",
+      "year": 2022,
+      "group": "Multiverse Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 12,
+        "end": 21
+      }
+    },
+    {
+      "key": "animation-tv-232125-s1",
+      "tmdb": 232125,
+      "type": "tv",
+      "title": "I Am Groot (Season 1)",
+      "year": 2022,
+      "group": "Multiverse Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Baby Groot (2022)",
+          "actor": "Vin Diesel",
+          "image": "nZdVry7lnUkE24PnXakok9okvL4.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-127635-s2",
+      "tmdb": 127635,
+      "type": "tv",
+      "title": "Spidey and His Amazing Friends (Season 2)",
+      "year": 2022,
+      "group": "Multiverse Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-92788-s1",
+      "tmdb": 92788,
+      "type": "tv",
+      "title": "Marvel's Moon Girl and Devil Dinosaur (Season 1)",
+      "year": 2023,
+      "group": "Multiverse Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Moon Girl / Lunella (2023)",
+          "actor": "Diamond White",
+          "image": "tyuArlhNIl0WvhefEBXqM6Na7Mj.jpg"
+        },
+        {
+          "name": "Devil Dinosaur (2023)",
+          "actor": "Fred Tatasciore",
+          "image": "8YCIAGSWcxeTmPfOWMtVjLSwGOH.jpg"
+        },
+        {
+          "name": "Mimi (2023)",
+          "actor": "Alfre Woodard",
+          "image": "erXesg092Pi7SHKEK2UHeimPPKf.jpg"
+        },
+        {
+          "name": "Pops (2023)",
+          "actor": "Gary Anthony Williams",
+          "image": "96BbiV8rQOeGyoDxgrepRd6lUjm.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-movie-1106299",
+      "tmdb": 1106299,
+      "type": "movie",
+      "title": "The Spider Within: A Spider-Verse Story",
+      "year": 2023,
+      "group": "Multiverse Era"
+    },
+    {
+      "key": "animation-tv-232125-s2",
+      "tmdb": 232125,
+      "type": "tv",
+      "title": "I Am Groot (Season 2)",
+      "year": 2023,
+      "group": "Multiverse Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-127635-s0-e22-27",
+      "tmdb": 127635,
+      "type": "tv",
+      "title": "Spidey and His Amazing Friends: Shorts (2023)",
+      "year": 2023,
+      "group": "Multiverse Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 22,
+        "end": 27
+      }
+    },
+    {
+      "key": "animation-movie-1154598",
+      "tmdb": 1154598,
+      "type": "movie",
+      "title": "LEGO Marvel Avengers: Code Red",
+      "year": 2023,
+      "group": "Multiverse Era"
+    },
+    {
+      "key": "animation-tv-127635-s3",
+      "tmdb": 127635,
+      "type": "tv",
+      "title": "Spidey and His Amazing Friends (Season 3)",
+      "year": 2024,
+      "group": "Multiverse Era",
+      "seasons": [
+        3
+      ]
+    },
+    {
+      "key": "animation-tv-92788-s2",
+      "tmdb": 92788,
+      "type": "tv",
+      "title": "Marvel's Moon Girl and Devil Dinosaur (Season 2)",
+      "year": 2024,
+      "group": "Multiverse Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-138502-s1",
+      "tmdb": 138502,
+      "type": "tv",
+      "title": "X-Men '97 (Season 1)",
+      "year": 2024,
+      "group": "Multiverse Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Cyclops (2024)",
+          "actor": "Ray Chase",
+          "image": "xeJKJnvIwItI90roo7mMUduBbbq.jpg"
+        },
+        {
+          "name": "Jean Grey (2024)",
+          "actor": "Jennifer Hale",
+          "image": "oNQCrdiSm0mABCcE5YaHwuZQK8X.jpg"
+        },
+        {
+          "name": "Wolverine (2024)",
+          "actor": "Cal Dodd",
+          "image": "lnBlxGfIGnXxKkULmQ2bJYYbFNf.jpg"
+        },
+        {
+          "name": "Beast (2024)",
+          "actor": "George Buza",
+          "image": "dQ3auD3785T0o5kJK67HmocMQR2.jpg"
+        },
+        {
+          "name": "Rogue (2024)",
+          "actor": "Lenore Zann",
+          "image": "qOuxxt2zybggVDl1NiQloVIVFNU.jpg"
+        },
+        {
+          "name": "Jubilee (2024)",
+          "actor": "Holly Chou",
+          "image": "8sPU4zmJIwHk2qJ63wxOTnEcrS4.jpg"
+        },
+        {
+          "name": "Magneto (2024)",
+          "actor": "Matthew Waterson",
+          "image": "eqL4KlMVQrL5yZrF1YDXKz5gHIj.jpg"
+        },
+        {
+          "name": "Storm (2024)",
+          "actor": "Alison Sealy-Smith",
+          "image": "w4TSJBggA4c1YnXenKIOHYwuLla.jpg"
+        },
+        {
+          "name": "Professor X (2024)",
+          "actor": "Ross Marquand",
+          "image": "2CxkVPimin0c2v7fUK3MGjgEnLt.jpg"
+        },
+        {
+          "name": "Morph (2024)",
+          "actor": "JP Karliak",
+          "image": "7Rc3n8KmKUaztqfsIpddO1a2ggn.jpg"
+        },
+        {
+          "name": "Sunspot (2024)",
+          "actor": "Gui Agustini"
+        },
+        {
+          "name": "Val Cooper (2024)",
+          "actor": "Catherine Disher",
+          "image": "4KQR1ke8UdW4y0HMUCARIAG4Dwk.jpg"
+        },
+        {
+          "name": "Nightcrawler (2024)",
+          "actor": "Adrian Hough",
+          "image": "58REQAaSAbiAnCptqrhx6bDhTQc.jpg"
+        },
+        {
+          "name": "Forge (2024)",
+          "actor": "Gil Birmingham",
+          "image": "bWYOwtq0zUgpbEhTyiJHo2TmVju.jpg"
+        },
+        {
+          "name": "Mister Sinister (2024)",
+          "actor": "Chris Britton",
+          "image": "aglAvk5ctIPWVWsGHX5T41Cna2V.jpg"
+        },
+        {
+          "name": "Cable (2024)",
+          "actor": "Chris Potter",
+          "image": "buOqRGFZH26b3E9UnxFBphRg9ON.jpg"
+        },
+        {
+          "name": "Gambit (2024)",
+          "actor": "AJ LoCascio",
+          "image": "pHycR75zn1mnGzDTEbxwXj1728P.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-127635-s0-e28-32",
+      "tmdb": 127635,
+      "type": "tv",
+      "title": "Spidey and His Amazing Friends: Shorts (2024)",
+      "year": 2024,
+      "group": "Multiverse Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 28,
+        "end": 32
+      }
+    },
+    {
+      "key": "animation-tv-92788-s0-e1-8",
+      "tmdb": 92788,
+      "type": "tv",
+      "title": "Moon Girl and Devil Dinosaur: Lab Shorts",
+      "year": 2024,
+      "group": "Multiverse Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 1,
+        "end": 8
+      }
+    },
+    {
+      "key": "animation-tv-133903-s2",
+      "tmdb": 133903,
+      "type": "tv",
+      "title": "Marvel's Hit-Monkey (Season 2)",
+      "year": 2024,
+      "group": "Multiverse Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-movie-1359227",
+      "tmdb": 1359227,
+      "type": "movie",
+      "title": "LEGO Marvel Avengers: Mission Demolition",
+      "year": 2024,
+      "group": "Multiverse Era"
+    },
+    {
+      "key": "animation-tv-138503-s1",
+      "tmdb": 138503,
+      "type": "tv",
+      "title": "Your Friendly Neighborhood Spider-Man (Season 1)",
+      "year": 2025,
+      "group": "Multiverse Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Spider-Man / Peter Parker (2025)",
+          "actor": "Hudson Thames",
+          "image": "7VpYPW62UlqwFhKyhN7tR1olv4X.jpg"
+        },
+        {
+          "name": "Pearl Pangan (2025)",
+          "actor": "Cathy Ang",
+          "image": "nF4MFh0ds8gbuJV9OaxodhUIfTN.jpg"
+        },
+        {
+          "name": "May Parker (2025)",
+          "actor": "Kari Wahlgren",
+          "image": "kc0BOnSdzCfq8w9qoNVEm5K12x1.jpg"
+        },
+        {
+          "name": "Lonnie Lincoln (2025)",
+          "actor": "Eugene Byrd",
+          "image": "4Vs64bmZC4MgOnwIhGEeZWUw7q1.jpg"
+        },
+        {
+          "name": "Norman Osborn (2025)",
+          "actor": "Colman Domingo",
+          "image": "t0cgfvtA7Thxnrtj5baRi656zlc.jpg"
+        },
+        {
+          "name": "Nico Minoru (2025)",
+          "actor": "Grace Song",
+          "image": "5QQQSk8BfZfepGUwxeiLBJtFJcV.jpg"
+        },
+        {
+          "name": "Harry Osborn (2025)",
+          "actor": "Zeno Robinson",
+          "image": "PyoUSDPm4AiGcp6W2WTBD2zSMt.jpg"
+        },
+        {
+          "name": "Chameleon (2025)",
+          "actor": "Roger Craig Smith",
+          "image": "6oE356GbRHAf91Llw7LDpvsAf5L.jpg"
+        },
+        {
+          "name": "Bentley Wittman (2025)",
+          "actor": "Paul F. Tompkins",
+          "image": "pL9v2aubEAOSW0lgrWyP0vvGr34.jpg"
+        },
+        {
+          "name": "Finesse (2025)",
+          "actor": "Anjali Kunapaneni"
+        }
+      ]
+    },
+    {
+      "key": "animation-tv-127635-s4",
+      "tmdb": 127635,
+      "type": "tv",
+      "title": "Spidey and His Amazing Friends (Season 4)",
+      "year": 2025,
+      "group": "Multiverse Era",
+      "seasons": [
+        4
+      ]
+    },
+    {
+      "key": "animation-tv-127635-s0-e33-42",
+      "tmdb": 127635,
+      "type": "tv",
+      "title": "Spidey and His Amazing Friends: Shorts (2025)",
+      "year": 2025,
+      "group": "Multiverse Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 33,
+        "end": 42
+      }
+    },
+    {
+      "key": "animation-tv-294895-s1",
+      "tmdb": 294895,
+      "type": "tv",
+      "title": "Meet Iron Man and His Awesome Friends (Season 1)",
+      "year": 2025,
+      "group": "Multiverse Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-274388-s1",
+      "tmdb": 274388,
+      "type": "tv",
+      "title": "Iron Man and His Awesome Friends (Season 1)",
+      "year": 2025,
+      "group": "Multiverse Era",
+      "seasons": [
+        1
+      ],
+      "introduces": [
+        {
+          "name": "Iron Man / Tony Stark (2025)",
+          "actor": "Mason Blomberg",
+          "image": "w7z7RRj5cBCWfOSWzyUfVJeRD8l.jpg"
+        },
+        {
+          "name": "Ironheart / Riri Williams (2025)",
+          "actor": "Kapri Ladd"
+        },
+        {
+          "name": "Iron Hulk / Amadeus Cho (2025)",
+          "actor": "Aidyn James Ahn",
+          "image": "oCkj5AksgUuPskka9Y1QLfUCsJk.jpg"
+        },
+        {
+          "name": "Ultron (2025)",
+          "actor": "Tony Hale",
+          "image": "3dEyZgTye0Ec17VGKp0mJ3aU6ty.jpg"
+        },
+        {
+          "name": "Iron Pup / Gamma (2025)",
+          "actor": "Fred Tatasciore",
+          "image": "8YCIAGSWcxeTmPfOWMtVjLSwGOH.jpg"
+        },
+        {
+          "name": "Vision (2025)",
+          "actor": "David Kaye",
+          "image": "izxtFSio5twcVA1oJWPvobxpcZj.jpg"
+        }
+      ]
+    },
+    {
+      "key": "animation-movie-1564058",
+      "tmdb": 1564058,
+      "type": "movie",
+      "title": "Spidey and Iron Man: Avengers Team Up!",
+      "year": 2025,
+      "group": "Multiverse Era"
+    },
+    {
+      "key": "animation-movie-1823586",
+      "tmdb": 1823586,
+      "type": "movie",
+      "title": "A Merry Marvel Christmas Carol",
+      "year": 2025,
+      "group": "Multiverse Era"
+    },
+    {
+      "key": "animation-tv-305165-s1",
+      "tmdb": 305165,
+      "type": "tv",
+      "title": "LEGO Marvel Avengers: Strange Tails (Season 1)",
+      "year": 2025,
+      "group": "Multiverse Era",
+      "seasons": [
+        1
+      ]
+    },
+    {
+      "key": "animation-tv-127635-s0-e43-52",
+      "tmdb": 127635,
+      "type": "tv",
+      "title": "Spidey and His Amazing Friends: Shorts (2026)",
+      "year": 2026,
+      "group": "Multiverse Era",
+      "seasons": [
+        0
+      ],
+      "episodeRange": {
+        "start": 43,
+        "end": 52
+      }
+    },
+    {
+      "key": "animation-tv-138502-s2",
+      "tmdb": 138502,
+      "type": "tv",
+      "title": "X-Men '97 (Season 2)",
+      "year": 2026,
+      "group": "Multiverse Era",
+      "seasons": [
+        2
+      ]
+    },
+    {
+      "key": "animation-tv-127635-s5",
+      "tmdb": 127635,
+      "type": "tv",
+      "title": "Spidey and His Amazing Friends (Season 5)",
+      "year": 2026,
+      "group": "Multiverse Era",
+      "seasons": [
+        5
+      ]
+    },
+    {
+      "key": "animation-movie-1750432",
+      "tmdb": 1750432,
+      "type": "movie",
+      "title": "Spidey and the Avengers: Halloween Team-Up!",
+      "year": 2026,
+      "group": "Multiverse Era"
+    }
+  ],
+  "routes": {
+    "release": {
+      "name": "Release Order",
+      "description": "Explore Marvel animation from 1966 through 2026, including films, television seasons, shorts and selected specials.",
+      "keys": [
+        "animation-tv-2164-s1",
+        "animation-tv-1482-s1",
+        "animation-tv-1651-s1",
+        "animation-tv-1482-s2",
+        "animation-tv-1482-s3",
+        "animation-tv-2373-s1",
+        "animation-tv-2271-s1",
+        "animation-tv-4784-s1",
+        "animation-movie-90450",
+        "animation-movie-3066",
+        "animation-tv-1269-s1",
+        "animation-tv-3973-s1",
+        "animation-tv-1269-s2",
+        "animation-tv-11328-s1",
+        "animation-tv-1269-s3",
+        "animation-movie-201685",
+        "animation-tv-225656-s1",
+        "animation-tv-4574-s1",
+        "animation-tv-4574-s2",
+        "animation-tv-4574-s3",
+        "animation-tv-2901-s1",
+        "animation-tv-3097-s1",
+        "animation-tv-888-s1",
+        "animation-tv-888-s2",
+        "animation-tv-4574-s4",
+        "animation-tv-2901-s2",
+        "animation-tv-3097-s2",
+        "animation-tv-888-s3",
+        "animation-tv-4574-s5",
+        "animation-tv-6332-s1",
+        "animation-tv-888-s4",
+        "animation-tv-888-s5",
+        "animation-tv-6332-s2",
+        "animation-tv-1130-s1",
+        "animation-tv-10079-s1",
+        "animation-tv-1300-s1",
+        "animation-tv-668-s1",
+        "animation-tv-668-s2",
+        "animation-tv-668-s3",
+        "animation-tv-1664-s1",
+        "animation-tv-668-s4",
+        "animation-movie-14609",
+        "animation-movie-14611",
+        "animation-tv-132-s1",
+        "animation-movie-13647",
+        "animation-movie-14830",
+        "animation-tv-3854-s1",
+        "animation-movie-14613",
+        "animation-tv-6549-s1",
+        "animation-movie-394355",
+        "animation-tv-212344-s0-e1-1",
+        "animation-tv-212344-s1",
+        "animation-tv-7330-s1",
+        "animation-tv-3854-s2",
+        "animation-tv-77269-s1",
+        "animation-tv-21781-s1",
+        "animation-tv-117657-s1",
+        "animation-tv-19757-s1",
+        "animation-movie-30675",
+        "animation-tv-212344-s0-e7-17",
+        "animation-tv-45418-s1",
+        "animation-tv-33623-s1",
+        "animation-tv-21781-s2",
+        "animation-tv-77362-s1",
+        "animation-tv-38247-s1",
+        "animation-tv-212344-s0-e23-25",
+        "animation-tv-61753-s1",
+        "animation-tv-43146-s1",
+        "animation-movie-63686",
+        "animation-tv-62798-s1",
+        "animation-tv-7330-s2",
+        "animation-tv-212344-s0-e34-36",
+        "animation-tv-33623-s2",
+        "animation-tv-34391-s1",
+        "animation-tv-57083-s1",
+        "animation-tv-34391-s2",
+        "animation-tv-212344-s0-e39-39",
+        "animation-tv-65364-s1",
+        "animation-movie-169934",
+        "animation-tv-117657-s2",
+        "animation-tv-117657-s3",
+        "animation-tv-117657-s4",
+        "animation-tv-59427-s1",
+        "animation-movie-219225",
+        "animation-tv-40044-s1",
+        "animation-tv-65487-s1",
+        "animation-movie-763861",
+        "animation-movie-230896",
+        "animation-tv-79936-s1",
+        "animation-tv-70801-s1",
+        "animation-movie-257346",
+        "animation-tv-130805-s1",
+        "animation-tv-34391-s3",
+        "animation-movie-284274",
+        "animation-tv-125540-s1",
+        "animation-tv-59427-s2",
+        "animation-tv-40044-s2",
+        "animation-movie-177572",
+        "animation-tv-93331-s1",
+        "animation-tv-212344-s0-e47-47",
+        "animation-tv-63181-s0-e1-10",
+        "animation-tv-63181-s1",
+        "animation-movie-368304",
+        "animation-movie-372631",
+        "animation-tv-34391-s4",
+        "animation-tv-59427-s3",
+        "animation-movie-422153",
+        "animation-tv-112193-s1",
+        "animation-tv-85324-s1",
+        "animation-tv-63181-s0-e11-16",
+        "animation-tv-70784-s1",
+        "animation-tv-63181-s2",
+        "animation-tv-59427-s0-e1-5",
+        "animation-tv-73919-s1",
+        "animation-tv-59427-s4",
+        "animation-tv-91278-s1",
+        "animation-tv-72705-s0-e1-1",
+        "animation-tv-72705-s1",
+        "animation-tv-93508-s1",
+        "animation-tv-103396-s1",
+        "animation-tv-68665-s1",
+        "animation-tv-103212-s1",
+        "animation-tv-103396-s2",
+        "animation-tv-63181-s3",
+        "animation-tv-103213-s1",
+        "animation-tv-68665-s0-e1-6",
+        "animation-tv-72705-s2",
+        "animation-tv-91278-s2",
+        "animation-tv-83043-s1",
+        "animation-tv-68665-s0-e7-9",
+        "animation-tv-59427-s5",
+        "animation-movie-491633",
+        "animation-tv-93508-s2",
+        "animation-tv-68665-s0-e10-14",
+        "animation-movie-576743",
+        "animation-tv-68665-s0-e15-21",
+        "animation-tv-231212-s1",
+        "animation-tv-93508-s0-e1-15",
+        "animation-movie-583055",
+        "animation-movie-583209",
+        "animation-tv-93508-s3",
+        "animation-tv-68665-s0-e22-24",
+        "animation-tv-68665-s2",
+        "animation-movie-622230",
+        "animation-movie-592687",
+        "animation-movie-592688",
+        "animation-movie-592689",
+        "animation-tv-93508-s4",
+        "animation-tv-72705-s3",
+        "animation-tv-113903-s1",
+        "animation-tv-68665-s0-e25-26",
+        "animation-tv-68665-s3",
+        "animation-tv-112851-s1",
+        "animation-tv-68665-s0-e27-27",
+        "animation-tv-93508-s0-e16-16",
+        "animation-tv-111312-s1",
+        "animation-tv-136455-s1",
+        "animation-tv-127635-s0-e1-11",
+        "animation-tv-127635-s1",
+        "animation-movie-899249",
+        "animation-tv-133903-s1",
+        "animation-movie-940543",
+        "animation-tv-114466-s1",
+        "animation-tv-127635-s0-e12-21",
+        "animation-tv-232125-s1",
+        "animation-tv-127635-s2",
+        "animation-tv-92788-s1",
+        "animation-movie-1106299",
+        "animation-tv-232125-s2",
+        "animation-tv-127635-s0-e22-27",
+        "animation-movie-1154598",
+        "animation-tv-127635-s3",
+        "animation-tv-92788-s2",
+        "animation-tv-138502-s1",
+        "animation-tv-127635-s0-e28-32",
+        "animation-tv-92788-s0-e1-8",
+        "animation-tv-133903-s2",
+        "animation-movie-1359227",
+        "animation-tv-138503-s1",
+        "animation-tv-127635-s4",
+        "animation-tv-127635-s0-e33-42",
+        "animation-tv-294895-s1",
+        "animation-tv-274388-s1",
+        "animation-movie-1564058",
+        "animation-movie-1823586",
+        "animation-tv-305165-s1",
+        "animation-tv-127635-s0-e43-52",
+        "animation-tv-138502-s2",
+        "animation-tv-127635-s5",
+        "animation-movie-1750432"
+      ]
+    },
+    "spiderman": {
+      "name": "Spider-Man",
+      "description": "Animated adventures from across the Spider-Man multiverse.",
+      "keys": [
+        "animation-tv-1482-s1",
+        "animation-tv-1482-s2",
+        "animation-tv-1482-s3",
+        "animation-tv-4784-s1",
+        "animation-tv-1269-s1",
+        "animation-tv-3973-s1",
+        "animation-tv-1269-s2",
+        "animation-tv-1269-s3",
+        "animation-tv-888-s1",
+        "animation-tv-888-s2",
+        "animation-tv-888-s3",
+        "animation-tv-888-s4",
+        "animation-tv-888-s5",
+        "animation-tv-10079-s1",
+        "animation-tv-1664-s1",
+        "animation-tv-3854-s1",
+        "animation-tv-3854-s2",
+        "animation-tv-77269-s1",
+        "animation-tv-34391-s1",
+        "animation-tv-34391-s2",
+        "animation-tv-34391-s3",
+        "animation-tv-34391-s4",
+        "animation-tv-72705-s0-e1-1",
+        "animation-tv-72705-s1",
+        "animation-tv-72705-s2",
+        "animation-movie-583055",
+        "animation-movie-622230",
+        "animation-tv-72705-s3",
+        "animation-tv-127635-s0-e1-11",
+        "animation-tv-127635-s1",
+        "animation-tv-127635-s0-e12-21",
+        "animation-tv-127635-s2",
+        "animation-movie-1106299",
+        "animation-tv-127635-s0-e22-27",
+        "animation-tv-127635-s3",
+        "animation-tv-127635-s0-e28-32",
+        "animation-tv-138503-s1",
+        "animation-tv-127635-s4",
+        "animation-tv-127635-s0-e33-42",
+        "animation-movie-1564058",
+        "animation-tv-127635-s0-e43-52",
+        "animation-tv-127635-s5",
+        "animation-movie-1750432"
+      ]
+    },
+    "xmen": {
+      "name": "X-Men",
+      "description": "The animated adventures of the X-Men, Wolverine and other mutants.",
+      "keys": [
+        "animation-tv-225656-s1",
+        "animation-tv-4574-s1",
+        "animation-tv-4574-s2",
+        "animation-tv-4574-s3",
+        "animation-tv-4574-s4",
+        "animation-tv-4574-s5",
+        "animation-tv-668-s1",
+        "animation-tv-668-s2",
+        "animation-tv-668-s3",
+        "animation-tv-668-s4",
+        "animation-tv-6549-s1",
+        "animation-movie-394355",
+        "animation-tv-117657-s1",
+        "animation-tv-38247-s1",
+        "animation-tv-43146-s1",
+        "animation-tv-117657-s2",
+        "animation-tv-117657-s3",
+        "animation-tv-117657-s4",
+        "animation-movie-219225",
+        "animation-tv-65487-s1",
+        "animation-tv-79936-s1",
+        "animation-tv-130805-s1",
+        "animation-tv-93331-s1",
+        "animation-tv-138502-s1",
+        "animation-tv-138502-s2"
+      ]
+    },
+    "avengers": {
+      "name": "Avengers",
+      "description": "Animated Avengers stories and adventures featuring associated heroes.",
+      "keys": [
+        "animation-tv-2164-s1",
+        "animation-tv-11328-s1",
+        "animation-tv-3097-s1",
+        "animation-tv-3097-s2",
+        "animation-tv-6332-s1",
+        "animation-tv-6332-s2",
+        "animation-tv-1300-s1",
+        "animation-movie-14609",
+        "animation-movie-14611",
+        "animation-movie-13647",
+        "animation-movie-14830",
+        "animation-movie-14613",
+        "animation-movie-394355",
+        "animation-tv-7330-s1",
+        "animation-tv-21781-s1",
+        "animation-tv-19757-s1",
+        "animation-movie-30675",
+        "animation-tv-45418-s1",
+        "animation-tv-33623-s1",
+        "animation-tv-21781-s2",
+        "animation-tv-77362-s1",
+        "animation-tv-61753-s1",
+        "animation-movie-63686",
+        "animation-tv-7330-s2",
+        "animation-tv-33623-s2",
+        "animation-movie-169934",
+        "animation-tv-59427-s1",
+        "animation-tv-40044-s1",
+        "animation-movie-763861",
+        "animation-movie-230896",
+        "animation-tv-70801-s1",
+        "animation-movie-257346",
+        "animation-movie-284274",
+        "animation-tv-59427-s2",
+        "animation-tv-40044-s2",
+        "animation-tv-63181-s0-e1-10",
+        "animation-tv-63181-s1",
+        "animation-movie-368304",
+        "animation-movie-372631",
+        "animation-tv-59427-s3",
+        "animation-movie-422153",
+        "animation-tv-63181-s0-e11-16",
+        "animation-tv-70784-s1",
+        "animation-tv-63181-s2",
+        "animation-tv-59427-s0-e1-5",
+        "animation-tv-73919-s1",
+        "animation-tv-59427-s4",
+        "animation-tv-91278-s1",
+        "animation-tv-93508-s1",
+        "animation-tv-63181-s3",
+        "animation-tv-103213-s1",
+        "animation-tv-91278-s2",
+        "animation-tv-59427-s5",
+        "animation-tv-93508-s2",
+        "animation-tv-93508-s0-e1-15",
+        "animation-tv-93508-s3",
+        "animation-tv-93508-s4",
+        "animation-tv-112851-s1",
+        "animation-tv-93508-s0-e16-16",
+        "animation-movie-899249",
+        "animation-movie-940543",
+        "animation-movie-1154598",
+        "animation-movie-1359227",
+        "animation-tv-294895-s1",
+        "animation-tv-274388-s1",
+        "animation-movie-1564058",
+        "animation-tv-305165-s1",
+        "animation-movie-1750432"
+      ]
+    },
+    "fantastic-four": {
+      "name": "Fantastic Four",
+      "description": "Marvel's First Family and related animated adventures.",
+      "keys": [
+        "animation-tv-1651-s1",
+        "animation-tv-2373-s1",
+        "animation-tv-2271-s1",
+        "animation-tv-2901-s1",
+        "animation-tv-2901-s2",
+        "animation-tv-1130-s1",
+        "animation-tv-132-s1"
+      ]
+    },
+    "movies": {
+      "name": "Animated Movies",
+      "description": "Feature-length Marvel animated movies.",
+      "keys": [
+        "animation-movie-90450",
+        "animation-movie-3066",
+        "animation-movie-14609",
+        "animation-movie-14611",
+        "animation-movie-13647",
+        "animation-movie-14830",
+        "animation-movie-14613",
+        "animation-movie-394355",
+        "animation-movie-30675",
+        "animation-movie-63686",
+        "animation-movie-169934",
+        "animation-movie-219225",
+        "animation-movie-230896",
+        "animation-movie-257346",
+        "animation-movie-284274",
+        "animation-movie-177572",
+        "animation-movie-372631",
+        "animation-movie-422153",
+        "animation-movie-491633",
+        "animation-movie-583209",
+        "animation-movie-592689",
+        "animation-movie-1154598",
+        "animation-movie-1359227"
+      ]
+    },
+    "anime": {
+      "name": "Marvel Anime",
+      "description": "Japanese animated adaptations of Marvel characters.",
+      "keys": [
+        "animation-movie-90450",
+        "animation-movie-3066",
+        "animation-tv-45418-s1",
+        "animation-tv-38247-s1",
+        "animation-tv-43146-s1",
+        "animation-tv-62798-s1",
+        "animation-movie-169934",
+        "animation-tv-70801-s1",
+        "animation-movie-257346",
+        "animation-tv-91278-s1",
+        "animation-tv-91278-s2"
+      ]
+    },
+    "lego": {
+      "name": "LEGO Marvel",
+      "description": "Animated adventures from the LEGO Marvel universe.",
+      "keys": [
+        "animation-movie-763861",
+        "animation-movie-368304",
+        "animation-tv-103212-s1",
+        "animation-tv-103213-s1",
+        "animation-movie-622230",
+        "animation-tv-112851-s1",
+        "animation-movie-899249",
+        "animation-movie-940543",
+        "animation-movie-1154598",
+        "animation-movie-1359227",
+        "animation-tv-305165-s1"
+      ]
+    },
+    "motion-comics": {
+      "name": "Motion Comics",
+      "description": "Animated adaptations of Marvel comic book stories.",
+      "keys": [
+        "animation-tv-77269-s1",
+        "animation-tv-117657-s1",
+        "animation-tv-19757-s1",
+        "animation-tv-77362-s1",
+        "animation-tv-61753-s1",
+        "animation-tv-65364-s1",
+        "animation-tv-117657-s2",
+        "animation-tv-117657-s3",
+        "animation-tv-117657-s4",
+        "animation-movie-219225",
+        "animation-tv-65487-s1",
+        "animation-tv-79936-s1",
+        "animation-tv-130805-s1",
+        "animation-tv-125540-s1",
+        "animation-tv-93331-s1",
+        "animation-tv-112193-s1",
+        "animation-tv-231212-s1"
+      ]
+    },
+    "modern": {
+      "name": "Modern Marvel",
+      "description": "Marvel animation released from 2020 through 2026.",
+      "keys": [
+        "animation-tv-93508-s4",
+        "animation-tv-72705-s3",
+        "animation-tv-113903-s1",
+        "animation-tv-68665-s0-e25-26",
+        "animation-tv-68665-s3",
+        "animation-tv-112851-s1",
+        "animation-tv-68665-s0-e27-27",
+        "animation-tv-93508-s0-e16-16",
+        "animation-tv-111312-s1",
+        "animation-tv-136455-s1",
+        "animation-tv-127635-s0-e1-11",
+        "animation-tv-127635-s1",
+        "animation-movie-899249",
+        "animation-tv-133903-s1",
+        "animation-movie-940543",
+        "animation-tv-114466-s1",
+        "animation-tv-127635-s0-e12-21",
+        "animation-tv-232125-s1",
+        "animation-tv-127635-s2",
+        "animation-tv-92788-s1",
+        "animation-movie-1106299",
+        "animation-tv-232125-s2",
+        "animation-tv-127635-s0-e22-27",
+        "animation-movie-1154598",
+        "animation-tv-127635-s3",
+        "animation-tv-92788-s2",
+        "animation-tv-138502-s1",
+        "animation-tv-127635-s0-e28-32",
+        "animation-tv-92788-s0-e1-8",
+        "animation-tv-133903-s2",
+        "animation-movie-1359227",
+        "animation-tv-138503-s1",
+        "animation-tv-127635-s4",
+        "animation-tv-127635-s0-e33-42",
+        "animation-tv-294895-s1",
+        "animation-tv-274388-s1",
+        "animation-movie-1564058",
+        "animation-movie-1823586",
+        "animation-tv-305165-s1",
+        "animation-tv-127635-s0-e43-52",
+        "animation-tv-138502-s2",
+        "animation-tv-127635-s5",
+        "animation-movie-1750432"
+      ]
+    },
+    "family": {
+      "name": "Family & Kids",
+      "description": "Family-oriented Marvel animation and younger-audience adventures.",
+      "keys": [
+        "animation-tv-21781-s1",
+        "animation-tv-21781-s2",
+        "animation-movie-763861",
+        "animation-movie-177572",
+        "animation-movie-368304",
+        "animation-movie-372631",
+        "animation-tv-70784-s1",
+        "animation-tv-93508-s1",
+        "animation-tv-68665-s1",
+        "animation-tv-103212-s1",
+        "animation-tv-103213-s1",
+        "animation-tv-68665-s0-e1-6",
+        "animation-tv-83043-s1",
+        "animation-tv-68665-s0-e7-9",
+        "animation-movie-491633",
+        "animation-tv-93508-s2",
+        "animation-tv-68665-s0-e10-14",
+        "animation-movie-576743",
+        "animation-tv-68665-s0-e15-21",
+        "animation-tv-231212-s1",
+        "animation-tv-93508-s0-e1-15",
+        "animation-movie-583055",
+        "animation-movie-583209",
+        "animation-tv-93508-s3",
+        "animation-tv-68665-s0-e22-24",
+        "animation-tv-68665-s2",
+        "animation-movie-622230",
+        "animation-movie-592687",
+        "animation-movie-592688",
+        "animation-movie-592689",
+        "animation-tv-93508-s4",
+        "animation-tv-113903-s1",
+        "animation-tv-68665-s0-e25-26",
+        "animation-tv-68665-s3",
+        "animation-tv-112851-s1",
+        "animation-tv-68665-s0-e27-27",
+        "animation-tv-93508-s0-e16-16",
+        "animation-tv-136455-s1",
+        "animation-tv-127635-s0-e1-11",
+        "animation-tv-127635-s1",
+        "animation-movie-899249",
+        "animation-movie-940543",
+        "animation-tv-114466-s1",
+        "animation-tv-127635-s0-e12-21",
+        "animation-tv-232125-s1",
+        "animation-tv-127635-s2",
+        "animation-tv-92788-s1",
+        "animation-tv-232125-s2",
+        "animation-tv-127635-s0-e22-27",
+        "animation-movie-1154598",
+        "animation-tv-127635-s3",
+        "animation-tv-92788-s2",
+        "animation-tv-127635-s0-e28-32",
+        "animation-tv-92788-s0-e1-8",
+        "animation-movie-1359227",
+        "animation-tv-127635-s4",
+        "animation-tv-127635-s0-e33-42",
+        "animation-tv-294895-s1",
+        "animation-tv-274388-s1",
+        "animation-movie-1564058",
+        "animation-movie-1823586",
+        "animation-tv-305165-s1",
+        "animation-tv-127635-s0-e43-52",
+        "animation-tv-127635-s5",
+        "animation-movie-1750432"
+      ]
+    },
+    "shorts": {
+      "name": "Shorts & Specials",
+      "description": "Animated shorts, web series and selected specials.",
+      "keys": [
+        "animation-movie-201685",
+        "animation-tv-212344-s0-e1-1",
+        "animation-tv-212344-s1",
+        "animation-tv-212344-s0-e7-17",
+        "animation-tv-212344-s0-e23-25",
+        "animation-tv-212344-s0-e34-36",
+        "animation-tv-57083-s1",
+        "animation-tv-212344-s0-e39-39",
+        "animation-movie-763861",
+        "animation-tv-212344-s0-e47-47",
+        "animation-tv-63181-s0-e1-10",
+        "animation-movie-368304",
+        "animation-tv-112193-s1",
+        "animation-tv-85324-s1",
+        "animation-tv-63181-s0-e11-16",
+        "animation-tv-70784-s1",
+        "animation-tv-59427-s0-e1-5",
+        "animation-tv-73919-s1",
+        "animation-tv-72705-s0-e1-1",
+        "animation-tv-93508-s1",
+        "animation-tv-103396-s1",
+        "animation-tv-103212-s1",
+        "animation-tv-103396-s2",
+        "animation-tv-103213-s1",
+        "animation-tv-68665-s0-e1-6",
+        "animation-tv-83043-s1",
+        "animation-tv-68665-s0-e7-9",
+        "animation-tv-93508-s2",
+        "animation-tv-68665-s0-e10-14",
+        "animation-movie-576743",
+        "animation-tv-68665-s0-e15-21",
+        "animation-tv-231212-s1",
+        "animation-tv-93508-s0-e1-15",
+        "animation-movie-583055",
+        "animation-tv-93508-s3",
+        "animation-tv-68665-s0-e22-24",
+        "animation-movie-622230",
+        "animation-movie-592687",
+        "animation-movie-592688",
+        "animation-tv-93508-s4",
+        "animation-tv-113903-s1",
+        "animation-tv-68665-s0-e25-26",
+        "animation-tv-112851-s1",
+        "animation-tv-68665-s0-e27-27",
+        "animation-tv-93508-s0-e16-16",
+        "animation-tv-136455-s1",
+        "animation-tv-127635-s0-e1-11",
+        "animation-movie-899249",
+        "animation-movie-940543",
+        "animation-tv-127635-s0-e12-21",
+        "animation-tv-232125-s1",
+        "animation-movie-1106299",
+        "animation-tv-232125-s2",
+        "animation-tv-127635-s0-e22-27",
+        "animation-tv-127635-s0-e28-32",
+        "animation-tv-92788-s0-e1-8",
+        "animation-tv-127635-s0-e33-42",
+        "animation-tv-294895-s1",
+        "animation-movie-1564058",
+        "animation-movie-1823586",
+        "animation-tv-305165-s1",
+        "animation-tv-127635-s0-e43-52",
+        "animation-movie-1750432"
+      ]
+    }
+  }
+}
