@@ -153,7 +153,7 @@ public sealed class PathStateService
             IsVirtualItem = false,
         })
             .OfType<Episode>()
-            .Where(e => node.Seasons is null || (e.ParentIndexNumber is int s && node.Seasons.Contains(s)))
+            .Where(e => EpisodeSelection.Includes(node, e.ParentIndexNumber, e.IndexNumber))
             .ToList();
 
     private Dictionary<(NodeType Type, int Tmdb), BaseItem> FindOwned(User user, IReadOnlyList<PathNode> nodes)
@@ -198,7 +198,15 @@ public sealed class PathStateService
 
     private NodeState SeriesState(User user, PathNode node, Series series)
     {
-        var episodes = GetEpisodes(user, node, series).ToList<BaseItem>();
+        var episodes = GetEpisodes(user, node, series)
+            .OrderBy(e => e.ParentIndexNumber ?? 0)
+            .ThenBy(e => e.IndexNumber ?? 0)
+            .ToList<BaseItem>();
+
+        if (node.EpisodeRange is not null && episodes.Count == 0)
+        {
+            return ToState(node, NodeStatus.Missing, null, new EpisodeProgress(0, 0));
+        }
 
         var data = episodes.Count > 0 ? _userDataManager.GetUserDataBatch(episodes, user) : [];
         var watched = 0;
@@ -213,7 +221,15 @@ public sealed class PathStateService
         }
 
         var status = StatusRules.ForSeasons(episodes.Count, watched, resume);
-        return ToState(node, status, series.Id, new EpisodeProgress(watched, episodes.Count));
+        var nextEpisode = episodes.FirstOrDefault(
+            ep => !data.TryGetValue(ep.Id, out var d) || !d.Played)
+            ?? episodes.FirstOrDefault();
+
+        return ToState(node, status, series.Id, new EpisodeProgress(watched, episodes.Count))
+            with
+            {
+                PlaybackItemId = node.EpisodeRange is not null ? nextEpisode?.Id : null,
+            };
     }
 
     /// <summary>
@@ -243,5 +259,6 @@ public sealed class PathStateService
         new(node.Key, node.Title, node.Year, node.Type, node.Group, node.Seasons, node.Tmdb, status, itemId, episodes)
         {
             Collections = node.Collections,
+            EpisodeRange = node.EpisodeRange,
         };
 }

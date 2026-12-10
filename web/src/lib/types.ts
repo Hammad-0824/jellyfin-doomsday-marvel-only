@@ -42,6 +42,8 @@ export interface NodeState {
   Type: NodeType;
   Group?: string;
   Seasons?: number[];
+  EpisodeRange?: { Start: number; End: number };
+  PlaybackItemId?: string;
   Tmdb: number;
   Status: NodeStatus;
   ItemId?: string;

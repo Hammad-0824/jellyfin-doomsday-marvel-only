@@ -133,6 +133,24 @@
               "type": "string",
               "pattern": "^[a-z0-9-]+$"
             }
+          },
+          "episodeRange": {
+            "type": "object",
+            "required": [
+              "start",
+              "end"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
           }
         }
       }

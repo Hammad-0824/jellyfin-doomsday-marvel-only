@@ -47,6 +47,12 @@ public sealed record NodeState(
     /// <summary>Gets the collections this node belongs to.</summary>
     public IReadOnlyList<string>? Collections { get; init; }
 
+    /// <summary>Gets the optional episode range represented by this node.</summary>
+    public EpisodeRange? EpisodeRange { get; init; }
+
+    /// <summary>Gets the next playable episode within a segmented season.</summary>
+    public Guid? PlaybackItemId { get; init; }
+
     /// <summary>Gets the characters who first appear in this title (curated in the pack), with portraits.</summary>
     public IReadOnlyList<CharacterState>? Introduces { get; init; }
 }

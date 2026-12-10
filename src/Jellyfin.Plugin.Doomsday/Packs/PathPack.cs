@@ -32,6 +32,9 @@ public sealed record PathNode
 
     public IReadOnlyList<int>? Seasons { get; init; }
 
+    /// <summary>Gets an optional inclusive episode range within one season.</summary>
+    public EpisodeRange? EpisodeRange { get; init; }
+
     public required string Title { get; init; }
 
     public required int Year { get; init; }
@@ -44,6 +47,11 @@ public sealed record PathNode
     /// <summary>Gets the characters who first appear in this title, by release.</summary>
     public IReadOnlyList<PackCharacter>? Introduces { get; init; }
 }
+
+/// <summary>An inclusive range of episode numbers within a season.</summary>
+/// <param name="Start">First episode number.</param>
+/// <param name="End">Last episode number.</param>
+public sealed record EpisodeRange(int Start, int End);
 
 /// <summary>An optional collection of titles within a pack.</summary>
 /// <param name="Id">Unique collection identifier.</param>

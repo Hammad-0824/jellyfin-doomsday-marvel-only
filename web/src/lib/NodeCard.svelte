@@ -18,7 +18,21 @@
     }
   });
 
-  const seasons = $derived(node.Seasons?.length ? `Season ${node.Seasons.join(', ')}` : null);
+  const seasons = $derived.by(() => {
+    if (!node.Seasons?.length) return null;
+
+    const label = node.Seasons.length === 1 && node.Seasons[0] === 0
+      ? 'Specials'
+      : `Season ${node.Seasons.join(', ')}`;
+
+    if (!node.EpisodeRange) return label;
+
+    const { Start, End } = node.EpisodeRange;
+
+    return Start === End
+      ? `${label} - Episode ${Start}`
+      : `${label} - Episodes ${Start}-${End}`;
+  });
   const owned = $derived(!!node.ItemId && node.Status !== 'missing');
 </script>
 
@@ -46,7 +60,7 @@
   </div>
   <div class="actions">
     {#if owned}
-      <a class="btn primary" href={itemUrl(node.ItemId!)} target="_top">
+      <a class="btn primary" href={itemUrl(node.PlaybackItemId ?? node.ItemId!)} target="_top">
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
         {node.Status === 'watched' ? 'Watch again' : node.Status === 'inProgress' ? 'Continue' : 'Watch'} in Jellyfin
       </a>
