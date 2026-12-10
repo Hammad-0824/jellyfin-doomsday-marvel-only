@@ -44,7 +44,7 @@ public class PackTests
             .Order()
             .ToList();
 
-        Assert.Equal(62, standard.Count);
+        Assert.Equal(75, standard.Count);
         Assert.Equal(standard, mcu.Routes["release"].Keys.Order());
         Assert.Equal(standard, mcu.Routes["chronological"].Keys.Order());
     }
@@ -55,7 +55,7 @@ public class PackTests
         var mcu = Registry.Get("mcu")!;
         var all = mcu.Nodes.Select(n => n.Key).Order().ToList();
 
-        Assert.Equal(72, all.Count);
+        Assert.Equal(85, all.Count);
         Assert.Equal(all, mcu.Routes["release-legacy"].Keys.Order());
         Assert.Equal(all, mcu.Routes["chronological-legacy"].Keys.Order());
     }
@@ -85,8 +85,8 @@ public class PackTests
     }
 
     [Theory]
-    [InlineData("release", 62)]
-    [InlineData("chronological", 62)]
+    [InlineData("release", 75)]
+    [InlineData("chronological", 75)]
     [InlineData("essentials", 20)]
     public void LegacyRoutesPreserveOriginalViewingOrder(
         string routeId, int standardCount)
