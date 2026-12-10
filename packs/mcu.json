@@ -2,7 +2,7 @@
   "$schema": "./schema.json",
   "id": "mcu",
   "name": "Marvel Cinematic Universe",
-  "version": 4,
+  "version": 5,
   "finale": {
     "title": "Avengers: Doomsday",
     "tmdb": 1003596,
@@ -356,6 +356,27 @@
       ]
     },
     {
+      "key": "one-shot-item-47",
+      "tmdb": 119569,
+      "type": "movie",
+      "title": "Marvel One-Shot: Item 47",
+      "year": 2012,
+      "group": "Phase One",
+      "collections": [
+        "shield"
+      ],
+      "introduces": [
+        {
+          "name": "Bennie",
+          "actor": "Jesse Bradford"
+        },
+        {
+          "name": "Claire",
+          "actor": "Lizzy Caplan"
+        }
+      ]
+    },
+    {
       "key": "iron-man-3",
       "tmdb": 68721,
       "type": "movie",
@@ -366,6 +387,61 @@
         {
           "name": "Aldrich Killian",
           "actor": "Guy Pearce"
+        }
+      ]
+    },
+    {
+      "key": "one-shot-agent-carter",
+      "tmdb": 211387,
+      "type": "movie",
+      "title": "Marvel One-Shot: Agent Carter",
+      "year": 2013,
+      "group": "Phase Two",
+      "collections": [
+        "shield"
+      ]
+    },
+    {
+      "key": "shield-s1a",
+      "tmdb": 1403,
+      "type": "tv",
+      "seasons": [
+        1
+      ],
+      "title": "Agents of S.H.I.E.L.D. (Season 1)",
+      "year": 2013,
+      "group": "Phase Two",
+      "collections": [
+        "shield"
+      ],
+      "episodeRange": {
+        "start": 1,
+        "end": 7
+      },
+      "introduces": [
+        {
+          "name": "Daisy Johnson",
+          "actor": "Chloe Bennet"
+        },
+        {
+          "name": "Melinda May",
+          "actor": "Ming-Na Wen"
+        },
+        {
+          "name": "Grant Ward",
+          "actor": "Brett Dalton"
+        },
+        {
+          "name": "Leo Fitz",
+          "actor": "Iain De Caestecker"
+        },
+        {
+          "name": "Jemma Simmons",
+          "actor": "Elizabeth Henstridge"
+        },
+        {
+          "name": "Mike Peterson",
+          "actor": "J. August Richards"
         }
       ]
     },
@@ -388,6 +464,24 @@
       ]
     },
     {
+      "key": "shield-s1b",
+      "tmdb": 1403,
+      "type": "tv",
+      "seasons": [
+        1
+      ],
+      "title": "Agents of S.H.I.E.L.D. (Season 1)",
+      "year": 2013,
+      "group": "Phase Two",
+      "collections": [
+        "shield"
+      ],
+      "episodeRange": {
+        "start": 8,
+        "end": 16
+      }
+    },
+    {
       "key": "winter-soldier",
       "tmdb": 100402,
       "type": "movie",
@@ -402,6 +496,30 @@
         {
           "name": "Sharon Carter",
           "actor": "Emily VanCamp"
+        }
+      ]
+    },
+    {
+      "key": "shield-s1c",
+      "tmdb": 1403,
+      "type": "tv",
+      "seasons": [
+        1
+      ],
+      "title": "Agents of S.H.I.E.L.D. (Season 1)",
+      "year": 2014,
+      "group": "Phase Two",
+      "collections": [
+        "shield"
+      ],
+      "episodeRange": {
+        "start": 17,
+        "end": 22
+      },
+      "introduces": [
+        {
+          "name": "Glenn Talbot",
+          "actor": "Adrian Pasdar"
         }
       ]
     },
@@ -448,6 +566,74 @@
       ]
     },
     {
+      "key": "shield-s2a",
+      "tmdb": 1403,
+      "type": "tv",
+      "seasons": [
+        2
+      ],
+      "title": "Agents of S.H.I.E.L.D. (Season 2)",
+      "year": 2014,
+      "group": "Phase Two",
+      "collections": [
+        "shield"
+      ],
+      "episodeRange": {
+        "start": 1,
+        "end": 10
+      },
+      "introduces": [
+        {
+          "name": "Lance Hunter",
+          "actor": "Nick Blood"
+        },
+        {
+          "name": "Bobbi Morse",
+          "actor": "Adrianne Palicki"
+        },
+        {
+          "name": "Alphonso Mackenzie",
+          "actor": "Henry Simmons"
+        },
+        {
+          "name": "Daniel Whitehall",
+          "actor": "Reed Diamond"
+        }
+      ]
+    },
+    {
+      "key": "agent-carter-s1",
+      "tmdb": 61550,
+      "type": "tv",
+      "seasons": [
+        1
+      ],
+      "title": "Agent Carter (Season 1)",
+      "year": 2015,
+      "group": "Phase Two",
+      "collections": [
+        "shield"
+      ],
+      "introduces": [
+        {
+          "name": "Edwin Jarvis",
+          "actor": "James D'Arcy"
+        },
+        {
+          "name": "Daniel Sousa",
+          "actor": "Enver Gjokaj"
+        },
+        {
+          "name": "Jack Thompson",
+          "actor": "Chad Michael Murray"
+        },
+        {
+          "name": "Dottie Underwood",
+          "actor": "Bridget Regan"
+        }
+      ]
+    },
+    {
       "key": "daredevil-s1",
       "tmdb": 61889,
       "type": "tv",
@@ -484,6 +670,30 @@
       ]
     },
     {
+      "key": "shield-s2b",
+      "tmdb": 1403,
+      "type": "tv",
+      "seasons": [
+        2
+      ],
+      "title": "Agents of S.H.I.E.L.D. (Season 2)",
+      "year": 2015,
+      "group": "Phase Two",
+      "collections": [
+        "shield"
+      ],
+      "episodeRange": {
+        "start": 11,
+        "end": 19
+      },
+      "introduces": [
+        {
+          "name": "Jiaying",
+          "actor": "Dichen Lachman"
+        }
+      ]
+    },
+    {
       "key": "age-of-ultron",
       "tmdb": 99861,
       "type": "movie",
@@ -508,6 +718,24 @@
           "actor": "Aaron Taylor-Johnson"
         }
       ]
+    },
+    {
+      "key": "shield-s2c",
+      "tmdb": 1403,
+      "type": "tv",
+      "seasons": [
+        2
+      ],
+      "title": "Agents of S.H.I.E.L.D. (Season 2)",
+      "year": 2015,
+      "group": "Phase Two",
+      "collections": [
+        "shield"
+      ],
+      "episodeRange": {
+        "start": 20,
+        "end": 22
+      }
     },
     {
       "key": "ant-man",
@@ -568,6 +796,58 @@
       ]
     },
     {
+      "key": "shield-s3a",
+      "tmdb": 1403,
+      "type": "tv",
+      "seasons": [
+        3
+      ],
+      "title": "Agents of S.H.I.E.L.D. (Season 3)",
+      "year": 2015,
+      "group": "Phase Three",
+      "collections": [
+        "shield"
+      ],
+      "episodeRange": {
+        "start": 1,
+        "end": 19
+      },
+      "introduces": [
+        {
+          "name": "Yo-Yo Rodriguez",
+          "actor": "Natalia Cordova-Buckley"
+        },
+        {
+          "name": "Lincoln Campbell",
+          "actor": "Luke Mitchell"
+        }
+      ]
+    },
+    {
+      "key": "agent-carter-s2",
+      "tmdb": 61550,
+      "type": "tv",
+      "seasons": [
+        2
+      ],
+      "title": "Agent Carter (Season 2)",
+      "year": 2016,
+      "group": "Phase Three",
+      "collections": [
+        "shield"
+      ],
+      "introduces": [
+        {
+          "name": "Whitney Frost",
+          "actor": "Wynn Everett"
+        },
+        {
+          "name": "Jason Wilkes",
+          "actor": "Reggie Austin"
+        }
+      ]
+    },
+    {
       "key": "daredevil-s2",
       "tmdb": 61889,
       "type": "tv",
@@ -610,6 +890,56 @@
         {
           "name": "Zemo",
           "actor": "Daniel Brühl"
+        }
+      ]
+    },
+    {
+      "key": "shield-s3b",
+      "tmdb": 1403,
+      "type": "tv",
+      "seasons": [
+        3
+      ],
+      "title": "Agents of S.H.I.E.L.D. (Season 3)",
+      "year": 2016,
+      "group": "Phase Three",
+      "collections": [
+        "shield"
+      ],
+      "episodeRange": {
+        "start": 20,
+        "end": 22
+      }
+    },
+    {
+      "key": "shield-s4a",
+      "tmdb": 1403,
+      "type": "tv",
+      "seasons": [
+        4
+      ],
+      "title": "Agents of S.H.I.E.L.D. (Season 4)",
+      "year": 2016,
+      "group": "Phase Three",
+      "collections": [
+        "shield"
+      ],
+      "episodeRange": {
+        "start": 1,
+        "end": 8
+      },
+      "introduces": [
+        {
+          "name": "Ghost Rider (Robbie Reyes)",
+          "actor": "Gabriel Luna"
+        },
+        {
+          "name": "Aida",
+          "actor": "Mallory Jansen"
+        },
+        {
+          "name": "Jeffrey Mace",
+          "actor": "Jason O'Mara"
         }
       ]
     },
@@ -665,6 +995,20 @@
           "name": "Mordo",
           "actor": "Chiwetel Ejiofor"
         }
+      ]
+    },
+    {
+      "key": "shield-slingshot",
+      "tmdb": 69088,
+      "type": "tv",
+      "seasons": [
+        1
+      ],
+      "title": "Agents of S.H.I.E.L.D.: Slingshot",
+      "year": 2016,
+      "group": "Phase Three",
+      "collections": [
+        "shield"
       ]
     },
     {
@@ -738,6 +1082,24 @@
           "actor": "Zendaya"
         }
       ]
+    },
+    {
+      "key": "shield-s4b",
+      "tmdb": 1403,
+      "type": "tv",
+      "seasons": [
+        4
+      ],
+      "title": "Agents of S.H.I.E.L.D. (Season 4)",
+      "year": 2017,
+      "group": "Phase Three",
+      "collections": [
+        "shield"
+      ],
+      "episodeRange": {
+        "start": 9,
+        "end": 22
+      }
     },
     {
       "key": "defenders-s1",
@@ -814,6 +1176,38 @@
       ]
     },
     {
+      "key": "shield-s5a",
+      "tmdb": 1403,
+      "type": "tv",
+      "seasons": [
+        5
+      ],
+      "title": "Agents of S.H.I.E.L.D. (Season 5)",
+      "year": 2017,
+      "group": "Phase Three",
+      "collections": [
+        "shield"
+      ],
+      "episodeRange": {
+        "start": 1,
+        "end": 18
+      },
+      "introduces": [
+        {
+          "name": "Enoch",
+          "actor": "Joel Stoffer"
+        },
+        {
+          "name": "Deke Shaw",
+          "actor": "Jeff Ward"
+        },
+        {
+          "name": "Kasius",
+          "actor": "Dominic Rains"
+        }
+      ]
+    },
+    {
       "key": "black-panther",
       "tmdb": 284054,
       "type": "movie",
@@ -866,6 +1260,24 @@
           "actor": "Tom Vaughan-Lawlor"
         }
       ]
+    },
+    {
+      "key": "shield-s5b",
+      "tmdb": 1403,
+      "type": "tv",
+      "seasons": [
+        5
+      ],
+      "title": "Agents of S.H.I.E.L.D. (Season 5)",
+      "year": 2018,
+      "group": "Phase Three",
+      "collections": [
+        "shield"
+      ],
+      "episodeRange": {
+        "start": 19,
+        "end": 22
+      }
     },
     {
       "key": "luke-cage-s2",
@@ -1004,6 +1416,26 @@
       "group": "Phase Three"
     },
     {
+      "key": "shield-s6",
+      "tmdb": 1403,
+      "type": "tv",
+      "seasons": [
+        6
+      ],
+      "title": "Agents of S.H.I.E.L.D. (Season 6)",
+      "year": 2019,
+      "group": "Phase Three",
+      "collections": [
+        "shield"
+      ],
+      "introduces": [
+        {
+          "name": "Izel",
+          "actor": "Karolina Wydra"
+        }
+      ]
+    },
+    {
       "key": "jessica-jones-s3",
       "tmdb": 38472,
       "type": "tv",
@@ -1034,6 +1466,26 @@
         {
           "name": "Mysterio",
           "actor": "Jake Gyllenhaal"
+        }
+      ]
+    },
+    {
+      "key": "shield-s7",
+      "tmdb": 1403,
+      "type": "tv",
+      "seasons": [
+        7
+      ],
+      "title": "Agents of S.H.I.E.L.D. (Season 7)",
+      "year": 2020,
+      "group": "Phase Three",
+      "collections": [
+        "shield"
+      ],
+      "introduces": [
+        {
+          "name": "Nathaniel Malick",
+          "actor": "Thomas E. Sullivan"
         }
       ]
     },
@@ -1717,27 +2169,44 @@
         "thor",
         "captain-america-first-avenger",
         "avengers",
+        "one-shot-item-47",
         "iron-man-3",
+        "one-shot-agent-carter",
+        "shield-s1a",
         "thor-dark-world",
+        "shield-s1b",
         "winter-soldier",
+        "shield-s1c",
         "guardians",
+        "shield-s2a",
+        "agent-carter-s1",
         "daredevil-s1",
+        "shield-s2b",
         "age-of-ultron",
+        "shield-s2c",
         "ant-man",
         "jessica-jones-s1",
+        "shield-s3a",
+        "agent-carter-s2",
         "daredevil-s2",
         "civil-war",
+        "shield-s3b",
+        "shield-s4a",
         "luke-cage-s1",
         "doctor-strange",
+        "shield-slingshot",
         "iron-fist-s1",
         "guardians-2",
         "spider-man-homecoming",
+        "shield-s4b",
         "defenders-s1",
         "thor-ragnarok",
         "punisher-s1",
+        "shield-s5a",
         "black-panther",
         "jessica-jones-s2",
         "infinity-war",
+        "shield-s5b",
         "luke-cage-s2",
         "ant-man-wasp",
         "iron-fist-s2",
@@ -1745,8 +2214,10 @@
         "punisher-s2",
         "captain-marvel",
         "endgame",
+        "shield-s6",
         "jessica-jones-s3",
         "far-from-home",
+        "shield-s7",
         "wandavision",
         "falcon-winter-soldier",
         "loki-s1",
@@ -1794,27 +2265,42 @@
       "keys": [
         "eyes-of-wakanda",
         "captain-america-first-avenger",
+        "agent-carter-s1",
+        "agent-carter-s2",
+        "one-shot-agent-carter",
         "captain-marvel",
         "iron-man",
         "iron-man-2",
         "incredible-hulk",
         "thor",
         "avengers",
+        "one-shot-item-47",
+        "shield-s1a",
         "thor-dark-world",
         "iron-man-3",
+        "shield-s1b",
         "winter-soldier",
+        "shield-s1c",
         "guardians",
         "guardians-2",
+        "shield-s2a",
+        "shield-s2b",
         "daredevil-s1",
         "jessica-jones-s1",
         "age-of-ultron",
+        "shield-s2c",
         "ant-man",
         "daredevil-s2",
+        "shield-s3a",
         "civil-war",
+        "shield-s3b",
         "black-widow",
         "black-panther",
         "spider-man-homecoming",
         "luke-cage-s1",
+        "shield-slingshot",
+        "shield-s4a",
+        "shield-s4b",
         "iron-fist-s1",
         "defenders-s1",
         "punisher-s1",
@@ -1827,7 +2313,11 @@
         "jessica-jones-s3",
         "thor-ragnarok",
         "ant-man-wasp",
+        "shield-s5a",
         "infinity-war",
+        "shield-s5b",
+        "shield-s6",
+        "shield-s7",
         "endgame",
         "loki-s1",
         "what-if-s1",
@@ -1915,27 +2405,44 @@
         "thor",
         "captain-america-first-avenger",
         "avengers",
+        "one-shot-item-47",
         "iron-man-3",
+        "one-shot-agent-carter",
+        "shield-s1a",
         "thor-dark-world",
+        "shield-s1b",
         "winter-soldier",
+        "shield-s1c",
         "guardians",
+        "shield-s2a",
+        "agent-carter-s1",
         "daredevil-s1",
+        "shield-s2b",
         "age-of-ultron",
+        "shield-s2c",
         "ant-man",
         "jessica-jones-s1",
+        "shield-s3a",
+        "agent-carter-s2",
         "daredevil-s2",
         "civil-war",
+        "shield-s3b",
+        "shield-s4a",
         "luke-cage-s1",
         "doctor-strange",
+        "shield-slingshot",
         "iron-fist-s1",
         "guardians-2",
         "spider-man-homecoming",
+        "shield-s4b",
         "defenders-s1",
         "thor-ragnarok",
         "punisher-s1",
+        "shield-s5a",
         "black-panther",
         "jessica-jones-s2",
         "infinity-war",
+        "shield-s5b",
         "luke-cage-s2",
         "ant-man-wasp",
         "iron-fist-s2",
@@ -1943,8 +2450,10 @@
         "punisher-s2",
         "captain-marvel",
         "endgame",
+        "shield-s6",
         "jessica-jones-s3",
         "far-from-home",
+        "shield-s7",
         "wandavision",
         "falcon-winter-soldier",
         "loki-s1",
@@ -2002,27 +2511,42 @@
         "legacy-ghost-rider-2",
         "eyes-of-wakanda",
         "captain-america-first-avenger",
+        "agent-carter-s1",
+        "agent-carter-s2",
+        "one-shot-agent-carter",
         "captain-marvel",
         "iron-man",
         "iron-man-2",
         "incredible-hulk",
         "thor",
         "avengers",
+        "one-shot-item-47",
+        "shield-s1a",
         "thor-dark-world",
         "iron-man-3",
+        "shield-s1b",
         "winter-soldier",
+        "shield-s1c",
         "guardians",
         "guardians-2",
+        "shield-s2a",
+        "shield-s2b",
         "daredevil-s1",
         "jessica-jones-s1",
         "age-of-ultron",
+        "shield-s2c",
         "ant-man",
         "daredevil-s2",
+        "shield-s3a",
         "civil-war",
+        "shield-s3b",
         "black-widow",
         "black-panther",
         "spider-man-homecoming",
         "luke-cage-s1",
+        "shield-slingshot",
+        "shield-s4a",
+        "shield-s4b",
         "iron-fist-s1",
         "defenders-s1",
         "punisher-s1",
@@ -2035,7 +2559,11 @@
         "jessica-jones-s3",
         "thor-ragnarok",
         "ant-man-wasp",
+        "shield-s5a",
         "infinity-war",
+        "shield-s5b",
+        "shield-s6",
+        "shield-s7",
         "endgame",
         "loki-s1",
         "what-if-s1",
@@ -2120,6 +2648,12 @@
       "name": "Netflix Defenders Saga",
       "defaultEnabled": true,
       "description": "Include Daredevil, Jessica Jones, Luke Cage, Iron Fist, The Defenders and The Punisher."
+    },
+    {
+      "id": "shield",
+      "name": "Agents of S.H.I.E.L.D. Saga",
+      "defaultEnabled": false,
+      "description": "Include all seven seasons of Agents of S.H.I.E.L.D., Agent Carter, Slingshot and related Marvel One-Shots."
     }
   ]
 }
