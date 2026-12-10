@@ -1,0 +1,205 @@
+{
+    "id":  "ssu",
+    "name":  "Sony\u0027s Spider-Man Universe",
+    "version":  1,
+    "finale":  {
+                   "title":  "Avengers: Doomsday",
+                   "tmdb":  1003596,
+                   "type":  "movie",
+                   "releaseDate":  "2026-12-18",
+                   "backdrop":  "YFQKidKvY63lgYI2GQNGC3QTvz.jpg",
+                   "introduces":  [
+                                      {
+                                          "name":  "Doctor Doom",
+                                          "actor":  "Robert Downey Jr.",
+                                          "image":  "i4KbnnO2trctVL0e1XAAGT0cqc7.jpg"
+                                      }
+                                  ]
+               },
+    "nodes":  [
+                  {
+                      "key":  "venom",
+                      "tmdb":  335983,
+                      "type":  "movie",
+                      "title":  "Venom",
+                      "year":  2018,
+                      "group":  "Venom Trilogy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Venom",
+                                             "actor":  "Tom Hardy"
+                                         },
+                                         {
+                                             "name":  "Anne Weying",
+                                             "actor":  "Michelle Williams"
+                                         },
+                                         {
+                                             "name":  "Riot",
+                                             "actor":  "Riz Ahmed"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "venom-carnage",
+                      "tmdb":  580489,
+                      "type":  "movie",
+                      "title":  "Venom: Let There Be Carnage",
+                      "year":  2021,
+                      "group":  "Venom Trilogy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Carnage",
+                                             "actor":  "Woody Harrelson"
+                                         },
+                                         {
+                                             "name":  "Shriek",
+                                             "actor":  "Naomie Harris"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "venom-last-dance",
+                      "tmdb":  912649,
+                      "type":  "movie",
+                      "title":  "Venom: The Last Dance",
+                      "year":  2024,
+                      "group":  "Venom Trilogy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Knull",
+                                             "actor":  "Andy Serkis"
+                                         },
+                                         {
+                                             "name":  "Rex Strickland",
+                                             "actor":  "Chiwetel Ejiofor"
+                                         },
+                                         {
+                                             "name":  "Dr. Teddy Paine",
+                                             "actor":  "Juno Temple"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "morbius",
+                      "tmdb":  526896,
+                      "type":  "movie",
+                      "title":  "Morbius",
+                      "year":  2022,
+                      "group":  "Beyond Venom",
+                      "introduces":  [
+                                         {
+                                             "name":  "Morbius",
+                                             "actor":  "Jared Leto"
+                                         },
+                                         {
+                                             "name":  "Milo",
+                                             "actor":  "Matt Smith"
+                                         },
+                                         {
+                                             "name":  "Martine Bancroft",
+                                             "actor":  "Adria Arjona"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "madame-web",
+                      "tmdb":  634492,
+                      "type":  "movie",
+                      "title":  "Madame Web",
+                      "year":  2024,
+                      "group":  "Beyond Venom",
+                      "introduces":  [
+                                         {
+                                             "name":  "Madame Web",
+                                             "actor":  "Dakota Johnson"
+                                         },
+                                         {
+                                             "name":  "Julia Cornwall",
+                                             "actor":  "Sydney Sweeney"
+                                         },
+                                         {
+                                             "name":  "Anya Corazon",
+                                             "actor":  "Isabela Merced"
+                                         },
+                                         {
+                                             "name":  "Mattie Franklin",
+                                             "actor":  "Celeste O\u0027Connor"
+                                         },
+                                         {
+                                             "name":  "Ezekiel Sims",
+                                             "actor":  "Tahar Rahim"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "kraven",
+                      "tmdb":  539972,
+                      "type":  "movie",
+                      "title":  "Kraven the Hunter",
+                      "year":  2024,
+                      "group":  "Beyond Venom",
+                      "introduces":  [
+                                         {
+                                             "name":  "Kraven",
+                                             "actor":  "Aaron Taylor-Johnson"
+                                         },
+                                         {
+                                             "name":  "Calypso",
+                                             "actor":  "Ariana DeBose"
+                                         },
+                                         {
+                                             "name":  "Rhino",
+                                             "actor":  "Alessandro Nivola"
+                                         },
+                                         {
+                                             "name":  "Chameleon",
+                                             "actor":  "Fred Hechinger"
+                                         }
+                                     ]
+                  }
+              ],
+    "routes":  {
+                   "release":  {
+                                   "name":  "Release",
+                                   "description":  "Sony\u0027s Marvel movies in theatrical release order.",
+                                   "keys":  [
+                                                "venom",
+                                                "venom-carnage",
+                                                "morbius",
+                                                "madame-web",
+                                                "venom-last-dance",
+                                                "kraven"
+                                            ]
+                               },
+                   "venom":  {
+                                 "name":  "Venom Trilogy",
+                                 "description":  "The complete journey of Eddie Brock and Venom.",
+                                 "keys":  [
+                                              "venom",
+                                              "venom-carnage",
+                                              "venom-last-dance"
+                                          ]
+                             },
+                   "beyond":  {
+                                  "name":  "Beyond Venom",
+                                  "description":  "Explore the other characters of Sony\u0027s Marvel universe.",
+                                  "keys":  [
+                                               "morbius",
+                                               "madame-web",
+                                               "kraven"
+                                           ]
+                              },
+                   "saga":  {
+                                "name":  "Complete Saga",
+                                "description":  "The Venom trilogy followed by the wider Sony universe.",
+                                "keys":  [
+                                             "venom",
+                                             "venom-carnage",
+                                             "venom-last-dance",
+                                             "morbius",
+                                             "madame-web",
+                                             "kraven"
+                                         ]
+                            }
+               }
+}

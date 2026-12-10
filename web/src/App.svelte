@@ -18,6 +18,8 @@ import Milestone from './lib/Milestone.svelte';
   const ROUTE_KEY = 'doomsday_route';
 const PACK_KEY = 'doomsday_pack';
   const LEGACY_KEY = 'doomsday_legacy';
+  const F4_KEY = 'doomsday_enable_f4';
+  const SSU_KEY = 'doomsday_enable_ssu';
 
   let session = $state<Session | null>(null);
   let phase = $state<'loading' | 'login' | 'ready' | 'error'>('loading');
@@ -26,10 +28,26 @@ const PACK_KEY = 'doomsday_pack';
   let packId = $state(readPack());
   let routeId = $state(readRoute());
   let includeLegacy = $state(readLegacy());
+  let enableF4 = $state(readPreference(F4_KEY));
+  let enableSsu = $state(readPreference(SSU_KEY));
+  let showUniverseSettings = $state(false);
   let path = $state<PathState | null>(null);
   let selected = $state<NodeState | null>(null);
 
-  const pack = $derived(packs.find((p) => p.Id === packId) ?? packs[0]);
+  const visiblePacks = $derived(
+    packs.filter((p) => isPackEnabled(p.Id))
+  );
+
+  const optionalPacks = $derived(
+    packs.filter((p) =>
+      p.Id === 'fantastic-four' || p.Id === 'ssu'
+    )
+  );
+
+  const pack = $derived(
+    visiblePacks.find((p) => p.Id === packId)
+      ?? visiblePacks[0]
+  );
   const visibleRoutes = $derived.by(() => {
     if (!pack) return [];
     if (pack.Id !== 'mcu') return pack.Routes;
@@ -65,6 +83,48 @@ const PACK_KEY = 'doomsday_pack';
     const all = (path?.Nodes ?? []).flatMap((n) => (n.Introduces ?? []).map(() => n.Status));
     return { met: all.filter((st) => st === 'watched').length, total: all.length };
   });
+  function readPreference(key: string): boolean {
+    try {
+      return localStorage.getItem(key) === 'true';
+    } catch {
+      return false;
+    }
+  }
+
+  function isPackEnabled(id: string): boolean {
+    if (id === 'fantastic-four') return enableF4;
+    if (id === 'ssu') return enableSsu;
+    return true;
+  }
+
+  async function toggleUniverse(id: string) {
+    if (id !== 'fantastic-four' && id !== 'ssu') return;
+
+    const enabled = !isPackEnabled(id);
+
+    if (id === 'fantastic-four') {
+      enableF4 = enabled;
+    } else {
+      enableSsu = enabled;
+    }
+
+    try {
+      localStorage.setItem(
+        id === 'fantastic-four' ? F4_KEY : SSU_KEY,
+        String(enabled)
+      );
+    } catch {
+      /* ignore */
+    }
+
+    if (!enabled && packId === id) {
+      const fallback = packs.find((p) => p.Id === 'mcu')
+        ?? packs.find((p) => isPackEnabled(p.Id));
+
+      if (fallback) await pickPack(fallback.Id);
+    }
+  }
+
   function readLegacy(): boolean {
     try {
       return localStorage.getItem(LEGACY_KEY) === 'true';
@@ -115,7 +175,7 @@ async function pickPack(id: string) {
   if (id === packId) return;
 
   const p = packs.find((x) => x.Id === id);
-  if (!p || !p.Routes.length) return;
+  if (!p || !p.Routes.length || !isPackEnabled(id)) return;
 
   phase = 'loading';
   selected = null;
@@ -170,7 +230,25 @@ async function pickPack(id: string) {
     phase = 'loading';
     packs = await api.packs(session!.token);
     if (!packs.length) throw new Error('No path packs are installed.');
-    if (!packs.some((p) => p.Id === packId)) packId = packs[0].Id;
+    if (!packs.some((p) =>
+      p.Id === packId && isPackEnabled(p.Id)
+    )) {
+      const fallback = packs.find((p) => p.Id === 'mcu')
+        ?? packs.find((p) => isPackEnabled(p.Id));
+
+      if (!fallback) throw new Error('No enabled universes.');
+
+      packId = fallback.Id;
+      routeId = fallback.Routes.find((r) => r.Id === 'release')?.Id
+        ?? fallback.Routes[0].Id;
+
+      try {
+        localStorage.setItem(PACK_KEY, packId);
+        localStorage.setItem(ROUTE_KEY, routeId);
+      } catch {
+        /* ignore */
+      }
+    }
     const p = packs.find((x) => x.Id === packId)!;
     if (!p.Routes.some((r) => r.Id === routeId)) routeId = p.Routes[0].Id;
     routeId = resolveRoute(p, routeId);
@@ -245,9 +323,9 @@ async function pickPack(id: string) {
         {/if}
       </nav>
     {/if}
-{#if packs.length > 1}
+{#if visiblePacks.length > 1 || optionalPacks.length}
   <div class="franchise-selector" role="group" aria-label="Franchise">
-    {#each packs as p (p.Id)}
+    {#each visiblePacks as p (p.Id)}
       <button
         class:active={p.Id === packId}
         aria-pressed={p.Id === packId}
@@ -256,8 +334,84 @@ async function pickPack(id: string) {
         {p.Name}
       </button>
     {/each}
+
+    {#if optionalPacks.length}
+      <button
+        type="button"
+        class="universe-settings-button"
+        aria-label="Customize Universes"
+        aria-expanded={showUniverseSettings}
+        title="Customize Universes"
+        onclick={() => showUniverseSettings = !showUniverseSettings}
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+          <circle cx="8" cy="6" r="2.5" fill="var(--ink)"/>
+          <circle cx="16" cy="12" r="2.5" fill="var(--ink)"/>
+          <circle cx="10" cy="18" r="2.5" fill="var(--ink)"/>
+        </svg>
+      </button>
+    {/if}
   </div>
 {/if}
+
+{#if showUniverseSettings && optionalPacks.length}
+  <section class="universe-settings" aria-label="Customize Universes">
+    <div class="settings-heading">
+      <h2>Customize Universes</h2>
+      <button
+        type="button"
+        class="settings-close"
+        aria-label="Close universe settings"
+        onclick={() => showUniverseSettings = false}
+      >&#215;</button>
+    </div>
+
+    <p class="settings-description">
+      Choose which additional Marvel universes appear on your watch map.
+    </p>
+
+    {#each optionalPacks as p (p.Id)}
+      <div class="universe-option">
+        <div class="legacy-copy">
+          <span class="legacy-title">{p.Name}</span>
+          <span class="legacy-description">
+            {p.Routes.find((r) => r.Id === 'release')?.Count ?? 0}
+            movies · {p.Routes.length} viewing routes
+          </span>
+        </div>
+
+        <button
+          type="button"
+          class="legacy-switch"
+          class:enabled={isPackEnabled(p.Id)}
+          role="switch"
+          aria-checked={isPackEnabled(p.Id)}
+          aria-label={'Enable ' + p.Name}
+          onclick={() => toggleUniverse(p.Id)}
+        >
+          <span></span>
+        </button>
+      </div>
+    {/each}
+
+    <button
+      type="button"
+      class="settings-done"
+      onclick={() => showUniverseSettings = false}
+    >Done</button>
+  </section>
+{/if}
+
     <Hero packName={pack.Name} {path} {nextUp} {heroes} onopen={(n) => (selected = n)} />
 
     <div class="page">
@@ -620,5 +774,97 @@ async function pickPack(id: string) {
   .legacy-switch:focus-visible {
     outline: 2px solid var(--fg);
     outline-offset: 4px;
+  }
+  .franchise-selector .universe-settings-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px 12px;
+  }
+
+  .universe-settings-button:focus-visible,
+  .settings-close:focus-visible,
+  .settings-done:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+  }
+
+  .universe-settings {
+    box-sizing: border-box;
+    display: grid;
+    gap: 18px;
+    width: calc(100% - 36px);
+    max-width: 620px;
+    margin: 18px auto;
+    padding: 22px;
+    background: var(--ink-3);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+  }
+
+  .settings-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .settings-heading h2 {
+    margin: 0;
+    color: var(--fg);
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .settings-description {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .settings-close {
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 28px;
+    cursor: pointer;
+  }
+
+  .universe-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .settings-done {
+    justify-self: end;
+    padding: 8px 24px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--fg);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .settings-done:hover {
+    border-color: var(--red);
+  }
+
+  @media (max-width: 600px) {
+    .universe-settings {
+      padding: 16px;
+      gap: 14px;
+    }
+
+    .settings-heading h2 {
+      font-size: 22px;
+    }
   }
 </style>

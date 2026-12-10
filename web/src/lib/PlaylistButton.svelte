@@ -10,6 +10,7 @@
 
   // A different route means a different playlist; clear the last result.
   $effect(() => {
+    void packId;
     void routeId;
     result = null;
     error = null;
