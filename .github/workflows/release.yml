@@ -68,7 +68,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           url="https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/doomsday_marvel_$VERSION.zip"
-          notes=$(gh release view "$TAG" --json body -q .body | head -c 2000)
+          if [ -f "docs/releases/$TAG-catalogue.md" ]; then
+            notes=$(cat "docs/releases/$TAG-catalogue.md")
+          else
+            notes=$(gh release view "$TAG" --json body -q .body)
+          fi
           git fetch origin gh-pages:refs/remotes/origin/gh-pages
           git worktree add --detach pages refs/remotes/origin/gh-pages
           python3 scripts/update_manifest.py pages/manifest.json "$VERSION" "$url" "doomsday_marvel_$VERSION.zip" "$notes"

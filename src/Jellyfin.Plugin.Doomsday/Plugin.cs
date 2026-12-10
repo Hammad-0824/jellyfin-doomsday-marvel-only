@@ -27,7 +27,7 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
     public override Guid Id => Guid.Parse("925e994d-320a-4faa-a11a-6f371547a7ed");
 
     /// <inheritdoc />
-    public override string Description => "Explore five Marvel universes, including the MCU, X-Men, Spider-Man, Fantastic Four and Sony's Spider-Man Universe, with optional Legacy Marvel movies, curated watch paths, character introductions, native playlists and a live countdown to Avengers: Doomsday.";
+    public override string Description => "Explore six Marvel universes, including the MCU, Spider-Man, X-Men, Fantastic Four, Sony's Spider-Man Universe and Marvel Animation. Personalize your watch paths, synchronize preferences across devices, track viewing progress, create native playlists and customize your Avengers countdown.";
 
     /// <inheritdoc />
     public IEnumerable<PluginPageInfo> GetPages()
