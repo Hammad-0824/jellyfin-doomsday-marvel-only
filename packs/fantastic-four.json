@@ -1,0 +1,167 @@
+{
+    "id":  "fantastic-four",
+    "name":  "Fantastic Four",
+    "version":  1,
+    "finale":  {
+                   "title":  "Avengers: Doomsday",
+                   "tmdb":  1003596,
+                   "type":  "movie",
+                   "releaseDate":  "2026-12-18",
+                   "backdrop":  "YFQKidKvY63lgYI2GQNGC3QTvz.jpg",
+                   "introduces":  [
+                                      {
+                                          "name":  "Doctor Doom",
+                                          "actor":  "Robert Downey Jr.",
+                                          "image":  "i4KbnnO2trctVL0e1XAAGT0cqc7.jpg"
+                                      }
+                                  ]
+               },
+    "nodes":  [
+                  {
+                      "key":  "fantastic-four-2005",
+                      "tmdb":  9738,
+                      "type":  "movie",
+                      "title":  "Fantastic Four",
+                      "year":  2005,
+                      "group":  "Original Universe",
+                      "introduces":  [
+                                         {
+                                             "name":  "Mister Fantastic (2005)",
+                                             "actor":  "Ioan Gruffudd"
+                                         },
+                                         {
+                                             "name":  "Invisible Woman (2005)",
+                                             "actor":  "Jessica Alba"
+                                         },
+                                         {
+                                             "name":  "Human Torch (2005)",
+                                             "actor":  "Chris Evans"
+                                         },
+                                         {
+                                             "name":  "The Thing (2005)",
+                                             "actor":  "Michael Chiklis"
+                                         },
+                                         {
+                                             "name":  "Doctor Doom (2005)",
+                                             "actor":  "Julian McMahon"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "rise-of-the-silver-surfer",
+                      "tmdb":  1979,
+                      "type":  "movie",
+                      "title":  "Fantastic Four: Rise of the Silver Surfer",
+                      "year":  2007,
+                      "group":  "Original Universe",
+                      "introduces":  [
+                                         {
+                                             "name":  "Silver Surfer (2007)",
+                                             "actor":  "Doug Jones"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "fantastic-four-2015",
+                      "tmdb":  166424,
+                      "type":  "movie",
+                      "title":  "Fantastic Four",
+                      "year":  2015,
+                      "group":  "Reboot Universe",
+                      "introduces":  [
+                                         {
+                                             "name":  "Mister Fantastic (2015)",
+                                             "actor":  "Miles Teller"
+                                         },
+                                         {
+                                             "name":  "Invisible Woman (2015)",
+                                             "actor":  "Kate Mara"
+                                         },
+                                         {
+                                             "name":  "Human Torch (2015)",
+                                             "actor":  "Michael B. Jordan"
+                                         },
+                                         {
+                                             "name":  "The Thing (2015)",
+                                             "actor":  "Jamie Bell",
+                                             "image":  "xAfNYOJYOy5ee9PHbBF8Y6xzZ9I.jpg"
+                                         },
+                                         {
+                                             "name":  "Doctor Doom (2015)",
+                                             "actor":  "Toby Kebbell"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "fantastic-four-first-steps",
+                      "tmdb":  617126,
+                      "type":  "movie",
+                      "title":  "The Fantastic Four: First Steps",
+                      "year":  2025,
+                      "group":  "MCU Universe",
+                      "introduces":  [
+                                         {
+                                             "name":  "Mister Fantastic",
+                                             "actor":  "Pedro Pascal"
+                                         },
+                                         {
+                                             "name":  "Invisible Woman",
+                                             "actor":  "Vanessa Kirby"
+                                         },
+                                         {
+                                             "name":  "Human Torch",
+                                             "actor":  "Joseph Quinn"
+                                         },
+                                         {
+                                             "name":  "The Thing",
+                                             "actor":  "Ebon Moss-Bachrach"
+                                         },
+                                         {
+                                             "name":  "Silver Surfer",
+                                             "actor":  "Julia Garner"
+                                         },
+                                         {
+                                             "name":  "Galactus",
+                                             "actor":  "Ralph Ineson"
+                                         }
+                                     ]
+                  }
+              ],
+    "routes":  {
+                   "release":  {
+                                   "name":  "Release",
+                                   "description":  "Every Fantastic Four movie in release order.",
+                                   "keys":  [
+                                                "fantastic-four-2005",
+                                                "rise-of-the-silver-surfer",
+                                                "fantastic-four-2015",
+                                                "fantastic-four-first-steps"
+                                            ]
+                               },
+                   "original":  {
+                                    "name":  "Original Duology",
+                                    "description":  "The original Fantastic Four universe.",
+                                    "keys":  [
+                                                 "fantastic-four-2005",
+                                                 "rise-of-the-silver-surfer"
+                                             ]
+                                },
+                   "reboot":  {
+                                  "name":  "Reboot",
+                                  "description":  "The 2015 Fantastic Four universe.",
+                                  "keys":  [
+                                               "fantastic-four-2015"
+                                           ]
+                              },
+                   "saga":  {
+                                "name":  "Complete Saga",
+                                "description":  "Across three Fantastic Four universes towards Doomsday.",
+                                "keys":  [
+                                             "fantastic-four-2005",
+                                             "rise-of-the-silver-surfer",
+                                             "fantastic-four-2015",
+                                             "fantastic-four-first-steps"
+                                         ]
+                            }
+               }
+}
