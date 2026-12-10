@@ -67,16 +67,53 @@ export async function request<T>(path: string, init: RequestInit & { token?: str
   return (text ? JSON.parse(text) : undefined) as T;
 }
 
+function exclusionQuery(excludedKeys: readonly string[]): string {
+  const params = new URLSearchParams();
+
+  for (const key of new Set(excludedKeys)) {
+    params.append('exclude', key);
+  }
+
+  const query = params.toString();
+
+  return query ? `?${query}` : '';
+}
+
 export const api = {
-  me: (token: string) => request<{ UserId: string; Name: string }>('/Doomsday/api/me', { token }),
-  packs: (token: string) => request<PackSummary[]>('/Doomsday/api/packs', { token }),
-  route: (token: string, pack: string, route: string) =>
-    request<PathState>(`/Doomsday/api/packs/${encodeURIComponent(pack)}/routes/${encodeURIComponent(route)}`, { token }),
-  syncPlaylist: (token: string, pack: string, route: string) =>
-    request<PlaylistSyncResult>(`/Doomsday/api/packs/${encodeURIComponent(pack)}/routes/${encodeURIComponent(route)}/playlist`, {
-      token,
-      method: 'POST',
-    }),
+  me: (token: string) =>
+    request<{ UserId: string; Name: string }>(
+      '/Doomsday/api/me', { token }
+    ),
+
+  packs: (token: string) =>
+    request<PackSummary[]>(
+      '/Doomsday/api/packs', { token }
+    ),
+
+  route: (
+    token: string,
+    pack: string,
+    route: string,
+    excludedKeys: readonly string[] = []
+  ) =>
+    request<PathState>(
+      `/Doomsday/api/packs/${encodeURIComponent(pack)}/routes/${encodeURIComponent(route)}${exclusionQuery(excludedKeys)}`,
+      { token }
+    ),
+
+  syncPlaylist: (
+    token: string,
+    pack: string,
+    route: string,
+    excludedKeys: readonly string[] = []
+  ) =>
+    request<PlaylistSyncResult>(
+      `/Doomsday/api/packs/${encodeURIComponent(pack)}/routes/${encodeURIComponent(route)}/playlist${exclusionQuery(excludedKeys)}`,
+      {
+        token,
+        method: 'POST',
+      }
+    ),
 };
 
 /** Link to a playlist (or any item) in Jellyfin's web client. */

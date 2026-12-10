@@ -7,6 +7,8 @@
   import PathMap from './lib/PathMap.svelte';
   import PlaylistButton from './lib/PlaylistButton.svelte';
   import Hero from './lib/Hero.svelte';
+  import PathCustomizer from './lib/PathCustomizer.svelte';
+  import { readExclusions, saveExclusions } from './lib/preferences';
   import Ticker from './lib/Ticker.svelte';
   import Chapter from './lib/Chapter.svelte';
   import Finale from './lib/Finale.svelte';
@@ -32,6 +34,10 @@ const PACK_KEY = 'doomsday_pack';
   let enableSsu = $state(readPreference(SSU_KEY));
   let showUniverseSettings = $state(false);
   let path = $state<PathState | null>(null);
+  let fullPath = $state<PathState | null>(null);
+  let excludedKeys = $state<string[]>([]);
+  let showPathCustomizer = $state(false);
+  let preferenceCache = new Map<string, string[]>();
   let selected = $state<NodeState | null>(null);
 
   const PACK_ORDER = [
@@ -275,11 +281,53 @@ async function pickPack(id: string) {
 
   async function loadRoute() {
     try {
-      path = await api.route(session!.token, packId, routeId);
+      showPathCustomizer = false;
+
+      const userId = session!.userId;
+      const cacheKey = `${userId ?? ''}:${packId}`;
+
+      excludedKeys = preferenceCache.get(cacheKey)
+        ?? (userId ? readExclusions(userId, packId) : []);
+
+      fullPath = await api.route(
+        session!.token, packId, routeId
+      );
+
+      const routeKeys = new Set(fullPath.Nodes.map(n => n.Key));
+      const activeExclusions = excludedKeys.filter(
+        key => routeKeys.has(key)
+      );
+
+      path = activeExclusions.length
+        ? await api.route(
+            session!.token, packId, routeId, activeExclusions
+          )
+        : fullPath;
+
       error = null;
     } catch (e) {
       fail(e);
     }
+  }
+
+  async function applyCustomization(keys: string[]) {
+    showPathCustomizer = false;
+    selected = null;
+    phase = 'loading';
+    path = null;
+
+    const userId = session!.userId;
+    const cacheKey = `${userId ?? ''}:${packId}`;
+
+    preferenceCache.set(cacheKey, [...keys]);
+
+    if (userId) {
+      saveExclusions(userId, packId, keys);
+    }
+
+    await loadRoute();
+
+    if (path) phase = 'ready';
   }
 
   async function pickRoute(id: string) {
@@ -467,11 +515,42 @@ async function pickPack(id: string) {
           {#each visibleRoutes as r (r.Id)}
             <button role="tab" class:active={r.Id === routeId} aria-selected={r.Id === routeId} onclick={() => pickRoute(r.Id)}>
               <span class="r-name">{r.Name}</span>
-              <span class="r-count">{r.Count}</span>
+              <span class="r-count">{r.Id === routeId ? path.Progress.Total : r.Count}</span>
             </button>
           {/each}
         </div>
-        <PlaylistButton token={session!.token} {packId} {routeId} owned={path.Progress.Owned} />
+        <div class="personalization-actions">
+          <button
+            class="btn customize-path"
+            onclick={() => showPathCustomizer = true}
+            disabled={!fullPath}
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18"
+              fill="none" stroke="currentColor"
+              stroke-width="1.8" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+              <circle cx="8" cy="6" r="2.5" fill="var(--ink)"/>
+              <circle cx="16" cy="12" r="2.5" fill="var(--ink)"/>
+              <circle cx="10" cy="18" r="2.5" fill="var(--ink)"/>
+            </svg>
+            Customize Watch Path
+            {#if fullPath && fullPath.Nodes.length > path.Nodes.length}
+              <span class="excluded-count">
+                {fullPath.Nodes.length - path.Nodes.length} hidden
+              </span>
+            {/if}
+          </button>
+
+          <PlaylistButton
+            token={session!.token}
+            {packId}
+            {routeId}
+            owned={path.Progress.Owned}
+            excludedKeys={excludedKeys.filter(
+              key => fullPath?.Nodes.some(n => n.Key === key)
+            )}
+          />
+        </div>
       </div>
 
 
@@ -516,6 +595,17 @@ async function pickPack(id: string) {
 </section>
 
     </div>
+
+    {#if showPathCustomizer && fullPath}
+      <PathCustomizer
+        nodes={fullPath.Nodes}
+        {excludedKeys}
+        packName={pack.Name}
+        routeName={fullPath.Route.Name}
+        onapply={applyCustomization}
+        onclose={() => showPathCustomizer = false}
+      />
+    {/if}
 
     {#if selected}
       <NodeCard node={selected} onclose={() => (selected = null)} />
@@ -899,5 +989,34 @@ async function pickPack(id: string) {
     .settings-heading h2 {
       font-size: 22px;
     }
+  }
+  .personalization-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+
+  .customize-path {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .customize-path:hover {
+    border-color: var(--red);
+  }
+
+  .excluded-count {
+    font-family: var(--body);
+    font-size: 11px;
+    color: var(--amber);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .personalization-actions :global(.playlist) {
+    padding-bottom: 0;
   }
 </style>

@@ -2,7 +2,19 @@
   import { api, playlistUrl } from './api';
   import type { PlaylistSyncResult } from './types';
 
-  let { token, packId, routeId, owned }: { token: string; packId: string; routeId: string; owned: number } = $props();
+  let {
+    token,
+    packId,
+    routeId,
+    owned,
+    excludedKeys = [],
+  }: {
+    token: string;
+    packId: string;
+    routeId: string;
+    owned: number;
+    excludedKeys?: string[];
+  } = $props();
 
   let busy = $state(false);
   let result = $state<PlaylistSyncResult | null>(null);
@@ -12,6 +24,7 @@
   $effect(() => {
     void packId;
     void routeId;
+    void excludedKeys.join(',');
     result = null;
     error = null;
   });
@@ -20,7 +33,7 @@
     busy = true;
     error = null;
     try {
-      result = await api.syncPlaylist(token, packId, routeId);
+      result = await api.syncPlaylist(token, packId, routeId, excludedKeys);
     } catch {
       error = 'Couldn’t save the playlist. Try again.';
     } finally {
