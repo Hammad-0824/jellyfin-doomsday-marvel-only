@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, tick, untrack } from 'svelte';
   import type { PackSummary } from './types';
-  import marvelLogo from './marvel-logo.svg';
+  import yggdrasil from './assets/yggdrasil.webp';
 
   let {
     packs,
@@ -68,19 +68,37 @@
         x: center - bounds.left,
         y: rect.top - bounds.top + 2,
         sx: origin.left + origin.width / 2 - bounds.left,
-        sy: origin.bottom - bounds.top
+        sy: origin.top + origin.height * 0.78 - bounds.top
       }];
     });
+  }
+
+  function filamentOffsets(id: string): number[] {
+    if (id === 'mcu') return [];
+    if (id === 'xmen' || id === 'fantastic-four') return [-1, 1];
+    return [-2, -1, 1, 2];
   }
 
   function strand(b: Branch, offset: number): string {
     const dx = b.x - b.sx;
     const dy = b.y - b.sy;
+    const spread = b.id === 'mcu' ? 0 : offset;
+    const direction = dx < 0 ? -1 : 1;
 
-    return `M ${b.sx + offset * 2} ${b.sy}
-      C ${b.sx + dx * 0.08 + offset * 6} ${b.sy + dy * 0.8},
-        ${b.sx + dx * 0.72 - offset * 9} ${b.sy + dy * 0.1},
-        ${b.x} ${b.y}`;
+    const startX = b.sx + spread * 5;
+    const startY = b.sy + Math.abs(spread) * 2;
+    const endX = b.x + spread * 7;
+
+    return `M ${startX} ${startY}
+      C ${startX + direction * 12 + spread * 5}
+        ${b.sy + dy * 0.55},
+        ${b.sx + dx * 0.24 - spread * 12}
+        ${b.sy + dy * 0.25 + spread * 5},
+        ${b.sx + dx * 0.48}
+        ${b.sy + dy * 0.52 + spread * 4}
+      S ${endX - dx * 0.16 + spread * 8}
+        ${b.y - 12 + spread * 3},
+        ${endX} ${b.y}`;
   }
 
   $effect(() => {
@@ -148,9 +166,9 @@
 
     <img
       bind:this={logo}
-      class="marvel-logo"
-      src={marvelLogo}
-      alt="Marvel"
+      class="yggdrasil-tree"
+      src={yggdrasil}
+      alt="Yggdrasil"
       onload={measure}
     />
 
@@ -208,11 +226,16 @@
       <g class:active={branch.id === activeId}>
         <path class="aura" d={strand(branch, 0)}/>
 
-        {#each [-2, -1, 0, 1, 2] as offset}
+        {#each filamentOffsets(branch.id) as offset}
           <path
             class="filament"
             class:cyan={offset % 2 !== 0}
             d={strand(branch, offset)}
+          />
+          <path
+            class="energy filament-energy"
+            d={strand(branch, offset)}
+            pathLength="100"
           />
         {/each}
 
@@ -261,11 +284,13 @@
     isolation: isolate;
     padding: 0 16px;
     background:
-      radial-gradient(
-        ellipse at 50% 35%,
-        rgba(28, 125, 78, .09),
-        transparent 65%
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent 45%,
+        var(--ink) 100%
       ),
+      url('./assets/cosmic-fog.webp') center center / cover no-repeat,
       var(--ink);
     border-bottom: 1px solid var(--line);
   }
@@ -273,18 +298,33 @@
   .topbar {
     position: relative;
     z-index: 2;
-    height: 44px;
+    height: 76px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
     gap: 8px;
   }
 
-  .marvel-logo {
+
+  .yggdrasil-tree {
     display: block;
-    width: 104px;
-    height: auto;
+    width: 108px;
+    height: 76px;
+    object-fit: contain;
+    transform: scale(1.25);
+    transform-origin: center top;
+    mask-image: radial-gradient(
+      ellipse 65% 65% at 50% 50%,
+      black 65%,
+      rgba(0, 0, 0, .85) 80%,
+      transparent 100%
+    );
+    filter:
+      drop-shadow(0 0 4px rgba(72, 235, 147, .35))
+      drop-shadow(0 0 12px rgba(35, 190, 115, .18));
     justify-self: center;
+    pointer-events: none;
+    user-select: none;
   }
 
   .home, .sync, .settings {
@@ -305,8 +345,24 @@
     cursor: pointer;
   }
 
+  .home, .settings {
+    box-sizing: border-box;
+    height: 44px;
+    min-height: 44px;
+    border-radius: 7px;
+    background: rgba(5, 14, 18, .85);
+  }
+
   .home {
     justify-self: start;
+    font-size: 14px;
+    padding: 8px 14px;
+  }
+
+  .home svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
   }
 
   .home:hover, .settings:hover, .sync:hover {
@@ -319,6 +375,7 @@
     align-items: center;
     justify-content: flex-end;
     gap: 6px;
+    min-width: 0;
   }
 
   .sync.synced {
@@ -342,14 +399,22 @@
   }
 
   .settings {
-    width: 32px;
+    width: 44px;
     padding: 0;
+    flex-shrink: 0;
+  }
+
+  .settings svg {
+    width: 22px;
+    height: 22px;
   }
 
   .settings.opened {
     color: var(--doom);
     border-color: var(--doom);
   }
+
+  /* Multiverse timelines */
 
   .timelines {
     position: absolute;
@@ -366,6 +431,10 @@
     stroke-linecap: round;
   }
 
+  .timelines g {
+    animation: branch-emerge 450ms ease-out both;
+  }
+
   .aura {
     stroke: #2bd99b;
     stroke-width: 7;
@@ -374,13 +443,13 @@
 
   .filament {
     stroke: #55dca1;
-    stroke-width: .65;
-    opacity: .32;
+    stroke-width: .85;
+    opacity: .72;
   }
 
   .filament.cyan {
     stroke: #70c5df;
-    opacity: .25;
+    opacity: .65;
   }
 
   .core {
@@ -402,17 +471,31 @@
   }
 
   .active .aura {
-    opacity: .19;
+    stroke-width: 9;
+    opacity: .23;
   }
 
   .active .filament {
-    opacity: .75;
+    stroke: #c6ffe0;
+    stroke-width: 1.35;
+    opacity: 1;
+    filter: drop-shadow(0 0 3px #5ce39a);
+  }
+
+  .active .filament.cyan {
+    stroke: #b8f5f4;
+    filter: drop-shadow(0 0 3px #62dce1);
+  }
+
+  .filament-energy {
+    stroke-width: 1.3;
   }
 
   .active .core {
     stroke: #c6ffe0;
     opacity: 1;
     stroke-width: 1.6;
+    filter: drop-shadow(0 0 3px #5ce39a);
   }
 
   .active .endpoint {
@@ -430,6 +513,13 @@
     to { stroke-dashoffset: 0; }
   }
 
+  @keyframes branch-emerge {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Franchise navigation */
+
   .franchises {
     position: relative;
     z-index: 1;
@@ -437,8 +527,10 @@
     justify-content: safe center;
     align-items: stretch;
     gap: 18px;
-    margin-top: 26px;
+    margin-top: 24px;
+    min-width: 0;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
   }
 
@@ -475,20 +567,36 @@
     outline-offset: -3px;
   }
 
+  /* Responsive layout */
+
   @media (max-width: 600px) {
     .multiverse {
       padding: 0 10px;
-    }
-
-    .marvel-logo {
-      width: 80px;
+      padding-left: max(10px, env(safe-area-inset-left));
+      padding-right: max(10px, env(safe-area-inset-right));
     }
 
     .topbar {
+      height: 64px;
       gap: 4px;
     }
 
-    .home, .sync {
+    .yggdrasil-tree {
+      width: 88px;
+      height: 64px;
+    }
+
+    .home {
+      width: 44px;
+      padding: 0;
+    }
+
+    .home span {
+      display: none;
+    }
+
+    .sync {
+      min-height: 36px;
       font-size: 10px;
       padding: 4px 6px;
     }
@@ -498,107 +606,20 @@
     }
 
     .franchises {
-      margin-top: 24px;
+      margin-top: 22px;
       gap: 16px;
     }
 
     .franchises button {
+      min-height: 40px;
       font-size: 15px;
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .energy {
-      animation: none;
-      opacity: 0;
-    }
-  }
-
-  .multiverse {
-    background:
-      radial-gradient(
-        ellipse 18% 65% at 50% 12%,
-        rgba(112, 255, 178, .22),
-        transparent 100%
-      ),
-      radial-gradient(
-        ellipse 38% 100% at 50% 25%,
-        rgba(21, 155, 103, .19),
-        transparent 100%
-      ),
-      radial-gradient(
-        ellipse 65% 110% at 50% 0%,
-        rgba(17, 91, 101, .14),
-        transparent 100%
-      ),
-      var(--ink);
-  }
-
-  .marvel-logo {
-    filter:
-      drop-shadow(0 0 8px rgba(92, 227, 154, .22))
-      drop-shadow(0 0 20px rgba(35, 190, 115, .15));
-  }
-
-  .active .aura {
-    stroke-width: 9;
-    opacity: .23;
-  }
-
-  .active .core {
-    filter: drop-shadow(0 0 3px #5ce39a);
-  }
-
-
-  .marvel-logo {
-    max-height: 36px;
-    object-fit: contain;
-  }
-
-  .tools {
-    min-width: 0;
-  }
-
-  .franchises {
-    min-width: 0;
-    overscroll-behavior-x: contain;
-  }
-
-  .home svg {
-    flex-shrink: 0;
-  }
-
-  @media (max-width: 600px) {
-    .marvel-logo {
-      max-height: 30px;
-    }
-
-    .home, .sync, .settings {
-      min-height: 36px;
-    }
-
-    .franchises button {
-      min-height: 40px;
-    }
-
-    .multiverse {
-      padding-left: max(10px, env(safe-area-inset-left));
-      padding-right: max(10px, env(safe-area-inset-right));
-    }
-  }
-
   @media (max-width: 380px) {
-    .home {
-      width: 36px;
-      padding: 0;
-    }
-
-    .home span {
-      display: none;
-    }
-
-    .marvel-logo {
-      width: 72px;
+    .yggdrasil-tree {
+      width: 76px;
+      height: 58px;
     }
 
     .sync {
@@ -607,20 +628,14 @@
     }
   }
 
-
-  .timelines g {
-    animation: branch-emerge 450ms ease-out both;
-  }
-
-  @keyframes branch-emerge {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
   @media (prefers-reduced-motion: reduce) {
+    .energy {
+      animation: none;
+      opacity: 0;
+    }
+
     .timelines g {
       animation: none;
     }
   }
-
 </style>
