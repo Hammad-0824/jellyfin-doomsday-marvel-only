@@ -16,8 +16,8 @@ GUID = "925e994d-320a-4faa-a11a-6f371547a7ed"
 TARGET_ABI = "12.4.0.0"  # The Jellyfin.Controller version the plugin is built against.
 # Jellyfin downloads this when installing and shows it on the plugin's card in the dashboard.
 IMAGE_URL = "https://raw.githubusercontent.com/Hammad-0824/jellyfin-doomsday-marvel-only/main/docs/media/plugin-card.jpg"
-DESCRIPTION = "Explore six Marvel universes, including the MCU, Spider-Man, X-Men, Fantastic Four, Sony's Spider-Man Universe and Marvel Animation. Personalize your watch paths, synchronize preferences across devices, track viewing progress, create native playlists and customize your Avengers countdown."
-OVERVIEW = "Six Marvel universes, 327 curated entries and 37 route definitions. Animated multiverse navigation, personalized watch paths and your own Avengers countdown."
+DESCRIPTION = "A permanent Marvel watch companion for Jellyfin. Track your viewing progress, explore six Marvel universes, personalize viewing timelines, synchronize preferences across devices and create native playlists. Continue your Marvel journey beyond Avengers: Doomsday."
+OVERVIEW = "Your Marvel. Your Journey. Track watch progress, personalize viewing paths and explore six Marvel universes with 327 curated entries and 37 route definitions."
 
 
 def main() -> None:

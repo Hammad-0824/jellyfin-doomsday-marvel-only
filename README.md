@@ -1,6 +1,17 @@
 # DOOMSDAY — MARVEL EDITION
 
-**Six Marvel universes. Endless timelines. Your choices.**
+**Your Marvel. Your Journey.**
+
+A permanent Marvel watch companion for Jellyfin.
+
+Track your viewing progress, explore the Marvel multiverse,
+discover curated viewing timelines and personalize your journey.
+
+Originally developed as an expansion of an Avengers countdown
+plugin, Marvel Edition has evolved into a dedicated Marvel
+viewing companion designed to continue well beyond Doomsday.
+
+**More than a countdown. A journey through the Marvel multiverse.**
 
 <p align="center">
   <img src="https://img.shields.io/badge/Jellyfin-12.4%2B-00a4dc?style=for-the-badge&logo=jellyfin" alt="Jellyfin">
@@ -24,7 +35,7 @@
 >
 > This project is an independently maintained expansion of his original work, not a creation built from scratch. The core plugin architecture, cinematic roadmap, visual identity, Jellyfin integration and original MCU experience are the result of his work and creativity.
 >
-> Marvel Edition exists to expand upon that foundation with dedicated X-Men and Spider-Man experiences, additional viewing routes and multiverse milestones.
+> Marvel Edition builds upon that foundation as an independently maintained, Marvel-focused watch companion, with six universes, expanded viewing timelines, personalized watch paths and persistent per-user preferences.
 >
 > **Without his original work, this edition would not have been possible.**
 >
@@ -41,9 +52,28 @@
 
 ---
 
-A Marvel-exclusive edition of the Doomsday plugin for Jellyfin,
-bringing six interconnected Marvel universes together in a
-personalized cinematic watch companion.
+## Beyond the Countdown
+
+Marvel Edition is designed to be a permanent part of your
+Jellyfin experience, not just a temporary preparation guide
+for an upcoming Avengers movie.
+
+Its primary purpose is to help you chart your Marvel journey:
+track what you have watched, discover what comes next,
+explore different universes and build personalized viewing paths.
+
+The Avengers countdown remains an optional part of that
+experience. As new Marvel projects arrive, the catalogue
+and viewing timelines are intended to continue evolving.
+
+**The countdown is temporary. The journey continues.**
+
+[Installation](#installation) |
+[Features](#features) |
+[Watch Progress](#track-your-marvel-journey) |
+[Personalization](#personalized-watch-paths) |
+[Viewing Routes](#universes-and-viewing-routes) |
+[Future Vision](#the-future-of-marvel-edition)
 
 ## Your Marvel, Your Journey — v1.2.0
 
@@ -67,46 +97,51 @@ vision for Marvel Edition.
 
 ## Features
 
+### Track Your Journey
+
+- Automatic Jellyfin watch-progress tracking.
 - Six interconnected Marvel universes.
 - 327 curated watch-path entries and 37 route definitions.
-- Yggdrasil-inspired navigation with animated timelines.
-- Personalized movie, television and season exclusions.
-- Customizable collections and phases.
-- Authenticated per-user preference storage.
-- Cross-device preference synchronization.
-- Personalized Avengers countdown.
-- Automatic Jellyfin watch-progress tracking.
 - Character introductions and actor portraits.
 - Locked posters for titles missing from your library.
 - Native Jellyfin playlist creation.
 - Episode-level viewing segments for television crossovers.
 - Dedicated Spider-Man: No Way Home crossover milestone.
+
+### Make It Yours
+
+- Personalized movie, television and season exclusions.
+- Customizable collections and phases.
+- Authenticated per-user preference storage.
+- Cross-device preference synchronization.
+- Personalized Avengers countdown.
+
+### Explore the Multiverse
+
+- Yggdrasil-inspired navigation with animated timelines.
 - Direct navigation back to Jellyfin Home.
 - Responsive desktop and mobile interfaces.
 - Reduced-motion support.
 - Optional native Jellyfin header and side-menu integration.
 
-## Yggdrasil — The Multiverse
+## Track Your Marvel Journey
 
-The redesigned navigation brings the interconnected Marvel
-multiverse to life through an original cosmic tree and 22
-animated timeline strands.
+Marvel Edition uses your existing Jellyfin library and
+watch history to help you chart your progress through
+the Marvel multiverse.
 
-The MCU follows a single Sacred Timeline, while the other
-universes branch into multiple timelines.
+- See which entries you have already watched.
+- Track completion across your selected viewing routes.
+- Discover what to watch next.
+- Identify titles missing from your media library.
+- Follow character introductions and cinematic milestones.
+- Generate native Jellyfin playlists for your chosen routes.
+- Preserve your watch history when changing preferences.
 
-| Universe | Timeline strands |
-|---|---:|
-| Marvel Cinematic Universe | 1 |
-| Spider-Man | 5 |
-| X-Men | 3 |
-| Fantastic Four | 3 |
-| Sony's Spider-Man Universe | 5 |
-| Marvel Animation | 5 |
-
-Every strand belonging to the selected universe illuminates
-and animates. The connections dynamically adapt to the
-universes you enable.
+Whether you are exploring Marvel for the first time,
+revisiting a favourite storyline or completing an entire
+universe, your progress remains connected to your
+Jellyfin account.
 
 ## Personalized Watch Paths
 
@@ -146,27 +181,27 @@ not dictate someone else's Marvel experience.
 Those titles have now been restored, and everyone has the
 freedom to decide what belongs in their own watch paths.
 
-## Your Personal Countdown
+## Yggdrasil — The Multiverse
 
-The countdown is no longer limited to the official release date.
+The redesigned navigation brings the interconnected Marvel
+multiverse to life through an original cosmic tree and 22
+animated timeline strands.
 
-Set the exact day and time you plan to watch Avengers: Doomsday,
-whether that is an opening-day screening or a movie night
-with friends and family.
+The MCU follows a single Sacred Timeline, while the other
+universes branch into multiple timelines.
 
-<p align="center">
-  <a href="docs/media/countdown-customization.mp4">
-    <img src="docs/media/countdown-customizer.png" width="100%" alt="Personal countdown customization">
-  </a>
-</p>
+| Universe | Timeline strands |
+|---|---:|
+| Marvel Cinematic Universe | 1 |
+| Spider-Man | 5 |
+| X-Men | 3 |
+| Fantastic Four | 3 |
+| Sony's Spider-Man Universe | 5 |
+| Marvel Animation | 5 |
 
-<p align="center">
-  <a href="docs/media/countdown-customization.mp4">Watch the countdown customization demonstration</a>
-</p>
-
-This was one of my original intentions when I started
-modifying the plugin: a countdown to my own movie experience,
-rather than just the official release date.
+Every strand belonging to the selected universe illuminates
+and animates. The connections dynamically adapt to the
+universes you enable.
 
 ## Expanded Marvel Cinematic Universe
 
@@ -285,6 +320,32 @@ classic Marvel movies.
 
 Legacy Marvel extends the three MCU viewing routes.
 
+## Your Personal Countdown
+
+The Avengers countdown is a secondary feature of
+Marvel Edition, complementing its permanent watch-tracking
+and personalization experience.
+
+The countdown is no longer limited to the official release date.
+
+Set the exact day and time you plan to watch Avengers: Doomsday,
+whether that is an opening-day screening or a movie night
+with friends and family.
+
+<p align="center">
+  <a href="docs/media/countdown-customization.mp4">
+    <img src="docs/media/countdown-customizer.png" width="100%" alt="Personal countdown customization">
+  </a>
+</p>
+
+<p align="center">
+  <a href="docs/media/countdown-customization.mp4">Watch the countdown customization demonstration</a>
+</p>
+
+This was one of my original intentions when I started
+modifying the plugin: a countdown to my own movie experience,
+rather than just the official release date.
+
 ## Mobile Experience — v1.2.0
 
 Enjoy personalized viewing paths, responsive multiverse
@@ -296,20 +357,79 @@ navigation and watch-progress tracking on mobile devices.
 
 ## The Future of Marvel Edition
 
-This project is intended to evolve beyond Avengers: Doomsday.
+Doomsday was the beginning of this project, not its endpoint.
 
-The long-term goal is to create a permanent Marvel watch
-companion within Jellyfin, with evolving viewing paths,
-progress tracking and personalized cinematic journeys.
+The long-term vision is to create a permanent Marvel watch
+companion within Jellyfin, allowing fans to chart their
+viewing journeys for years to come.
 
-As new Marvel movies and television shows are released,
-the catalogue will continue to expand. The countdown is
-intended to transition to Avengers: Secret Wars and future
-Avengers films.
+### Planned Direction
+
+- Continue expanding the catalogue as new Marvel projects arrive.
+- Maintain and refine existing viewing timelines.
+- Expand character-specific and storyline-specific viewing paths.
+- Improve watch-progress tracking and personalization.
+- Transition the countdown to Avengers: Secret Wars and
+  future Avengers films.
+- Continue improving the experience based on community feedback.
+
+The project is not intended to replace the original Doomsday
+plugin or its broader multi-franchise experience. Marvel Edition
+follows a specialized direction focused on the Marvel multiverse,
+personalization and long-term viewing progress.
 
 **The countdown is temporary. The journey continues.**
 
 ---
+
+## Installation
+
+Requires Jellyfin 12.4.0 or a compatible later version.
+
+> [!IMPORTANT]
+> Marvel Edition is an alternative to the original Doomsday plugin. Uninstall the original before installing Marvel Edition, as both currently share API endpoints and integration components.
+
+### Plugin Repository (Recommended)
+
+1. Open your Jellyfin Dashboard.
+2. Navigate to **Plugins → Repositories**.
+3. Add a new repository named **Doomsday: Marvel Edition**.
+4. Enter the following repository URL:
+
+```
+https://raw.githubusercontent.com/Hammad-0824/jellyfin-doomsday-marvel-only/gh-pages/manifest.json
+```
+
+5. Open the plugin catalogue.
+6. Install **Doomsday: Marvel Edition**.
+7. Restart Jellyfin.
+
+### Manual Installation
+
+Download the latest ZIP from the [Releases](https://github.com/Hammad-0824/jellyfin-doomsday-marvel-only/releases) page.
+
+Extract the DLL into a dedicated plugin directory and restart Jellyfin.
+
+## Usage
+
+Open the following address on your Jellyfin server:
+
+```
+https://YOUR-JELLYFIN-SERVER/Doomsday/
+```
+
+Choose your universe, select a viewing route and begin your journey.
+
+### Optional Jellyfin Integrations
+
+For a more integrated experience, optionally install:
+
+| Plugin | Function |
+|---|---|
+| [File Transformation](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) | Adds the Doomsday button to Jellyfin's header. |
+| [Plugin Pages](https://github.com/IAmParadox27/jellyfin-plugin-pages) | Enables the embedded experience and side-menu integration. |
+
+These plugins are optional. The standalone Doomsday interface works without them.
 
 ## Previous Releases
 
@@ -381,9 +501,9 @@ Expand your cinematic journey with optional Marvel universes and classic Marvel 
   </tr>
 </table>
 
-## The Road to Avengers: Doomsday
+### Original Avengers: Doomsday Finale
 
-Six universes. Different journeys. One destination.
+The original cinematic finale and countdown experience.
 
 Experience the cinematic finale and prepare for Avengers: Doomsday with a live countdown.
 
@@ -404,55 +524,6 @@ The cinematic roadmap is also accessible on mobile devices, allowing you to expl
 </p>
 
 ---
-
-## Installation
-
-Requires Jellyfin 12.4.0 or a compatible later version.
-
-> [!IMPORTANT]
-> Marvel Edition is an alternative to the original Doomsday plugin. Uninstall the original before installing Marvel Edition, as both currently share API endpoints and integration components.
-
-### Plugin Repository (Recommended)
-
-1. Open your Jellyfin Dashboard.
-2. Navigate to **Plugins → Repositories**.
-3. Add a new repository named **Doomsday: Marvel Edition**.
-4. Enter the following repository URL:
-
-```
-https://raw.githubusercontent.com/Hammad-0824/jellyfin-doomsday-marvel-only/gh-pages/manifest.json
-```
-
-5. Open the plugin catalogue.
-6. Install **Doomsday: Marvel Edition**.
-7. Restart Jellyfin.
-
-### Manual Installation
-
-Download the latest ZIP from the [Releases](https://github.com/Hammad-0824/jellyfin-doomsday-marvel-only/releases) page.
-
-Extract the DLL into a dedicated plugin directory and restart Jellyfin.
-
-## Usage
-
-Open the following address on your Jellyfin server:
-
-```
-https://YOUR-JELLYFIN-SERVER/Doomsday/
-```
-
-Choose your universe, select a viewing route and begin your journey.
-
-### Optional Jellyfin Integrations
-
-For a more integrated experience, optionally install:
-
-| Plugin | Function |
-|---|---|
-| [File Transformation](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) | Adds the Doomsday button to Jellyfin's header. |
-| [Plugin Pages](https://github.com/IAmParadox27/jellyfin-plugin-pages) | Enables the embedded experience and side-menu integration. |
-
-These plugins are optional. The standalone Doomsday interface works without them.
 
 ## Building from Source
 
@@ -505,7 +576,7 @@ This project is distributed under the [GNU General Public License v3.0](LICENSE)
 ---
 
 <p align="center">
-  <b>Six universes. Endless timelines. Your choices.</b>
+  <b>Your Marvel. Your Journey.</b>
   <br>
   The countdown is temporary. The journey continues.
 </p>
