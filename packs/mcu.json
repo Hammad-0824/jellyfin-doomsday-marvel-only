@@ -2,7 +2,7 @@
     "$schema":  "./schema.json",
     "id":  "mcu",
     "name":  "Marvel Cinematic Universe",
-    "version":  2,
+    "version":  3,
     "finale":  {
                    "title":  "Avengers: Doomsday",
                    "tmdb":  1003596,
@@ -971,6 +971,25 @@
                                      ]
                   },
                   {
+                      "key":  "she-hulk",
+                      "tmdb":  92783,
+                      "imdb":  "tt10857160",
+                      "tvdb":  368613,
+                      "type":  "tv",
+                      "seasons":  [
+                                      1
+                                  ],
+                      "title":  "She-Hulk: Attorney at Law",
+                      "year":  2022,
+                      "group":  "Phase Four",
+                      "introduces":  [
+                                         {
+                                             "name":  "She-Hulk",
+                                             "actor":  "Tatiana Maslany"
+                                         }
+                                     ]
+                  },
+                  {
                       "key":  "werewolf-by-night",
                       "tmdb":  894205,
                       "type":  "movie",
@@ -1047,6 +1066,25 @@
                                      ]
                   },
                   {
+                      "key":  "secret-invasion",
+                      "tmdb":  114472,
+                      "imdb":  "tt13157618",
+                      "tvdb":  393203,
+                      "type":  "tv",
+                      "seasons":  [
+                                      1
+                                  ],
+                      "title":  "Secret Invasion",
+                      "year":  2023,
+                      "group":  "Phase Five",
+                      "introduces":  [
+                                         {
+                                             "name":  "Gravik",
+                                             "actor":  "Kingsley Ben-Adir"
+                                         }
+                                     ]
+                  },
+                  {
                       "key":  "loki-s2",
                       "tmdb":  84958,
                       "type":  "tv",
@@ -1060,6 +1098,21 @@
                                          {
                                              "name":  "Ouroboros",
                                              "actor":  "Ke Huy Quan"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "the-marvels",
+                      "tmdb":  609681,
+                      "imdb":  "tt10676048",
+                      "type":  "movie",
+                      "title":  "The Marvels",
+                      "year":  2023,
+                      "group":  "Phase Five",
+                      "introduces":  [
+                                         {
+                                             "name":  "Dar-Benn",
+                                             "actor":  "Zawe Ashton"
                                          }
                                      ]
                   },
@@ -1079,6 +1132,19 @@
                                              "actor":  "Devery Jacobs"
                                          }
                                      ]
+                  },
+                  {
+                      "key":  "echo",
+                      "tmdb":  122226,
+                      "imdb":  "tt13966962",
+                      "tvdb":  412431,
+                      "type":  "tv",
+                      "seasons":  [
+                                      1
+                                  ],
+                      "title":  "Echo",
+                      "year":  2024,
+                      "group":  "Phase Five"
                   },
                   {
                       "key":  "deadpool-wolverine",
@@ -1170,6 +1236,25 @@
                                          {
                                              "name":  "Sentry",
                                              "actor":  "Lewis Pullman"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "ironheart",
+                      "tmdb":  114471,
+                      "imdb":  "tt13623126",
+                      "tvdb":  393204,
+                      "type":  "tv",
+                      "seasons":  [
+                                      1
+                                  ],
+                      "title":  "Ironheart",
+                      "year":  2025,
+                      "group":  "Phase Five",
+                      "introduces":  [
+                                         {
+                                             "name":  "The Hood",
+                                             "actor":  "Anthony Ramos"
                                          }
                                      ]
                   },
@@ -1336,19 +1421,24 @@
                                                 "multiverse-of-madness",
                                                 "ms-marvel",
                                                 "love-and-thunder",
+                                                "she-hulk",
                                                 "werewolf-by-night",
                                                 "wakanda-forever",
                                                 "guardians-holiday-special",
                                                 "quantumania",
                                                 "guardians-3",
+                                                "secret-invasion",
                                                 "loki-s2",
+                                                "the-marvels",
                                                 "what-if-s2",
+                                                "echo",
                                                 "deadpool-wolverine",
                                                 "agatha",
                                                 "what-if-s3",
                                                 "brave-new-world",
                                                 "daredevil-born-again-s1",
                                                 "thunderbolts",
+                                                "ironheart",
                                                 "fantastic-four",
                                                 "eyes-of-wakanda",
                                                 "marvel-zombies",
@@ -1402,18 +1492,23 @@
                                                       "hawkeye",
                                                       "moon-knight",
                                                       "wakanda-forever",
+                                                      "echo",
+                                                      "she-hulk",
                                                       "ms-marvel",
                                                       "love-and-thunder",
                                                       "werewolf-by-night",
                                                       "guardians-holiday-special",
                                                       "quantumania",
                                                       "guardians-3",
+                                                      "secret-invasion",
+                                                      "the-marvels",
                                                       "loki-s2",
                                                       "deadpool-wolverine",
                                                       "agatha",
                                                       "brave-new-world",
                                                       "daredevil-born-again-s1",
                                                       "thunderbolts",
+                                                      "ironheart",
                                                       "wonder-man",
                                                       "punisher-one-last-kill",
                                                       "daredevil-born-again-s2",
@@ -1498,19 +1593,24 @@
                                                        "multiverse-of-madness",
                                                        "ms-marvel",
                                                        "love-and-thunder",
+                                                       "she-hulk",
                                                        "werewolf-by-night",
                                                        "wakanda-forever",
                                                        "guardians-holiday-special",
                                                        "quantumania",
                                                        "guardians-3",
+                                                       "secret-invasion",
                                                        "loki-s2",
+                                                       "the-marvels",
                                                        "what-if-s2",
+                                                       "echo",
                                                        "deadpool-wolverine",
                                                        "agatha",
                                                        "what-if-s3",
                                                        "brave-new-world",
                                                        "daredevil-born-again-s1",
                                                        "thunderbolts",
+                                                       "ironheart",
                                                        "fantastic-four",
                                                        "eyes-of-wakanda",
                                                        "marvel-zombies",
@@ -1574,18 +1674,23 @@
                                                              "hawkeye",
                                                              "moon-knight",
                                                              "wakanda-forever",
+                                                             "echo",
+                                                             "she-hulk",
                                                              "ms-marvel",
                                                              "love-and-thunder",
                                                              "werewolf-by-night",
                                                              "guardians-holiday-special",
                                                              "quantumania",
                                                              "guardians-3",
+                                                             "secret-invasion",
+                                                             "the-marvels",
                                                              "loki-s2",
                                                              "deadpool-wolverine",
                                                              "agatha",
                                                              "brave-new-world",
                                                              "daredevil-born-again-s1",
                                                              "thunderbolts",
+                                                             "ironheart",
                                                              "wonder-man",
                                                              "punisher-one-last-kill",
                                                              "daredevil-born-again-s2",

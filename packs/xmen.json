@@ -2,7 +2,7 @@
     "$schema":  "./schema.json",
     "id":  "xmen",
     "name":  "X-Men Universe",
-    "version":  1,
+    "version":  2,
     "nodes":  [
                   {
                       "key":  "x-men",
@@ -241,6 +241,37 @@
                                      ]
                   },
                   {
+                      "key":  "new-mutants",
+                      "tmdb":  340102,
+                      "imdb":  "tt4682266",
+                      "type":  "movie",
+                      "title":  "The New Mutants",
+                      "year":  2020,
+                      "group":  "New Mutants",
+                      "introduces":  [
+                                         {
+                                             "name":  "Wolfsbane",
+                                             "actor":  "Maisie Williams"
+                                         },
+                                         {
+                                             "name":  "Magik",
+                                             "actor":  "Anya Taylor-Joy"
+                                         },
+                                         {
+                                             "name":  "Cannonball",
+                                             "actor":  "Charlie Heaton"
+                                         },
+                                         {
+                                             "name":  "Mirage",
+                                             "actor":  "Blu Hunt"
+                                         },
+                                         {
+                                             "name":  "Sunspot",
+                                             "actor":  "Henry Zaga"
+                                         }
+                                     ]
+                  },
+                  {
                       "key":  "deadpool-wolverine",
                       "tmdb":  533535,
                       "type":  "movie",
@@ -272,6 +303,7 @@
                                                 "logan",
                                                 "deadpool-2",
                                                 "dark-phoenix",
+                                                "new-mutants",
                                                 "deadpool-wolverine"
                                             ]
                                },
@@ -290,6 +322,7 @@
                                                       "dark-phoenix",
                                                       "deadpool",
                                                       "deadpool-2",
+                                                      "new-mutants",
                                                       "logan",
                                                       "deadpool-wolverine"
                                                   ]
