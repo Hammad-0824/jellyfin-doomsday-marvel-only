@@ -67,16 +67,10 @@ export async function request<T>(path: string, init: RequestInit & { token?: str
   return (text ? JSON.parse(text) : undefined) as T;
 }
 
-function exclusionQuery(excludedKeys: readonly string[]): string {
-  const params = new URLSearchParams();
-
-  for (const key of new Set(excludedKeys)) {
-    params.append('exclude', key);
-  }
-
-  const query = params.toString();
-
-  return query ? `?${query}` : '';
+function personalizationBody(excludedKeys: readonly string[]): string {
+  return JSON.stringify({
+    excludedKeys: [...new Set(excludedKeys)],
+  });
 }
 
 export const api = {
@@ -95,25 +89,47 @@ export const api = {
     pack: string,
     route: string,
     excludedKeys: readonly string[] = []
-  ) =>
-    request<PathState>(
-      `/Doomsday/api/packs/${encodeURIComponent(pack)}/routes/${encodeURIComponent(route)}${exclusionQuery(excludedKeys)}`,
-      { token }
-    ),
+  ) => {
+    const path = `/Doomsday/api/packs/${encodeURIComponent(pack)}/routes/${encodeURIComponent(route)}`;
+
+    if (excludedKeys.length === 0) {
+      return request<PathState>(path, { token });
+    }
+
+    return request<PathState>(
+      `${path}/personalized`,
+      {
+        token,
+        method: 'POST',
+        body: personalizationBody(excludedKeys),
+      }
+    );
+  },
 
   syncPlaylist: (
     token: string,
     pack: string,
     route: string,
     excludedKeys: readonly string[] = []
-  ) =>
-    request<PlaylistSyncResult>(
-      `/Doomsday/api/packs/${encodeURIComponent(pack)}/routes/${encodeURIComponent(route)}/playlist${exclusionQuery(excludedKeys)}`,
+  ) => {
+    const path = `/Doomsday/api/packs/${encodeURIComponent(pack)}/routes/${encodeURIComponent(route)}/playlist`;
+
+    if (excludedKeys.length === 0) {
+      return request<PlaylistSyncResult>(
+        path,
+        { token, method: 'POST' }
+      );
+    }
+
+    return request<PlaylistSyncResult>(
+      `${path}/personalized`,
       {
         token,
         method: 'POST',
+        body: personalizationBody(excludedKeys),
       }
-    ),
+    );
+  },
 };
 
 /** Link to a playlist (or any item) in Jellyfin's web client. */

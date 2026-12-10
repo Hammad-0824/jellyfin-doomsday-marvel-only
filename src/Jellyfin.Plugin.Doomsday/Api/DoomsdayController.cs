@@ -99,6 +99,26 @@ public class DoomsdayController : ControllerBase
         return result is null ? NotFound() : result;
     }
 
+    /// <summary>Synchronizes a personalized playlist using a JSON request.</summary>
+    /// <param name="packId">Pack id.</param>
+    /// <param name="routeId">Route id.</param>
+    /// <param name="request">Personalization settings.</param>
+    /// <returns>The playlist synchronization result.</returns>
+    [HttpPost("api/packs/{packId}/routes/{routeId}/playlist/personalized")]
+    [Authorize]
+    [Produces(MediaTypeNames.Application.Json)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public Task<ActionResult<PlaylistSyncResult>> SyncPersonalizedPlaylist(
+        string packId,
+        string routeId,
+        [FromBody] PersonalizationRequest request)
+    {
+        return SyncPlaylist(packId, routeId, request.ExcludedKeys);
+    }
+
     /// <summary>Lists the available packs and their routes.</summary>
     /// <returns>Pack summaries.</returns>
     [HttpGet("api/packs")]
@@ -183,6 +203,26 @@ public class DoomsdayController : ControllerBase
 
         var state = _paths.GetState(user, packId, routeId, excludedKeys);
         return state is null ? NotFound() : state;
+    }
+
+    /// <summary>Loads a personalized watch path using a JSON request.</summary>
+    /// <param name="packId">Pack id.</param>
+    /// <param name="routeId">Route id.</param>
+    /// <param name="request">Personalization settings.</param>
+    /// <returns>The personalized path and watch progress.</returns>
+    [HttpPost("api/packs/{packId}/routes/{routeId}/personalized")]
+    [Authorize]
+    [Produces(MediaTypeNames.Application.Json)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public ActionResult<PathState> GetPersonalizedRouteState(
+        string packId,
+        string routeId,
+        [FromBody] PersonalizationRequest request)
+    {
+        return GetRouteState(packId, routeId, request.ExcludedKeys);
     }
 
     /// <summary>Returns the signed-in Jellyfin user, resolved from the request token.</summary>
