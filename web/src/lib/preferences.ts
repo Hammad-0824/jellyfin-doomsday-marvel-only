@@ -77,3 +77,47 @@ export function saveCountdown(
     /* Ignore unavailable storage. */
   }
 }
+
+export type CollectionPreferences = Record<string, boolean>;
+
+export function readCollections(
+  userId: string,
+  packId: string
+): CollectionPreferences {
+  try {
+    const raw = localStorage.getItem(
+      preferenceKey(userId, `collections:${packId}`)
+    );
+
+    const value: unknown = JSON.parse(raw ?? '{}');
+
+    if (!value || typeof value !== 'object' || Array.isArray(value)) {
+      return {};
+    }
+
+    return Object.fromEntries(
+      Object.entries(value).filter(
+        ([key, enabled]) =>
+          /^[a-z0-9-]+$/.test(key) &&
+          typeof enabled === 'boolean'
+      )
+    );
+  } catch {
+    return {};
+  }
+}
+
+export function saveCollections(
+  userId: string,
+  packId: string,
+  preferences: CollectionPreferences
+): void {
+  try {
+    localStorage.setItem(
+      preferenceKey(userId, `collections:${packId}`),
+      JSON.stringify(preferences)
+    );
+  } catch {
+    /* Preferences remain available in memory. */
+  }
+}

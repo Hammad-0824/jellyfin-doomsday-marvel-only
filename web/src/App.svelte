@@ -8,6 +8,12 @@
   import PlaylistButton from './lib/PlaylistButton.svelte';
   import Hero from './lib/Hero.svelte';
   import PathCustomizer from './lib/PathCustomizer.svelte';
+  import {
+    readCollections,
+    saveCollections,
+    type CollectionPreferences
+  } from './lib/preferences';
+  import { effectiveExclusions } from './lib/collections';
   import BackToTop from './lib/BackToTop.svelte';
   import { readExclusions, saveExclusions, readCountdown, saveCountdown } from './lib/preferences';
   import Ticker from './lib/Ticker.svelte';
@@ -37,6 +43,9 @@ const PACK_KEY = 'doomsday_pack';
   let path = $state<PathState | null>(null);
   let fullPath = $state<PathState | null>(null);
   let excludedKeys = $state<string[]>([]);
+  let collectionPreferences = $state<CollectionPreferences>({});
+  let activeExcludedKeys = $state<string[]>([]);
+  const collectionCache = new Map<string, CollectionPreferences>();
   let showPathCustomizer = $state(false);
   let customCountdown = $state<string | null>(null);
 
@@ -180,22 +189,6 @@ const PACK_KEY = 'doomsday_pack';
     return base;
   }
 
-  async function toggleLegacy(enabled: boolean) {
-    if (includeLegacy === enabled || packId !== 'mcu') return;
-
-    includeLegacy = enabled;
-
-    try {
-      localStorage.setItem(LEGACY_KEY, String(enabled));
-    } catch {
-      /* ignore */
-    }
-
-    if (pack) {
-      await pickRoute(resolveRoute(pack, routeId));
-    }
-  }
-
 function readPack(): string {
   try {
     return localStorage.getItem(PACK_KEY) ?? 'mcu';
@@ -306,10 +299,20 @@ async function pickPack(id: string) {
         session!.token, packId, routeId
       );
 
-      const routeKeys = new Set(fullPath.Nodes.map(n => n.Key));
-      const activeExclusions = excludedKeys.filter(
-        key => routeKeys.has(key)
+      collectionPreferences = collectionCache.get(cacheKey)
+        ?? (userId ? readCollections(userId, packId) : {});
+
+      const collections =
+        packs.find(p => p.Id === packId)?.Collections ?? [];
+
+      const activeExclusions = effectiveExclusions(
+        fullPath.Nodes,
+        excludedKeys,
+        collections,
+        collectionPreferences
       );
+
+      activeExcludedKeys = activeExclusions;
 
       path = activeExclusions.length
         ? await api.route(
@@ -323,7 +326,11 @@ async function pickPack(id: string) {
     }
   }
 
-  async function applyCustomization(keys: string[]) {
+  async function applyCustomization(
+    keys: string[],
+    preferences: CollectionPreferences,
+    legacy: boolean | undefined
+  ) {
     showPathCustomizer = false;
     selected = null;
     phase = 'loading';
@@ -333,9 +340,23 @@ async function pickPack(id: string) {
     const cacheKey = `${userId ?? ''}:${packId}`;
 
     preferenceCache.set(cacheKey, [...keys]);
+    collectionCache.set(cacheKey, { ...preferences });
 
     if (userId) {
       saveExclusions(userId, packId, keys);
+      saveCollections(userId, packId, preferences);
+    }
+
+    if (packId === 'mcu' && pack && legacy !== undefined) {
+      includeLegacy = legacy;
+      routeId = resolveRoute(pack, routeId);
+
+      try {
+        localStorage.setItem(LEGACY_KEY, String(legacy));
+        localStorage.setItem(ROUTE_KEY, routeId);
+      } catch {
+        /* ignore */
+      }
     }
 
     await loadRoute();
@@ -501,28 +522,7 @@ async function pickPack(id: string) {
         <Ticker finale={path.Finale} customTarget={customCountdown} />
       {/if}
 
-      {#if packId === 'mcu' && pack.Routes.some((r) => r.Id === 'release-legacy')}
-        <div class="legacy-option">
-          <div class="legacy-copy">
-            <span class="legacy-title">Include Legacy Marvel Movies</span>
-            <span class="legacy-description">
-              Add 10 classic Marvel movies before the MCU.
-            </span>
-          </div>
 
-          <button
-            type="button"
-            class="legacy-switch"
-            class:enabled={includeLegacy}
-            role="switch"
-            aria-checked={includeLegacy}
-            aria-label="Include Legacy Marvel Movies"
-            onclick={() => toggleLegacy(!includeLegacy)}
-          >
-            <span></span>
-          </button>
-        </div>
-      {/if}
 
       <div class="controls">
         <div class="routes" role="tablist" aria-label="Routes">
@@ -560,9 +560,7 @@ async function pickPack(id: string) {
             {packId}
             {routeId}
             owned={path.Progress.Owned}
-            excludedKeys={excludedKeys.filter(
-              key => fullPath?.Nodes.some(n => n.Key === key)
-            )}
+            excludedKeys={activeExcludedKeys}
           />
         </div>
       </div>
@@ -615,6 +613,14 @@ async function pickPack(id: string) {
       <PathCustomizer
         nodes={fullPath.Nodes}
         {excludedKeys}
+      collections={pack?.Collections ?? []}
+      {collectionPreferences}
+        legacyEnabled={
+          packId === 'mcu' &&
+          pack.Routes.some(r => r.Id === 'release-legacy')
+            ? includeLegacy
+            : undefined
+        }
         packName={pack.Name}
         routeName={fullPath.Route.Name}
         releaseDate={path.Finale?.ReleaseDate}
@@ -843,16 +849,6 @@ async function pickPack(id: string) {
     font-size: 16px;
   }
 }
-  .legacy-option {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 14px 18px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.025);
-  }
 
   .legacy-copy {
     display: grid;
