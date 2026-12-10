@@ -34,19 +34,6 @@
     'September', 'October', 'November', 'December'
   ];
 
-  const currentYear = new Date().getFullYear();
-
-  const years = $derived(
-    Array.from(
-      { length: Math.max(currentYear + 10, year) - Math.min(currentYear, year) + 1 },
-      (_, i) => Math.min(currentYear, year) + i
-    )
-  );
-
-  const daysInMonth = $derived(
-    new Date(year, month, 0).getDate()
-  );
-
   const pad = (n: number) => String(n).padStart(2, '0');
 
   $effect(() => {
@@ -68,7 +55,33 @@
     period = d.getHours() >= 12 ? 'PM' : 'AM';
   });
 
-  function dateChanged() {
+  function adjust(
+    field: 'day' | 'month' | 'year' | 'hour' | 'minute' | 'period',
+    delta: number
+  ) {
+    switch (field) {
+      case 'day': {
+        const max = new Date(year, month, 0).getDate();
+        day = (day - 1 + delta + max) % max + 1;
+        break;
+      }
+      case 'month':
+        month = (month - 1 + delta + 12) % 12 + 1;
+        break;
+      case 'year':
+        year = Math.max(1900, Math.min(9999, year + delta));
+        break;
+      case 'hour':
+        hour = (hour - 1 + delta + 12) % 12 + 1;
+        break;
+      case 'minute':
+        minute = (minute + delta + 60) % 60;
+        break;
+      case 'period':
+        period = period === 'AM' ? 'PM' : 'AM';
+        break;
+    }
+
     day = Math.min(day, new Date(year, month, 0).getDate());
     error = '';
   }
@@ -109,62 +122,51 @@
   <div class="field-heading">Screening date</div>
 
   <div class="picker-grid">
-    <label>
-      Day
-      <select bind:value={day} onchange={() => error = ''}>
-        {#each Array.from({ length: daysInMonth }, (_, i) => i + 1) as d}
-          <option value={d}>{d}</option>
-        {/each}
-      </select>
-    </label>
-
-    <label>
-      Month
-      <select bind:value={month} onchange={dateChanged}>
-        {#each months as name, i}
-          <option value={i + 1}>{name}</option>
-        {/each}
-      </select>
-    </label>
-
-    <label>
-      Year
-      <select bind:value={year} onchange={dateChanged}>
-        {#each years as y}
-          <option value={y}>{y}</option>
-        {/each}
-      </select>
-    </label>
+    {#each [
+      { field: 'day' as const, label: 'Day', display: String(day) },
+      { field: 'month' as const, label: 'Month', display: months[month - 1].slice(0, 3) },
+      { field: 'year' as const, label: 'Year', display: String(year) }
+    ] as item (item.field)}
+      <div class="stepper" role="group" aria-label={item.label}>
+        <span class="stepper-label">{item.label}</span>
+        <button
+          type="button"
+          aria-label={'Increase ' + item.label}
+          onclick={() => adjust(item.field, 1)}
+        >&#9650;</button>
+        <strong aria-live="polite">{item.display}</strong>
+        <button
+          type="button"
+          aria-label={'Decrease ' + item.label}
+          onclick={() => adjust(item.field, -1)}
+        >&#9660;</button>
+      </div>
+    {/each}
   </div>
 
   <div class="field-heading">Screening time</div>
 
   <div class="picker-grid">
-    <label>
-      Hour
-      <select bind:value={hour} onchange={() => error = ''}>
-        {#each Array.from({ length: 12 }, (_, i) => i + 1) as h}
-          <option value={h}>{pad(h)}</option>
-        {/each}
-      </select>
-    </label>
-
-    <label>
-      Minute
-      <select bind:value={minute} onchange={() => error = ''}>
-        {#each Array.from({ length: 60 }, (_, i) => i) as m}
-          <option value={m}>{pad(m)}</option>
-        {/each}
-      </select>
-    </label>
-
-    <label>
-      AM / PM
-      <select bind:value={period} onchange={() => error = ''}>
-        <option value="AM">AM</option>
-        <option value="PM">PM</option>
-      </select>
-    </label>
+    {#each [
+      { field: 'hour' as const, label: 'Hour', display: pad(hour) },
+      { field: 'minute' as const, label: 'Minute', display: pad(minute) },
+      { field: 'period' as const, label: 'AM / PM', display: period }
+    ] as item (item.field)}
+      <div class="stepper" role="group" aria-label={item.label}>
+        <span class="stepper-label">{item.label}</span>
+        <button
+          type="button"
+          aria-label={'Increase ' + item.label}
+          onclick={() => adjust(item.field, 1)}
+        >&#9650;</button>
+        <strong aria-live="polite">{item.display}</strong>
+        <button
+          type="button"
+          aria-label={'Decrease ' + item.label}
+          onclick={() => adjust(item.field, -1)}
+        >&#9660;</button>
+      </div>
+    {/each}
   </div>
 
   <div class="screening-preview">
@@ -223,22 +225,7 @@
     font-size: 13px;
   }
 
-  label {
-    font-size: 13px;
-    font-weight: 700;
-  }
 
-  select {
-    width: 100%;
-    min-width: 0;
-    padding: 13px;
-    border: 1px solid var(--line-strong);
-    border-radius: 6px;
-    background: var(--ink);
-    color: var(--fg);
-    color-scheme: dark;
-    font: inherit;
-  }
 
   .note {
     padding: 12px;
@@ -300,20 +287,7 @@
     gap: 10px;
   }
 
-  .picker-grid label {
-    display: grid;
-    gap: 6px;
-    min-width: 0;
-    color: var(--muted);
-    font-size: 12px;
-  }
 
-  .picker-grid select {
-    box-sizing: border-box;
-    padding: 10px 8px;
-    font-size: 14px;
-    cursor: pointer;
-  }
 
   .screening-preview {
     display: grid;
@@ -333,6 +307,56 @@
 
   .screening-preview strong {
     font-size: 17px;
+  }
+
+
+  .stepper {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--ink);
+  }
+
+  .stepper-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .stepper strong {
+    font-size: 24px;
+    font-variant-numeric: tabular-nums;
+    padding: 3px 0;
+    color: var(--fg);
+  }
+
+  .stepper button {
+    width: 100%;
+    min-height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--ink-3);
+    color: var(--fg);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .stepper button:hover {
+    border-color: var(--doom);
+    color: var(--doom);
+  }
+
+  .stepper button:focus-visible {
+    outline: 2px solid var(--doom);
+    outline-offset: 2px;
+  }
+
+  .stepper button:active {
+    background: var(--doom-deep);
   }
 
 </style>

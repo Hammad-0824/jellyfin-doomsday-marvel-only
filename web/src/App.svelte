@@ -1,6 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { api, HttpError, jellyfinHomeUrl } from './lib/api';
+  import type { PreferenceSettings } from './lib/api';
+  import { PreferenceSync } from './lib/preferenceSync';
+
   import { restoreSession, saveSession, signOut } from './lib/auth';
   import Login from './lib/Login.svelte';
   import NodeCard from './lib/NodeCard.svelte';
@@ -57,11 +60,197 @@ const PACK_KEY = 'doomsday_pack';
   let showPathCustomizer = $state(false);
   let customCountdown = $state<string | null>(null);
 
+
+  let preferenceSync: PreferenceSync | null = null;
+  let syncStatus = $state<'syncing' | 'synced' | 'offline'>('syncing');
+  let refreshingPreferences = false;
+  let preferenceGeneration = 0;
+
+  function applyServerPreferences(settings: PreferenceSettings) {
+    const userId = session?.userId;
+    if (!userId) return;
+
+    const before = JSON.stringify([
+      packId, routeId, includeLegacy,
+      enabledUniverses,
+      excludedKeys, collectionPreferences
+    ]);
+
+    customCountdown =
+      typeof settings.countdown === 'string'
+      && Number.isFinite(Date.parse(settings.countdown))
+        ? settings.countdown : null;
+
+    saveCountdown(userId, customCountdown);
+
+    includeLegacy = settings.includeLegacy === true;
+
+    enabledUniverses = Object.fromEntries(
+      Object.keys(OPTIONAL_UNIVERSES).map(id => [
+        id, settings[`universe:${id}`] === true
+      ])
+    );
+
+    if (typeof settings.selectedPack === 'string') {
+      packId = settings.selectedPack;
+    }
+
+    if (typeof settings.selectedRoute === 'string') {
+      routeId = settings.selectedRoute;
+    }
+
+    preferenceCache.clear();
+    collectionCache.clear();
+
+    for (const id of PACK_ORDER) {
+      const excluded = settings[`excluded:${id}`];
+      const collections = settings[`collections:${id}`];
+
+      const keys = Array.isArray(excluded)
+        ? excluded.filter(key => typeof key === 'string')
+        : [];
+
+      const preferences: CollectionPreferences =
+        collections && typeof collections === 'object'
+        && !Array.isArray(collections)
+          ? collections : {};
+
+      const cacheKey = `${userId}:${id}`;
+
+      preferenceCache.set(cacheKey, keys);
+      collectionCache.set(cacheKey, preferences);
+
+      saveExclusions(userId, id, keys);
+      saveCollections(userId, id, preferences);
+    }
+
+    try {
+      localStorage.setItem(PACK_KEY, packId);
+      localStorage.setItem(ROUTE_KEY, routeId);
+      localStorage.setItem(LEGACY_KEY, String(includeLegacy));
+
+      for (const [id, key] of Object.entries(OPTIONAL_UNIVERSES)) {
+        localStorage.setItem(key, String(enabledUniverses[id]));
+      }
+    } catch {
+      /* Storage unavailable. */
+    }
+
+    const cacheKey = `${userId}:${packId}`;
+
+    const after = JSON.stringify([
+      packId, routeId, includeLegacy,
+      enabledUniverses,
+      preferenceCache.get(cacheKey) ?? [],
+      collectionCache.get(cacheKey) ?? {}
+    ]);
+
+    return before !== after;
+  }
+
+  async function initializePreferenceSync() {
+    preferenceSync?.dispose();
+    preferenceSync = null;
+
+    if (!session?.userId) return;
+
+    const sync = new PreferenceSync(
+      session.token, session.userId
+    );
+
+    preferenceSync = sync;
+    syncStatus = 'syncing';
+
+    try {
+      const result = await sync.initialize();
+
+      if (preferenceSync !== sync) return;
+
+      applyServerPreferences(result.Settings);
+      syncStatus = 'synced';
+    } catch {
+      if (preferenceSync === sync) {
+        syncStatus = 'offline';
+      }
+    }
+  }
+
+  async function persistPreferences(settings: PreferenceSettings) {
+    preferenceGeneration++;
+    const sync = preferenceSync;
+
+    if (!sync) {
+      syncStatus = 'offline';
+      return;
+    }
+
+    syncStatus = 'syncing';
+
+    try {
+      await sync.update(settings);
+
+      if (preferenceSync === sync) {
+        syncStatus = sync.hasPendingChanges ? 'syncing' : 'synced';
+      }
+    } catch {
+      if (preferenceSync === sync) {
+        syncStatus = 'offline';
+      }
+    }
+  }
+
+  async function refreshPreferences() {
+    const sync = preferenceSync;
+
+    if (
+      !sync ||
+      refreshingPreferences ||
+      phase !== 'ready' ||
+      showPathCustomizer ||
+      showUniverseSettings ||
+      selected ||
+      document.visibilityState === 'hidden'
+    ) return;
+
+    refreshingPreferences = true;
+    const generation = preferenceGeneration;
+
+    try {
+      const result = await sync.refresh();
+
+      if (
+        preferenceSync !== sync ||
+        generation !== preferenceGeneration ||
+        phase !== 'ready' ||
+        showPathCustomizer ||
+        showUniverseSettings ||
+        selected
+      ) return;
+
+      if (result) {
+        const changed = applyServerPreferences(result.Settings);
+
+        if (changed) {
+          await loadPacks();
+        }
+      }
+
+      syncStatus = sync.hasPendingChanges ? 'syncing' : 'synced';
+    } catch {
+      if (preferenceSync === sync) {
+        syncStatus = 'offline';
+      }
+    } finally {
+      refreshingPreferences = false;
+    }
+  }
+
   function updateCountdown(value: string | null) {
     customCountdown = value;
 
     if (session?.userId) {
       saveCountdown(session.userId, value);
+      void persistPreferences({ countdown: value });
     }
   }
   let preferenceCache = new Map<string, string[]>();
@@ -169,6 +358,12 @@ const PACK_KEY = 'doomsday_pack';
 
       if (fallback) await pickPack(fallback.Id);
     }
+
+    void persistPreferences({
+      [`universe:${id}`]: enabled,
+      selectedPack: packId,
+      selectedRoute: routeId
+    });
   }
 
   function readLegacy(): boolean {
@@ -225,6 +420,11 @@ async function pickPack(id: string) {
     /* ignore */
   }
 
+  void persistPreferences({
+    selectedPack: packId,
+    selectedRoute: routeId
+  });
+
   await loadRoute();
 
   if (path) phase = 'ready';
@@ -244,15 +444,40 @@ async function pickPack(id: string) {
         phase = 'login';
         return;
       }
+      await initializePreferenceSync();
       await loadPacks();
     } catch (e) {
       fail(e);
     }
   });
 
+
+  onMount(() => {
+    const refresh = () => {
+      void refreshPreferences();
+    };
+
+    window.addEventListener('focus', refresh);
+    window.addEventListener('online', refresh);
+    document.addEventListener('visibilitychange', refresh);
+
+    const interval = window.setInterval(refresh, 30000);
+
+    return () => {
+      window.removeEventListener('focus', refresh);
+      window.removeEventListener('online', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+      window.clearInterval(interval);
+
+      preferenceSync?.dispose();
+      preferenceSync = null;
+    };
+  });
+
   async function onSignedIn(s: Session) {
     saveSession(s);
     session = s;
+    await initializePreferenceSync();
     await loadPacks();
   }
 
@@ -363,6 +588,18 @@ async function pickPack(id: string) {
       }
     }
 
+    const changes: PreferenceSettings = {
+      [`excluded:${packId}`]: [...keys],
+      [`collections:${packId}`]: { ...preferences }
+    };
+
+    if (packId === 'mcu' && legacy !== undefined) {
+      changes.includeLegacy = includeLegacy;
+      changes.selectedRoute = routeId;
+    }
+
+    void persistPreferences(changes);
+
     await loadRoute();
 
     if (path) phase = 'ready';
@@ -380,12 +617,21 @@ async function pickPack(id: string) {
     } catch {
       /* ignore */
     }
+    void persistPreferences({
+      selectedPack: packId,
+      selectedRoute: routeId
+    });
+
     await loadRoute();
     if (path) phase = 'ready';
   }
 
   function fail(e: unknown) {
     if (e instanceof HttpError && e.status === 401) {
+      preferenceSync?.dispose();
+      preferenceSync = null;
+      preferenceCache.clear();
+      collectionCache.clear();
       signOut();
       session = null;
       phase = 'login';
@@ -396,6 +642,11 @@ async function pickPack(id: string) {
   }
 
   function doSignOut() {
+    preferenceSync?.dispose();
+    preferenceSync = null;
+    preferenceCache.clear();
+    collectionCache.clear();
+    syncStatus = 'syncing';
     customCountdown = null;
     signOut();
     session = null;
@@ -448,6 +699,25 @@ async function pickPack(id: string) {
             <span class="brand">Doomsday</span>
           {/if}
         </div>
+
+
+        <button
+          type="button"
+          class="sync-indicator"
+          class:synced={syncStatus === 'synced'}
+          class:offline={syncStatus === 'offline'}
+          onclick={() => void refreshPreferences()}
+          disabled={syncStatus === 'syncing'}
+          title="Refresh synchronized preferences"
+          aria-live="polite"
+        >
+          <span class="sync-dot"></span>
+          {syncStatus === 'synced'
+            ? 'Synced'
+            : syncStatus === 'syncing'
+              ? 'Syncing...'
+              : 'Sync failed - Retry'}
+        </button>
 
         {#if !embedded && session?.userName}
           <button class="who" onclick={doSignOut} title="Sign out">
@@ -1180,6 +1450,49 @@ async function pickPack(id: string) {
   @media (prefers-reduced-motion: reduce) {
     .jellyfin-home {
       transition: none;
+    }
+  }
+
+
+  .sync-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--ink-2);
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .sync-indicator:disabled {
+    cursor: wait;
+  }
+
+  .sync-indicator.synced {
+    color: #55c98b;
+  }
+
+  .sync-indicator.offline {
+    color: #e9b45c;
+  }
+
+  .sync-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 600px) {
+    .sync-indicator {
+      padding: 6px 8px;
+      font-size: 10px;
     }
   }
 

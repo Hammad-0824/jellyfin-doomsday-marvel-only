@@ -154,3 +154,90 @@ export function jellyfinHomeUrl(): string {
   if (embedded) return '#/home';
   return `${serverBase}/web/#/home`;
 }
+
+
+/** Personalization settings synchronized through Jellyfin. */
+export type PreferenceValue =
+  | string
+  | boolean
+  | null
+  | string[]
+  | Record<string, boolean>;
+
+export type PreferenceSettings = Record<string, PreferenceValue>;
+
+export interface ServerPreferences {
+  SchemaVersion: number;
+  Revision: number;
+  UpdatedAt: string | null;
+  Settings: PreferenceSettings;
+}
+
+
+type PreferenceResponse = Partial<ServerPreferences> & {
+  schemaVersion?: number;
+  revision?: number;
+  updatedAt?: string | null;
+  settings?: PreferenceSettings;
+};
+
+function normalizePreferences(
+  value: PreferenceResponse
+): ServerPreferences {
+  const settings = value.Settings ?? value.settings;
+  const revision = value.Revision ?? value.revision;
+
+  if (!settings || typeof settings !== 'object'
+      || Array.isArray(settings)
+      || typeof revision !== 'number') {
+    throw new Error('Invalid server preference response.');
+  }
+
+  return {
+    SchemaVersion: value.SchemaVersion ?? value.schemaVersion ?? 1,
+    Revision: revision,
+    UpdatedAt: value.UpdatedAt ?? value.updatedAt ?? null,
+    Settings: settings
+  };
+}
+
+export const preferenceApi = {
+  async get(token: string): Promise<ServerPreferences | null> {
+    try {
+      const result = await request<PreferenceResponse>(
+        '/Doomsday/api/preferences',
+        { token, cache: 'no-store' }
+      );
+      return normalizePreferences(result);
+    } catch (error) {
+      if (error instanceof HttpError && error.status === 404) {
+        return null;
+      }
+      throw error;
+    }
+  },
+
+  async initialize(token: string, settings: PreferenceSettings) {
+    const result = await request<PreferenceResponse>(
+      '/Doomsday/api/preferences/initialize',
+      {
+        token,
+        method: 'POST',
+        body: JSON.stringify({ settings })
+      }
+    );
+    return normalizePreferences(result);
+  },
+
+  async update(token: string, settings: PreferenceSettings) {
+    const result = await request<PreferenceResponse>(
+      '/Doomsday/api/preferences',
+      {
+        token,
+        method: 'PUT',
+        body: JSON.stringify({ settings })
+      }
+    );
+    return normalizePreferences(result);
+  }
+};
