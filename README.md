@@ -1,6 +1,6 @@
 # DOOMSDAY — MARVEL EDITION
 
-**Five Marvel universes. One epic journey. The road to Avengers: Doomsday.**
+**Six Marvel universes. Endless timelines. Your choices.**
 
 <p align="center">
   <img src="https://img.shields.io/badge/Jellyfin-12.4%2B-00a4dc?style=for-the-badge&logo=jellyfin" alt="Jellyfin">
@@ -41,66 +41,234 @@
 
 ---
 
-A Marvel-exclusive edition of the Doomsday plugin for Jellyfin, bringing the Marvel Cinematic Universe, X-Men, Spider-Man, Fantastic Four and Sony's Spider-Man Universe together in an interactive cinematic roadmap.
+A Marvel-exclusive edition of the Doomsday plugin for Jellyfin,
+bringing six interconnected Marvel universes together in a
+personalized cinematic watch companion.
+
+## Your Marvel, Your Journey — v1.2.0
+
+The biggest expansion of Marvel Edition yet.
+
+**6 universes | 327 curated entries | 37 route definitions | 247 automated tests**
 
 <p align="center">
-  <img src="docs/media/demo.gif" width="100%" alt="Doomsday Marvel Edition demonstration">
+  <a href="docs/media/multiverse-navigation.mp4">
+    <img src="docs/media/multiverse-v1.2.png" width="100%" alt="Yggdrasil multiverse navigation">
+  </a>
 </p>
----
+
+<p align="center">
+  <a href="docs/media/multiverse-navigation.mp4">Watch the multiverse navigation demonstration</a>
+</p>
+
+Read the [complete v1.2.0 release notes](docs/releases/v1.2.0.md),
+including the personal story behind this update and the future
+vision for Marvel Edition.
 
 ## Features
 
-- Five dedicated Marvel universes, including two optional universes.
-- Up to 98 curated movie and television entries.
-- 21 curated viewing routes.
-- Interactive cinematic watch maps.
-- Optional Marvel Legacy chapter featuring 10 classic Marvel movies.
-- Optional Fantastic Four and Sony's Spider-Man Universe experiences.
-- Floating universe customization panel.
-- Persistent browser-local universe and Legacy Marvel preferences.
-- Dedicated Venom Trilogy and Beyond Venom viewing routes.
+- Six interconnected Marvel universes.
+- 327 curated watch-path entries and 37 route definitions.
+- Yggdrasil-inspired navigation with animated timelines.
+- Personalized movie, television and season exclusions.
+- Customizable collections and phases.
+- Authenticated per-user preference storage.
+- Cross-device preference synchronization.
+- Personalized Avengers countdown.
+- Automatic Jellyfin watch-progress tracking.
 - Character introductions and actor portraits.
-- Automatic watch-progress tracking through Jellyfin.
 - Locked posters for titles missing from your library.
 - Native Jellyfin playlist creation.
-- A dedicated Spider-Man: No Way Home multiverse crossover milestone featuring all three live-action Spider-Men.
-- A live countdown to Avengers: Doomsday.
+- Episode-level viewing segments for television crossovers.
+- Dedicated Spider-Man: No Way Home crossover milestone.
+- Direct navigation back to Jellyfin Home.
+- Responsive desktop and mobile interfaces.
+- Reduced-motion support.
 - Optional native Jellyfin header and side-menu integration.
 
-## Choose Your Universe
+## Yggdrasil — The Multiverse
 
-Explore five interconnected Marvel universes, each featuring its own curated viewing paths, cinematic presentation and character introductions.
+The redesigned navigation brings the interconnected Marvel
+multiverse to life through an original cosmic tree and 22
+animated timeline strands.
+
+The MCU follows a single Sacred Timeline, while the other
+universes branch into multiple timelines.
+
+| Universe | Timeline strands |
+|---|---:|
+| Marvel Cinematic Universe | 1 |
+| Spider-Man | 5 |
+| X-Men | 3 |
+| Fantastic Four | 3 |
+| Sony's Spider-Man Universe | 5 |
+| Marvel Animation | 5 |
+
+Every strand belonging to the selected universe illuminates
+and animates. The connections dynamically adapt to the
+universes you enable.
+
+## Personalized Watch Paths
+
+Your Marvel journey should be yours to define.
+
+Choose which movies, television shows, seasons and collections
+belong in your personal viewing experience.
 
 <p align="center">
-  <img src="docs/media/universes-and-countdown.png" width="100%" alt="Universe selection and countdown">
+  <a href="docs/media/personalized-watch-paths.mp4">
+    <img src="docs/media/path-customizer.png" width="100%" alt="Personalized watch paths">
+  </a>
 </p>
+
+<p align="center">
+  <a href="docs/media/personalized-watch-paths.mp4">Watch the personalization demonstration</a>
+</p>
+
+- Search and filter movies and television shows.
+- Exclude individual titles and seasons.
+- Customize collections and phases.
+- Restore excluded content whenever you want.
+- Automatically adapt viewing routes, progress and playlists.
+- Preserve your existing Jellyfin watch history.
+
+Your preferences are stored per Jellyfin user and synchronized
+across devices.
+
+### Why Personalization?
+
+When I first modified Doomsday, I removed several movies and
+television shows that I personally considered weaker entries.
+
+As the project grew, I realized that my preferences should
+not dictate someone else's Marvel experience.
+
+Those titles have now been restored, and everyone has the
+freedom to decide what belongs in their own watch paths.
+
+## Your Personal Countdown
+
+The countdown is no longer limited to the official release date.
+
+Set the exact day and time you plan to watch Avengers: Doomsday,
+whether that is an opening-day screening or a movie night
+with friends and family.
+
+<p align="center">
+  <a href="docs/media/countdown-customization.mp4">
+    <img src="docs/media/countdown-customizer.png" width="100%" alt="Personal countdown customization">
+  </a>
+</p>
+
+<p align="center">
+  <a href="docs/media/countdown-customization.mp4">Watch the countdown customization demonstration</a>
+</p>
+
+This was one of my original intentions when I started
+modifying the plugin: a countdown to my own movie experience,
+rather than just the official release date.
+
+## Expanded Marvel Cinematic Universe
+
+The MCU now includes an expanded catalogue of 104 curated
+entries, including optional collections and Legacy Marvel movies.
+
+<p align="center">
+  <img src="docs/media/mcu-v1.2.png" width="100%" alt="Expanded MCU watch path">
+</p>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <b>Agents of S.H.I.E.L.D. Saga</b>
+      <img src="docs/media/agents-of-shield.png" width="100%" alt="Agents of SHIELD integration">
+    </td>
+    <td align="center" width="50%">
+      <b>Netflix Defenders Saga</b>
+      <img src="docs/media/defenders-saga.png" width="100%" alt="Netflix Defenders Saga">
+    </td>
+  </tr>
+</table>
+
+The expanded experience includes Agents of S.H.I.E.L.D.,
+Agent Carter, Slingshot, Marvel One-Shots and the Netflix
+Defenders Saga, with episode-level segments for relevant
+television crossovers.
+
+Previously excluded titles have also been restored:
+
+- Ironheart
+- Echo
+- Secret Invasion
+- The Marvels
+- She-Hulk
+
+## Marvel Animation
+
+Explore a dedicated animation universe featuring 190 curated
+entries and 12 viewing routes.
+
+<p align="center">
+  <img src="docs/media/marvel-animation.png" width="100%" alt="Marvel Animation universe">
+</p>
+
+Explore classic animated adventures, modern television shows,
+animated movies, anime, LEGO specials, motion comics and shorts.
 
 ## Universes and Viewing Routes
 
-| Universe | Entries | Routes |
-|---|---:|---|
-| Marvel Cinematic Universe | 57 | Release, Chronological, Essentials |
-| X-Men Universe | 13 | Release, Chronological, Wolverine, Deadpool, Essentials |
-| Spider-Man Universe | 8 | Release, Raimi, Webb, Spider-Verse, Complete Saga |
-| Fantastic Four (Optional) | 4 | Release, Original Duology, Reboot, Complete Saga |
-| Sony's Spider-Man Universe (Optional) | 6 | Release, Venom Trilogy, Beyond Venom, Complete Saga |
-| Marvel Legacy (Optional MCU chapter) | 10 | Extends all three MCU routes |
-| **Total** | **98** | **21 routes** |
+| Universe | Entries | Route definitions |
+|---|---:|---:|
+| Marvel Cinematic Universe | 104 | 6 |
+| Spider-Man Universe | 8 | 5 |
+| X-Men Universe | 14 | 5 |
+| Fantastic Four | 4 | 4 |
+| Sony's Spider-Man Universe | 7 | 5 |
+| Marvel Animation | 190 | 12 |
+| **Total** | **327** | **37** |
 
-> Title counts include overlapping entries across universes.
+Catalogue entries include movies, seasons, specials and
+episode segments. Some titles appear in multiple universes.
+The MCU route definitions include three Legacy variants.
+
+### Available Routes
+
+| Universe | Viewing routes |
+|---|---|
+| MCU | Release, Chronological, Essentials, Legacy variants |
+| Spider-Man | Release, Raimi, Webb, Spider-Verse, Complete Saga |
+| X-Men | Release, Chronological, Wolverine, Deadpool, Essentials |
+| Fantastic Four | Release, Original Duology, Reboot, Complete Saga |
+| Sony | Release, Venom Trilogy, Beyond Venom, Spider-Noir, Complete Saga |
+| Animation | Release, Spider-Man, X-Men, Avengers, Fantastic Four, Movies, Anime, LEGO, Motion Comics, Modern, Family, Shorts |
 
 ## Customize Your Multiverse
 
-The original MCU, Spider-Man and X-Men universes remain enabled by default.
+<p align="center">
+  <img src="docs/media/collection-customizer.png" width="100%" alt="Collection customization">
+</p>
 
-Use the settings icon beside the universe selector to enable:
+Use the customization controls to enable additional universes
+and collections.
 
-- **Fantastic Four:** Explore the original duology, 2015 reboot and The Fantastic Four: First Steps.
-- **Sony's Spider-Man Universe:** Explore the Venom Trilogy and Beyond Venom, featuring Morbius, Madame Web and Kraven the Hunter.
+| Universe or collection | Enabled by default |
+|---|---|
+| MCU | Yes |
+| Spider-Man | Yes |
+| X-Men | Yes |
+| Fantastic Four | No |
+| Sony's Spider-Man Universe | No |
+| Marvel Animation | No |
+| Netflix Defenders Saga | Yes |
+| Agents of S.H.I.E.L.D. Saga | No |
+| Marvel Legacy | No |
 
-Within the MCU, enable **Include Legacy Marvel Movies** to unlock Chapter 00: Marvel Legacy.
+Existing saved preferences take precedence over these defaults.
 
 ### Marvel Legacy
+
+Enable the optional Marvel Legacy chapter to explore ten
+classic Marvel movies.
 
 | Movie | Year |
 |---|---:|
@@ -115,15 +283,37 @@ Within the MCU, enable **Include Legacy Marvel Movies** to unlock Chapter 00: Ma
 | Punisher: War Zone | 2008 |
 | Ghost Rider: Spirit of Vengeance | 2011 |
 
-Enabling Legacy Marvel expands the MCU release and chronological routes from 57 to 67 entries, and the Road to Doomsday route from 20 to 30 entries.
+Legacy Marvel extends the three MCU viewing routes.
 
-Optional content is disabled by default. Preferences are saved locally in your browser or client.
+## Mobile Experience — v1.2.0
 
-The viewing paths are intentionally curated to deliver a cohesive cinematic experience rather than strictly following release dates.
+Enjoy personalized viewing paths, responsive multiverse
+navigation and watch-progress tracking on mobile devices.
 
-All five universes lead towards Avengers: Doomsday.
+<p align="center">
+  <img src="docs/media/mobile-v1.2.jpg" width="40%" alt="Updated mobile experience">
+</p>
 
-## The Multiverse Expansion — v1.1.0
+## The Future of Marvel Edition
+
+This project is intended to evolve beyond Avengers: Doomsday.
+
+The long-term goal is to create a permanent Marvel watch
+companion within Jellyfin, with evolving viewing paths,
+progress tracking and personalized cinematic journeys.
+
+As new Marvel movies and television shows are released,
+the catalogue will continue to expand. The countdown is
+intended to transition to Avengers: Secret Wars and future
+Avengers films.
+
+**The countdown is temporary. The journey continues.**
+
+---
+
+## Previous Releases
+
+### The Multiverse Expansion — v1.1.0
 
 Expand your cinematic journey with optional Marvel universes and classic Marvel movies.
 
@@ -166,7 +356,7 @@ Expand your cinematic journey with optional Marvel universes and classic Marvel 
 
 ---
 
-## Desktop Experience
+### Original Desktop Experience
 
 <table>
   <tr>
@@ -193,7 +383,7 @@ Expand your cinematic journey with optional Marvel universes and classic Marvel 
 
 ## The Road to Avengers: Doomsday
 
-Five universes. Different journeys. One destination.
+Six universes. Different journeys. One destination.
 
 Experience the cinematic finale and prepare for Avengers: Doomsday with a live countdown.
 
@@ -201,7 +391,7 @@ Experience the cinematic finale and prepare for Avengers: Doomsday with a live c
   <img src="docs/media/finale.png" width="100%" alt="Avengers Doomsday finale">
 </p>
 
-## Mobile Experience
+### Original Mobile Experience
 
 The cinematic roadmap is also accessible on mobile devices, allowing you to explore viewing routes and track your progress on the go.
 
@@ -298,7 +488,7 @@ Marvel Edition is an independently maintained modification of the original [Jell
 
 The original developer deserves credit for the core plugin architecture, cinematic roadmap interface, Jellyfin integration and original MCU experience.
 
-Marvel Edition is maintained by **Hammad Ali**, with modifications including expanded Marvel viewing paths, dedicated X-Men and Spider-Man experiences, additional character introductions, the multiverse crossover milestone and countdown improvements.
+Marvel Edition is maintained by **Hammad Ali**, with modifications including expanded Marvel viewing paths, dedicated X-Men and Spider-Man experiences, additional character introductions, multiverse milestones, personalized watch paths, persistent user preferences, Marvel Animation, Yggdrasil navigation and customizable countdowns.
 
 If you appreciate the original project, consider [supporting its developer](https://github.com/sponsors/tjklint).
 
@@ -315,7 +505,7 @@ This project is distributed under the [GNU General Public License v3.0](LICENSE)
 ---
 
 <p align="center">
-  <b>Five universes. One destination.</b>
+  <b>Six universes. Endless timelines. Your choices.</b>
   <br>
-  The road to Avengers: Doomsday.
+  The countdown is temporary. The journey continues.
 </p>
