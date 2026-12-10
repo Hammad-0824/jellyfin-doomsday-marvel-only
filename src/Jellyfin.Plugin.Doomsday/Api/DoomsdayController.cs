@@ -78,6 +78,7 @@ public class DoomsdayController : ControllerBase
     /// </summary>
     /// <param name="packId">Pack id.</param>
     /// <param name="routeId">Route id.</param>
+    /// <param name="excludedKeys">Optional title keys to exclude from the selected route.</param>
     /// <returns>The playlist and what changed.</returns>
     [HttpPost("api/packs/{packId}/routes/{routeId}/playlist")]
     [Authorize]
@@ -85,7 +86,7 @@ public class DoomsdayController : ControllerBase
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<PlaylistSyncResult>> SyncPlaylist(string packId, string routeId)
+    public async Task<ActionResult<PlaylistSyncResult>> SyncPlaylist(string packId, string routeId, [FromQuery(Name = "exclude")] string[]? excludedKeys = null)
     {
         var userId = User.GetJellyfinUserId();
         var user = userId is null ? null : _userManager.GetUserById(userId.Value);
@@ -94,7 +95,7 @@ public class DoomsdayController : ControllerBase
             return Unauthorized();
         }
 
-        var result = await _playlists.SyncAsync(user, packId, routeId).ConfigureAwait(false);
+        var result = await _playlists.SyncAsync(user, packId, routeId, excludedKeys).ConfigureAwait(false);
         return result is null ? NotFound() : result;
     }
 
@@ -163,6 +164,7 @@ public class DoomsdayController : ControllerBase
     /// <summary>The signed-in user's progress on one route of a pack.</summary>
     /// <param name="packId">Pack id, e.g. "mcu".</param>
     /// <param name="routeId">Route id, e.g. "release".</param>
+    /// <param name="excludedKeys">Optional title keys to exclude from the selected route.</param>
     /// <returns>Nodes with owned and watched status, progress counts, and the next node to watch.</returns>
     [HttpGet("api/packs/{packId}/routes/{routeId}")]
     [Authorize]
@@ -170,7 +172,7 @@ public class DoomsdayController : ControllerBase
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public ActionResult<PathState> GetRouteState(string packId, string routeId)
+    public ActionResult<PathState> GetRouteState(string packId, string routeId, [FromQuery(Name = "exclude")] string[]? excludedKeys = null)
     {
         var userId = User.GetJellyfinUserId();
         var user = userId is null ? null : _userManager.GetUserById(userId.Value);
@@ -179,7 +181,7 @@ public class DoomsdayController : ControllerBase
             return Unauthorized();
         }
 
-        var state = _paths.GetState(user, packId, routeId);
+        var state = _paths.GetState(user, packId, routeId, excludedKeys);
         return state is null ? NotFound() : state;
     }
 

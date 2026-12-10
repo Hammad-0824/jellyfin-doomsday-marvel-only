@@ -42,8 +42,9 @@ public sealed class PathStateService
     /// <param name="user">The Jellyfin user; library access and parental controls apply.</param>
     /// <param name="packId">Pack id.</param>
     /// <param name="routeId">Route id.</param>
+    /// <param name="excludedKeys">Optional title keys to exclude from the selected route.</param>
     /// <returns>The route state.</returns>
-    public PathState? GetState(User user, string packId, string routeId)
+    public PathState? GetState(User user, string packId, string routeId, IReadOnlyCollection<string>? excludedKeys = null)
     {
         var pack = _packs.Get(packId);
         if (pack is null || !pack.Routes.TryGetValue(routeId, out var route))
@@ -51,8 +52,7 @@ public sealed class PathStateService
             return null;
         }
 
-        var nodesByKey = pack.Nodes.ToDictionary(n => n.Key, StringComparer.Ordinal);
-        var routeNodes = route.Keys.Select(k => nodesByKey[k]).ToList();
+        var routeNodes = RouteSelection.Resolve(pack, route, excludedKeys);
         var owned = FindOwned(user, routeNodes);
 
         // One batch read of watch data for every matched movie.
@@ -87,7 +87,7 @@ public sealed class PathStateService
 
         return new PathState(
             pack.Id,
-            new RouteSummary(routeId, route.Name, route.Description, route.Keys.Count),
+            new RouteSummary(routeId, route.Name, route.Description, routeNodes.Count),
             states,
             progress,
             next is int i ? states[i].Key : null,
@@ -104,8 +104,9 @@ public sealed class PathStateService
     /// <param name="user">The Jellyfin user.</param>
     /// <param name="packId">Pack id.</param>
     /// <param name="routeId">Route id.</param>
+    /// <param name="excludedKeys">Optional title keys to exclude from the selected route.</param>
     /// <returns>Item ids in order, or null if the pack or route doesn't exist.</returns>
-    public IReadOnlyList<Guid>? GetPlayableItems(User user, string packId, string routeId)
+    public IReadOnlyList<Guid>? GetPlayableItems(User user, string packId, string routeId, IReadOnlyCollection<string>? excludedKeys = null)
     {
         var pack = _packs.Get(packId);
         if (pack is null || !pack.Routes.TryGetValue(routeId, out var route))
@@ -113,8 +114,7 @@ public sealed class PathStateService
             return null;
         }
 
-        var nodesByKey = pack.Nodes.ToDictionary(n => n.Key, StringComparer.Ordinal);
-        var routeNodes = route.Keys.Select(k => nodesByKey[k]).ToList();
+        var routeNodes = RouteSelection.Resolve(pack, route, excludedKeys);
         var owned = FindOwned(user, routeNodes);
 
         var ids = new List<Guid>();
@@ -155,6 +155,11 @@ public sealed class PathStateService
 
     private Dictionary<(NodeType Type, int Tmdb), BaseItem> FindOwned(User user, IReadOnlyList<PathNode> nodes)
     {
+        if (nodes.Count == 0)
+        {
+            return new Dictionary<(NodeType, int), BaseItem>();
+        }
+
         var ids = nodes.Select(n => n.Tmdb.ToString(System.Globalization.CultureInfo.InvariantCulture)).Distinct().ToArray();
         var items = _libraryManager.GetItemList(new InternalItemsQuery(user)
         {
