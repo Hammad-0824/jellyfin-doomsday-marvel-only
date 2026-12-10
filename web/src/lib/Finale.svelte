@@ -1,12 +1,13 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import { characterPhotoUrl, curatedArtUrl } from './art';
-  import { daysUntil, formatDate, releaseTarget } from './phases';
+  import { formatDate, releaseTarget } from './phases';
   import type { Character, Finale } from './types';
 
-  let { finale, characters = [] }: {
+  let { finale, characters = [], customTarget = null }: {
     finale: Finale;
     characters?: Character[];
+    customTarget?: string | null;
   } = $props();
 
   let now = $state(Date.now());
@@ -17,7 +18,15 @@
 
   onDestroy(() => clearInterval(timer));
 
-  const days = $derived(daysUntil(finale.ReleaseDate, now));
+  const target = $derived(
+    customTarget && Number.isFinite(Date.parse(customTarget))
+      ? Date.parse(customTarget)
+      : releaseTarget(finale.ReleaseDate)
+  );
+
+  const days = $derived(
+    Math.max(0, Math.floor((target - now) / 86_400_000))
+  );
   const released = $derived(now >= releaseTarget(finale.ReleaseDate));
 </script>
 
@@ -29,7 +38,21 @@
   <p class="kicker">The road ends here</p>
   <p class="title">{finale.Title}</p>
   <p class="when">
-    {#if days > 0}<strong>{days}</strong> {days === 1 ? 'day' : 'days'} · {/if}In theaters {formatDate(finale.ReleaseDate)}
+    {#if customTarget}
+      {#if now >= target}
+        <strong>It is time!</strong>
+      {:else}
+        {#if days > 0}
+          <strong>{days}</strong> {days === 1 ? 'day' : 'days'} ·
+        {/if}
+        Your screening {new Date(customTarget).toLocaleString(undefined, {
+          dateStyle: 'medium',
+          timeStyle: 'short',
+        })}
+      {/if}
+    {:else}
+      {#if days > 0}<strong>{days}</strong> {days === 1 ? 'day' : 'days'} · {/if}In theaters {formatDate(finale.ReleaseDate)}
+    {/if}
   </p>
   {#if characters.length}
     <div class="intro">

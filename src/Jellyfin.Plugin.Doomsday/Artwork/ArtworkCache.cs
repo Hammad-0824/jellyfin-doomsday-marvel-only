@@ -38,7 +38,7 @@ public sealed class ArtworkCache
     /// <param name="ct">Cancellation.</param>
     /// <returns>Path to a JPEG, or null if none could be found.</returns>
     public Task<string?> GetPosterAsync(NodeType type, int tmdb, CancellationToken ct) =>
-        GetAsync($"poster-{(type == NodeType.Tv ? "tv" : "movie")}-{tmdb}", TmdbImageSize.Poster, () => LookupPoster(type, tmdb, ct), ct);
+        GetAsync($"poster-v2-{(type == NodeType.Tv ? "tv" : "movie")}-{tmdb}", TmdbImageSize.Poster, () => LookupPoster(type, tmdb, ct), ct);
 
     /// <summary>Gets a cached headshot for an actor, fetching it the first time.</summary>
     /// <param name="actor">Actor name.</param>
@@ -61,13 +61,32 @@ public sealed class ArtworkCache
     public Task<string?> GetTmdbImageAsync(string file, CancellationToken ct) =>
         GetAsync("tmdb-" + Path.GetFileNameWithoutExtension(file), TmdbImageSize.Backdrop, () => Task.FromResult<string?>(TmdbImages.FileUrl(file, TmdbImageSize.Backdrop)), ct);
 
+    /// <summary>Gets a curated TMDB poster at poster resolution.</summary>
+    /// <param name="file">Validated TMDB image file name.</param>
+    /// <param name="ct">Cancellation.</param>
+    /// <returns>Cached poster path, or null.</returns>
+    public Task<string?> GetCuratedPosterAsync(string file, CancellationToken ct) =>
+        GetAsync("curated-poster-" + file, TmdbImageSize.Poster,
+            () => Task.FromResult<string?>(TmdbImages.FileUrl(file, TmdbImageSize.Poster)), ct);
+
     private async Task<string?> LookupPoster(NodeType type, int tmdb, CancellationToken ct)
     {
         var ids = new Dictionary<string, string> { [MetadataProvider.Tmdb.ToString()] = tmdb.ToString(System.Globalization.CultureInfo.InvariantCulture) };
         IEnumerable<RemoteSearchResult> results = type == NodeType.Tv
             ? await _providers.GetRemoteSearchResults<Series, SeriesInfo>(new RemoteSearchQuery<SeriesInfo> { SearchInfo = new SeriesInfo { ProviderIds = ids } }, ct).ConfigureAwait(false)
             : await _providers.GetRemoteSearchResults<Movie, MovieInfo>(new RemoteSearchQuery<MovieInfo> { SearchInfo = new MovieInfo { ProviderIds = ids } }, ct).ConfigureAwait(false);
-        return results.FirstOrDefault(r => r.ImageUrl is not null)?.ImageUrl;
+        return SelectPoster(results, tmdb);
+    }
+
+    internal static string? SelectPoster(IEnumerable<RemoteSearchResult> results, int tmdb)
+    {
+        var expected = tmdb.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+        return results.FirstOrDefault(r =>
+            !string.IsNullOrWhiteSpace(r.ImageUrl)
+            && r.ProviderIds is not null
+            && r.ProviderIds.TryGetValue(MetadataProvider.Tmdb.ToString(), out var id)
+            && id == expected)?.ImageUrl;
     }
 
     /// <summary>Shared fetch-once logic: disk first, then a single in-flight lookup per key.</summary>

@@ -1,3 +1,4 @@
+using Jellyfin.Plugin.Doomsday.Preferences;
 using System.Net.Mime;
 using System.Reflection;
 using Jellyfin.Plugin.Doomsday.Artwork;
@@ -18,6 +19,90 @@ namespace Jellyfin.Plugin.Doomsday.Api;
 [Route("Doomsday")]
 public class DoomsdayController : ControllerBase
 {
+
+    /// <summary>Retrieves the authenticated user's preferences.</summary>
+    [HttpGet("api/preferences")]
+    [Authorize]
+    [Produces(MediaTypeNames.Application.Json)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<UserPreferences>> GetPreferences(
+        CancellationToken ct)
+    {
+        var userId = User.GetJellyfinUserId();
+
+        if (userId is null ||
+            _userManager.GetUserById(userId.Value) is null)
+        {
+            return Unauthorized();
+        }
+
+        Response.Headers.CacheControl = "no-store";
+
+        var preferences = await _preferences.GetAsync(
+            userId.Value, ct).ConfigureAwait(false);
+
+        return preferences is null
+            ? NotFound()
+            : Ok(preferences);
+    }
+
+    /// <summary>Initializes preferences from the first device.</summary>
+    [HttpPost("api/preferences/initialize")]
+    [Authorize]
+    [RequestSizeLimit(262144)]
+    [Produces(MediaTypeNames.Application.Json)]
+    public Task<ActionResult<UserPreferences>> InitializePreferences(
+        [FromBody] PreferenceUpdate update,
+        CancellationToken ct)
+    {
+        return SavePreferencesAsync(update, true, ct);
+    }
+
+    /// <summary>Updates the supplied personalization settings.</summary>
+    [HttpPut("api/preferences")]
+    [Authorize]
+    [RequestSizeLimit(262144)]
+    [Produces(MediaTypeNames.Application.Json)]
+    public Task<ActionResult<UserPreferences>> UpdatePreferences(
+        [FromBody] PreferenceUpdate update,
+        CancellationToken ct)
+    {
+        return SavePreferencesAsync(update, false, ct);
+    }
+
+    private async Task<ActionResult<UserPreferences>> SavePreferencesAsync(
+        PreferenceUpdate update,
+        bool initializeOnly,
+        CancellationToken ct)
+    {
+        var userId = User.GetJellyfinUserId();
+
+        if (userId is null ||
+            _userManager.GetUserById(userId.Value) is null)
+        {
+            return Unauthorized();
+        }
+
+        Response.Headers.CacheControl = "no-store";
+
+        try
+        {
+            var preferences = await _preferences.UpdateAsync(
+                userId.Value,
+                update,
+                initializeOnly,
+                ct).ConfigureAwait(false);
+
+            return Ok(preferences);
+        }
+        catch (ArgumentException)
+        {
+            return BadRequest("Invalid preference settings.");
+        }
+    }
+
     private const string WebPrefix = "web/";
     private static readonly Assembly PluginAssembly = typeof(DoomsdayController).Assembly;
     private static readonly FileExtensionContentTypeProvider ContentTypes = new();
@@ -31,14 +116,17 @@ public class DoomsdayController : ControllerBase
     private readonly PlaylistService _playlists;
     private readonly ArtworkCache _artwork;
     private readonly PackRegistry _packs;
+    private readonly UserPreferenceStore _preferences;
 
-    public DoomsdayController(IUserManager userManager, PathStateService paths, PlaylistService playlists, ArtworkCache artwork, PackRegistry packs)
+
+    public DoomsdayController(IUserManager userManager, PathStateService paths, PlaylistService playlists, ArtworkCache artwork, PackRegistry packs, UserPreferenceStore preferences)
     {
         _userManager = userManager;
         _paths = paths;
         _playlists = playlists;
         _artwork = artwork;
         _packs = packs;
+        _preferences = preferences;
     }
 
     /// <summary>
@@ -78,6 +166,7 @@ public class DoomsdayController : ControllerBase
     /// </summary>
     /// <param name="packId">Pack id.</param>
     /// <param name="routeId">Route id.</param>
+    /// <param name="excludedKeys">Optional title keys to exclude from the selected route.</param>
     /// <returns>The playlist and what changed.</returns>
     [HttpPost("api/packs/{packId}/routes/{routeId}/playlist")]
     [Authorize]
@@ -85,7 +174,7 @@ public class DoomsdayController : ControllerBase
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<PlaylistSyncResult>> SyncPlaylist(string packId, string routeId)
+    public async Task<ActionResult<PlaylistSyncResult>> SyncPlaylist(string packId, string routeId, [FromQuery(Name = "exclude")] string[]? excludedKeys = null)
     {
         var userId = User.GetJellyfinUserId();
         var user = userId is null ? null : _userManager.GetUserById(userId.Value);
@@ -94,8 +183,28 @@ public class DoomsdayController : ControllerBase
             return Unauthorized();
         }
 
-        var result = await _playlists.SyncAsync(user, packId, routeId).ConfigureAwait(false);
+        var result = await _playlists.SyncAsync(user, packId, routeId, excludedKeys).ConfigureAwait(false);
         return result is null ? NotFound() : result;
+    }
+
+    /// <summary>Synchronizes a personalized playlist using a JSON request.</summary>
+    /// <param name="packId">Pack id.</param>
+    /// <param name="routeId">Route id.</param>
+    /// <param name="request">Personalization settings.</param>
+    /// <returns>The playlist synchronization result.</returns>
+    [HttpPost("api/packs/{packId}/routes/{routeId}/playlist/personalized")]
+    [Authorize]
+    [Produces(MediaTypeNames.Application.Json)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public Task<ActionResult<PlaylistSyncResult>> SyncPersonalizedPlaylist(
+        string packId,
+        string routeId,
+        [FromBody] PersonalizationRequest request)
+    {
+        return SyncPlaylist(packId, routeId, request.ExcludedKeys);
     }
 
     /// <summary>Lists the available packs and their routes.</summary>
@@ -160,9 +269,37 @@ public class DoomsdayController : ControllerBase
         return PhysicalFile(path, file.EndsWith(".png", StringComparison.Ordinal) ? MediaTypeNames.Image.Png : MediaTypeNames.Image.Jpeg);
     }
 
+    /// <summary>Serves a curated poster listed in a pack.</summary>
+    /// <param name="file">TMDB poster file name.</param>
+    /// <param name="ct">Cancellation.</param>
+    /// <returns>The poster image.</returns>
+    [HttpGet("api/art/curated-poster/{file}")]
+    [AllowAnonymous]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetCuratedPoster(string file, CancellationToken ct)
+    {
+        if (!TmdbImageFile.IsValid(file) || !_packs.HasPoster(file))
+        {
+            return NotFound();
+        }
+
+        var path = await _artwork.GetCuratedPosterAsync(file, ct).ConfigureAwait(false);
+        if (path is null)
+        {
+            return NotFound();
+        }
+
+        Response.Headers.CacheControl = "public, max-age=604800";
+        return PhysicalFile(path, file.EndsWith(".png", StringComparison.Ordinal)
+            ? MediaTypeNames.Image.Png
+            : MediaTypeNames.Image.Jpeg);
+    }
+
     /// <summary>The signed-in user's progress on one route of a pack.</summary>
     /// <param name="packId">Pack id, e.g. "mcu".</param>
     /// <param name="routeId">Route id, e.g. "release".</param>
+    /// <param name="excludedKeys">Optional title keys to exclude from the selected route.</param>
     /// <returns>Nodes with owned and watched status, progress counts, and the next node to watch.</returns>
     [HttpGet("api/packs/{packId}/routes/{routeId}")]
     [Authorize]
@@ -170,7 +307,7 @@ public class DoomsdayController : ControllerBase
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public ActionResult<PathState> GetRouteState(string packId, string routeId)
+    public ActionResult<PathState> GetRouteState(string packId, string routeId, [FromQuery(Name = "exclude")] string[]? excludedKeys = null)
     {
         var userId = User.GetJellyfinUserId();
         var user = userId is null ? null : _userManager.GetUserById(userId.Value);
@@ -179,8 +316,28 @@ public class DoomsdayController : ControllerBase
             return Unauthorized();
         }
 
-        var state = _paths.GetState(user, packId, routeId);
+        var state = _paths.GetState(user, packId, routeId, excludedKeys);
         return state is null ? NotFound() : state;
+    }
+
+    /// <summary>Loads a personalized watch path using a JSON request.</summary>
+    /// <param name="packId">Pack id.</param>
+    /// <param name="routeId">Route id.</param>
+    /// <param name="request">Personalization settings.</param>
+    /// <returns>The personalized path and watch progress.</returns>
+    [HttpPost("api/packs/{packId}/routes/{routeId}/personalized")]
+    [Authorize]
+    [Produces(MediaTypeNames.Application.Json)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public ActionResult<PathState> GetPersonalizedRouteState(
+        string packId,
+        string routeId,
+        [FromBody] PersonalizationRequest request)
+    {
+        return GetRouteState(packId, routeId, request.ExcludedKeys);
     }
 
     /// <summary>Returns the signed-in Jellyfin user, resolved from the request token.</summary>

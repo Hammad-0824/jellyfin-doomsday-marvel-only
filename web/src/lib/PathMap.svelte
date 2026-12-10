@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { posterUrl } from './api';
-  import { lockedPosterUrl } from './art';
+  import { nodePosterUrl, recoverPoster } from './art';
   import type { NodeState } from './types';
 
   // One stretch of road: the titles of a single chapter, winding down the page.
@@ -117,6 +116,16 @@
     return lines;
   }
 
+  function episodeLabel(node: NodeState): string {
+    if (!node.EpisodeRange) return '';
+
+    const { Start, End } = node.EpisodeRange;
+
+    return Start === End
+      ? `Episode ${Start}`
+      : `Episodes ${Start}-${End}`;
+  }
+
   const statusText: Record<NodeState['Status'], string> = {
     watched: 'Watched',
     inProgress: 'In progress',
@@ -165,6 +174,7 @@
     {#each layout.placed as p (p.node.Key)}
       {@const n = p.node}
       {@const next = n.Key === nextUpKey}
+      {@const segment = episodeLabel(n)}
       <g
         class="stop {n.Status}"
         class:next
@@ -173,7 +183,7 @@
         transform="translate({p.x},{p.y})"
         role="button"
         tabindex="0"
-        aria-label="{n.Title} ({n.Year}), {statusText[n.Status]}{next ? ', up next' : ''}"
+        aria-label="{n.Title}{segment ? ', ' + segment : ''} ({n.Year}), {statusText[n.Status]}{next ? ', up next' : ''}"
         onclick={() => onselect(n)}
         onkeydown={(e) => key(e, n)}
       >
@@ -181,7 +191,8 @@
           <rect class="card" x={-layout.tw / 2} y={-layout.th / 2} width={layout.tw} height={layout.th} rx="5" filter="url(#dd-shadow)" />
           {#if n.ItemId && n.Status !== 'missing'}
             <image
-              href={posterUrl(n.ItemId, layout.mobile ? 160 : 240)}
+              href={nodePosterUrl(n, layout.mobile ? 160 : 240)}
+              onerror={(e) => recoverPoster(e, n, layout.mobile ? 160 : 240)}
               x={-layout.tw / 2}
               y={-layout.th / 2}
               width={layout.tw}
@@ -194,7 +205,8 @@
             <!-- Not in the library: the real poster, drained of colour, under halftone and a lock. -->
             <image
               class="locked-art"
-              href={lockedPosterUrl(n.Type, n.Tmdb)}
+              href={nodePosterUrl(n, layout.mobile ? 160 : 240)}
+              onerror={(e) => recoverPoster(e, n, layout.mobile ? 160 : 240)}
               x={-layout.tw / 2}
               y={-layout.th / 2}
               width={layout.tw}
@@ -231,7 +243,14 @@
           {#each p.lines as line, li (li)}
             <text class="title" text-anchor={p.labelLeft ? 'end' : 'start'} y={li * (layout.mobile ? 17 : 23)}>{line}</text>
           {/each}
-          <text class="meta" text-anchor={p.labelLeft ? 'end' : 'start'} y={p.lines.length * (layout.mobile ? 17 : 23) + 2}>
+          {#if segment}
+            <text
+              class="segment"
+              text-anchor={p.labelLeft ? 'end' : 'start'}
+              y={p.lines.length * (layout.mobile ? 17 : 23) + 2}
+            >{segment}</text>
+          {/if}
+          <text class="meta" text-anchor={p.labelLeft ? 'end' : 'start'} y={p.lines.length * (layout.mobile ? 17 : 23) + 2 + (segment ? 17 : 0)}>
             {n.Year}{n.Type === 'tv' ? ' · Series' : ''} · {statusText[n.Status]}
           </text>
         </g>
@@ -412,4 +431,21 @@
   .stop.next .label .meta {
     fill: var(--red);
   }
+
+  .label .segment {
+    font: 700 14px var(--display);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    fill: var(--fg);
+    opacity: 0.85;
+  }
+
+  .mobile .label .segment {
+    font-size: 12px;
+  }
+
+  .stop.missing .label .segment {
+    fill: var(--muted);
+  }
+
 </style>

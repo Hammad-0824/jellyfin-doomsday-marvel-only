@@ -67,7 +67,7 @@
       {/if}
       <div class="actions">
         {#if nextUp?.ItemId}
-          <a class="btn primary" href={itemUrl(nextUp.ItemId)} target="_top">
+          <a class="btn primary" href={itemUrl(nextUp.PlaybackItemId ?? nextUp.ItemId)} target="_top">
             <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
             {nextUp.Status === 'inProgress' ? 'Resume' : 'Watch'}
           </a>
@@ -76,12 +76,18 @@
       </div>
     {:else}
       <h1 class="title">{path.Route.Name}</h1>
-      <p class="meta">Nothing from this route is in your library yet.</p>
+      <p class="meta">
+        {path.Nodes.length === 0
+          ? 'Your watch path is empty. Customize your path to restore titles.'
+          : 'Nothing from this route is in your library yet.'}
+      </p>
     {/if}
   </div>
 
   <div class="stats">
-    <SagaBar nodes={path.Nodes} nextUpKey={path.NextUpKey} />
+    {#if path.Nodes.length > 0}
+      <SagaBar nodes={path.Nodes} nextUpKey={path.NextUpKey} />
+    {/if}
     {#if heroes.total > 0}
       <p class="heroes"><strong>{heroes.met}</strong> of {heroes.total} characters met</p>
     {/if}

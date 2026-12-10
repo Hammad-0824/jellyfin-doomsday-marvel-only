@@ -1,12 +1,25 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { api, HttpError } from './lib/api';
+  import { api, HttpError, jellyfinHomeUrl } from './lib/api';
+  import type { PreferenceSettings } from './lib/api';
+  import { PreferenceSync } from './lib/preferenceSync';
+
   import { restoreSession, saveSession, signOut } from './lib/auth';
   import Login from './lib/Login.svelte';
   import NodeCard from './lib/NodeCard.svelte';
   import PathMap from './lib/PathMap.svelte';
   import PlaylistButton from './lib/PlaylistButton.svelte';
   import Hero from './lib/Hero.svelte';
+  import PathCustomizer from './lib/PathCustomizer.svelte';
+  import {
+    readCollections,
+    saveCollections,
+    type CollectionPreferences
+  } from './lib/preferences';
+  import { effectiveExclusions } from './lib/collections';
+  import BackToTop from './lib/BackToTop.svelte';
+  import MultiverseNavigation from './lib/MultiverseNavigation.svelte';
+  import { readExclusions, saveExclusions, readCountdown, saveCountdown } from './lib/preferences';
   import Ticker from './lib/Ticker.svelte';
   import Chapter from './lib/Chapter.svelte';
   import Finale from './lib/Finale.svelte';
@@ -18,8 +31,11 @@ import Milestone from './lib/Milestone.svelte';
   const ROUTE_KEY = 'doomsday_route';
 const PACK_KEY = 'doomsday_pack';
   const LEGACY_KEY = 'doomsday_legacy';
-  const F4_KEY = 'doomsday_enable_f4';
-  const SSU_KEY = 'doomsday_enable_ssu';
+  const OPTIONAL_UNIVERSES: Record<string, string> = {
+    'fantastic-four': 'doomsday_enable_f4',
+    'ssu': 'doomsday_enable_ssu',
+    'animation': 'doomsday_enable_animation'
+  };
 
   let session = $state<Session | null>(null);
   let phase = $state<'loading' | 'login' | 'ready' | 'error'>('loading');
@@ -28,10 +44,217 @@ const PACK_KEY = 'doomsday_pack';
   let packId = $state(readPack());
   let routeId = $state(readRoute());
   let includeLegacy = $state(readLegacy());
-  let enableF4 = $state(readPreference(F4_KEY));
-  let enableSsu = $state(readPreference(SSU_KEY));
+  let enabledUniverses = $state<Record<string, boolean>>(
+    Object.fromEntries(
+      Object.entries(OPTIONAL_UNIVERSES).map(
+        ([id, key]) => [id, readPreference(key)]
+      )
+    )
+  );
   let showUniverseSettings = $state(false);
   let path = $state<PathState | null>(null);
+  let fullPath = $state<PathState | null>(null);
+  let excludedKeys = $state<string[]>([]);
+  let collectionPreferences = $state<CollectionPreferences>({});
+  let activeExcludedKeys = $state<string[]>([]);
+  const collectionCache = new Map<string, CollectionPreferences>();
+  let showPathCustomizer = $state(false);
+  let customCountdown = $state<string | null>(null);
+
+
+  let preferenceSync: PreferenceSync | null = null;
+  let syncStatus = $state<'syncing' | 'synced' | 'offline'>('syncing');
+  let refreshingPreferences = false;
+  let preferenceGeneration = 0;
+
+  function applyServerPreferences(settings: PreferenceSettings) {
+    const userId = session?.userId;
+    if (!userId) return;
+
+    const before = JSON.stringify([
+      packId, routeId, includeLegacy,
+      enabledUniverses,
+      excludedKeys, collectionPreferences
+    ]);
+
+    customCountdown =
+      typeof settings.countdown === 'string'
+      && Number.isFinite(Date.parse(settings.countdown))
+        ? settings.countdown : null;
+
+    saveCountdown(userId, customCountdown);
+
+    includeLegacy = settings.includeLegacy === true;
+
+    enabledUniverses = Object.fromEntries(
+      Object.keys(OPTIONAL_UNIVERSES).map(id => [
+        id, settings[`universe:${id}`] === true
+      ])
+    );
+
+    if (typeof settings.selectedPack === 'string') {
+      packId = settings.selectedPack;
+    }
+
+    if (typeof settings.selectedRoute === 'string') {
+      routeId = settings.selectedRoute;
+    }
+
+    preferenceCache.clear();
+    collectionCache.clear();
+
+    for (const id of PACK_ORDER) {
+      const excluded = settings[`excluded:${id}`];
+      const collections = settings[`collections:${id}`];
+
+      const keys = Array.isArray(excluded)
+        ? excluded.filter(key => typeof key === 'string')
+        : [];
+
+      const preferences: CollectionPreferences =
+        collections && typeof collections === 'object'
+        && !Array.isArray(collections)
+          ? collections : {};
+
+      const cacheKey = `${userId}:${id}`;
+
+      preferenceCache.set(cacheKey, keys);
+      collectionCache.set(cacheKey, preferences);
+
+      saveExclusions(userId, id, keys);
+      saveCollections(userId, id, preferences);
+    }
+
+    try {
+      localStorage.setItem(PACK_KEY, packId);
+      localStorage.setItem(ROUTE_KEY, routeId);
+      localStorage.setItem(LEGACY_KEY, String(includeLegacy));
+
+      for (const [id, key] of Object.entries(OPTIONAL_UNIVERSES)) {
+        localStorage.setItem(key, String(enabledUniverses[id]));
+      }
+    } catch {
+      /* Storage unavailable. */
+    }
+
+    const cacheKey = `${userId}:${packId}`;
+
+    const after = JSON.stringify([
+      packId, routeId, includeLegacy,
+      enabledUniverses,
+      preferenceCache.get(cacheKey) ?? [],
+      collectionCache.get(cacheKey) ?? {}
+    ]);
+
+    return before !== after;
+  }
+
+  async function initializePreferenceSync() {
+    preferenceSync?.dispose();
+    preferenceSync = null;
+
+    if (!session?.userId) return;
+
+    const sync = new PreferenceSync(
+      session.token, session.userId
+    );
+
+    preferenceSync = sync;
+    syncStatus = 'syncing';
+
+    try {
+      const result = await sync.initialize();
+
+      if (preferenceSync !== sync) return;
+
+      applyServerPreferences(result.Settings);
+      syncStatus = 'synced';
+    } catch {
+      if (preferenceSync === sync) {
+        syncStatus = 'offline';
+      }
+    }
+  }
+
+  async function persistPreferences(settings: PreferenceSettings) {
+    preferenceGeneration++;
+    const sync = preferenceSync;
+
+    if (!sync) {
+      syncStatus = 'offline';
+      return;
+    }
+
+    syncStatus = 'syncing';
+
+    try {
+      await sync.update(settings);
+
+      if (preferenceSync === sync) {
+        syncStatus = sync.hasPendingChanges ? 'syncing' : 'synced';
+      }
+    } catch {
+      if (preferenceSync === sync) {
+        syncStatus = 'offline';
+      }
+    }
+  }
+
+  async function refreshPreferences() {
+    const sync = preferenceSync;
+
+    if (
+      !sync ||
+      refreshingPreferences ||
+      phase !== 'ready' ||
+      showPathCustomizer ||
+      showUniverseSettings ||
+      selected ||
+      document.visibilityState === 'hidden'
+    ) return;
+
+    refreshingPreferences = true;
+    const generation = preferenceGeneration;
+
+    try {
+      const result = await sync.refresh();
+
+      if (
+        preferenceSync !== sync ||
+        generation !== preferenceGeneration ||
+        phase !== 'ready' ||
+        showPathCustomizer ||
+        showUniverseSettings ||
+        selected
+      ) return;
+
+      if (result) {
+        const changed = applyServerPreferences(result.Settings);
+
+        if (changed) {
+          await loadPacks();
+        }
+      }
+
+      syncStatus = sync.hasPendingChanges ? 'syncing' : 'synced';
+    } catch {
+      if (preferenceSync === sync) {
+        syncStatus = 'offline';
+      }
+    } finally {
+      refreshingPreferences = false;
+    }
+  }
+
+  function updateCountdown(value: string | null) {
+    customCountdown = value;
+
+    if (session?.userId) {
+      saveCountdown(session.userId, value);
+      void persistPreferences({ countdown: value });
+    }
+  }
+  let preferenceCache = new Map<string, string[]>();
   let selected = $state<NodeState | null>(null);
 
   const PACK_ORDER = [
@@ -39,7 +262,8 @@ const PACK_KEY = 'doomsday_pack';
     'spiderman',
     'xmen',
     'fantastic-four',
-    'ssu'
+    'ssu',
+    'animation'
   ];
 
   function packRank(id: string): number {
@@ -54,9 +278,9 @@ const PACK_KEY = 'doomsday_pack';
   );
 
   const optionalPacks = $derived(
-    packs.filter((p) =>
-      p.Id === 'fantastic-four' || p.Id === 'ssu'
-    )
+    packs
+      .filter((p) => Object.hasOwn(OPTIONAL_UNIVERSES, p.Id))
+      .sort((a, b) => packRank(a.Id) - packRank(b.Id))
   );
 
   const pack = $derived(
@@ -109,25 +333,20 @@ const PACK_KEY = 'doomsday_pack';
   }
 
   function isPackEnabled(id: string): boolean {
-    if (id === 'fantastic-four') return enableF4;
-    if (id === 'ssu') return enableSsu;
-    return true;
+    return !Object.hasOwn(OPTIONAL_UNIVERSES, id)
+      || enabledUniverses[id] === true;
   }
 
   async function toggleUniverse(id: string) {
-    if (id !== 'fantastic-four' && id !== 'ssu') return;
+    if (!Object.hasOwn(OPTIONAL_UNIVERSES, id)) return;
 
     const enabled = !isPackEnabled(id);
 
-    if (id === 'fantastic-four') {
-      enableF4 = enabled;
-    } else {
-      enableSsu = enabled;
-    }
+    enabledUniverses[id] = enabled;
 
     try {
       localStorage.setItem(
-        id === 'fantastic-four' ? F4_KEY : SSU_KEY,
+        OPTIONAL_UNIVERSES[id],
         String(enabled)
       );
     } catch {
@@ -140,6 +359,12 @@ const PACK_KEY = 'doomsday_pack';
 
       if (fallback) await pickPack(fallback.Id);
     }
+
+    void persistPreferences({
+      [`universe:${id}`]: enabled,
+      selectedPack: packId,
+      selectedRoute: routeId
+    });
   }
 
   function readLegacy(): boolean {
@@ -162,22 +387,6 @@ const PACK_KEY = 'doomsday_pack';
     }
 
     return base;
-  }
-
-  async function toggleLegacy(enabled: boolean) {
-    if (includeLegacy === enabled || packId !== 'mcu') return;
-
-    includeLegacy = enabled;
-
-    try {
-      localStorage.setItem(LEGACY_KEY, String(enabled));
-    } catch {
-      /* ignore */
-    }
-
-    if (pack) {
-      await pickRoute(resolveRoute(pack, routeId));
-    }
   }
 
 function readPack(): string {
@@ -212,6 +421,11 @@ async function pickPack(id: string) {
     /* ignore */
   }
 
+  void persistPreferences({
+    selectedPack: packId,
+    selectedRoute: routeId
+  });
+
   await loadRoute();
 
   if (path) phase = 'ready';
@@ -231,19 +445,47 @@ async function pickPack(id: string) {
         phase = 'login';
         return;
       }
+      await initializePreferenceSync();
       await loadPacks();
     } catch (e) {
       fail(e);
     }
   });
 
+
+  onMount(() => {
+    const refresh = () => {
+      void refreshPreferences();
+    };
+
+    window.addEventListener('focus', refresh);
+    window.addEventListener('online', refresh);
+    document.addEventListener('visibilitychange', refresh);
+
+    const interval = window.setInterval(refresh, 30000);
+
+    return () => {
+      window.removeEventListener('focus', refresh);
+      window.removeEventListener('online', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+      window.clearInterval(interval);
+
+      preferenceSync?.dispose();
+      preferenceSync = null;
+    };
+  });
+
   async function onSignedIn(s: Session) {
     saveSession(s);
     session = s;
+    await initializePreferenceSync();
     await loadPacks();
   }
 
   async function loadPacks() {
+    customCountdown = session?.userId
+      ? readCountdown(session.userId)
+      : null;
     phase = 'loading';
     packs = await api.packs(session!.token);
     if (!packs.length) throw new Error('No path packs are installed.');
@@ -275,11 +517,93 @@ async function pickPack(id: string) {
 
   async function loadRoute() {
     try {
-      path = await api.route(session!.token, packId, routeId);
+      showPathCustomizer = false;
+
+      const userId = session!.userId;
+      const cacheKey = `${userId ?? ''}:${packId}`;
+
+      excludedKeys = preferenceCache.get(cacheKey)
+        ?? (userId ? readExclusions(userId, packId) : []);
+
+      fullPath = await api.route(
+        session!.token, packId, routeId
+      );
+
+      collectionPreferences = collectionCache.get(cacheKey)
+        ?? (userId ? readCollections(userId, packId) : {});
+
+      const collections =
+        packs.find(p => p.Id === packId)?.Collections ?? [];
+
+      const activeExclusions = effectiveExclusions(
+        fullPath.Nodes,
+        excludedKeys,
+        collections,
+        collectionPreferences
+      );
+
+      activeExcludedKeys = activeExclusions;
+
+      path = activeExclusions.length
+        ? await api.route(
+            session!.token, packId, routeId, activeExclusions
+          )
+        : fullPath;
+
       error = null;
     } catch (e) {
       fail(e);
     }
+  }
+
+  async function applyCustomization(
+    keys: string[],
+    preferences: CollectionPreferences,
+    legacy: boolean | undefined
+  ) {
+    showPathCustomizer = false;
+    selected = null;
+    phase = 'loading';
+    path = null;
+
+    const userId = session!.userId;
+    const cacheKey = `${userId ?? ''}:${packId}`;
+
+    preferenceCache.set(cacheKey, [...keys]);
+    collectionCache.set(cacheKey, { ...preferences });
+
+    if (userId) {
+      saveExclusions(userId, packId, keys);
+      saveCollections(userId, packId, preferences);
+    }
+
+    if (packId === 'mcu' && pack && legacy !== undefined) {
+      includeLegacy = legacy;
+      routeId = resolveRoute(pack, routeId);
+
+      try {
+        localStorage.setItem(LEGACY_KEY, String(legacy));
+        localStorage.setItem(ROUTE_KEY, routeId);
+      } catch {
+        /* ignore */
+      }
+    }
+
+    const changes: PreferenceSettings = {
+      [`excluded:${packId}`]: [...keys],
+      [`collections:${packId}`]: { ...preferences }
+    };
+
+    if (packId === 'mcu' && legacy !== undefined) {
+      changes.includeLegacy = includeLegacy;
+      changes.selectedRoute = routeId;
+    }
+
+    void persistPreferences(changes);
+
+    await loadRoute();
+
+    if (path) phase = 'ready';
   }
 
   async function pickRoute(id: string) {
@@ -294,12 +618,21 @@ async function pickPack(id: string) {
     } catch {
       /* ignore */
     }
+    void persistPreferences({
+      selectedPack: packId,
+      selectedRoute: routeId
+    });
+
     await loadRoute();
     if (path) phase = 'ready';
   }
 
   function fail(e: unknown) {
     if (e instanceof HttpError && e.status === 401) {
+      preferenceSync?.dispose();
+      preferenceSync = null;
+      preferenceCache.clear();
+      collectionCache.clear();
       signOut();
       session = null;
       phase = 'login';
@@ -310,6 +643,12 @@ async function pickPack(id: string) {
   }
 
   function doSignOut() {
+    preferenceSync?.dispose();
+    preferenceSync = null;
+    preferenceCache.clear();
+    collectionCache.clear();
+    syncStatus = 'syncing';
+    customCountdown = null;
     signOut();
     session = null;
     path = null;
@@ -332,57 +671,21 @@ async function pickPack(id: string) {
       <p class="loading">Loading your path</p>
     </section>
   {:else}
-    {#if !embedded}
-      <nav class="brandbar">
-        <span class="brand">Doomsday</span>
-        {#if session?.userName}
-          <button class="who" onclick={doSignOut} title="Sign out">{session.userName}</button>
-        {/if}
-      </nav>
-    {/if}
+
 <div class="universe-navigation">
-{#if visiblePacks.length > 1 || optionalPacks.length}
-  <div class="franchise-selector" role="group" aria-label="Franchise">
-    {#each visiblePacks as p (p.Id)}
-      <button
-        class:active={p.Id === packId}
-        aria-pressed={p.Id === packId}
-        onclick={() => pickPack(p.Id)}
-      >
-        {p.Name}
-      </button>
-    {/each}
+  <MultiverseNavigation
+    packs={visiblePacks}
+    activeId={packId}
+    onselect={(id) => void pickPack(id)}
+    homeUrl={jellyfinHomeUrl()}
+    {syncStatus}
+    onsync={() => void refreshPreferences()}
+    showSettings={showUniverseSettings}
+    settingsAvailable={optionalPacks.length > 0 || !embedded}
+    ontoggleSettings={() => showUniverseSettings = !showUniverseSettings}
+  />
 
-    {#if optionalPacks.length}
-      <button
-        type="button"
-        class="universe-settings-button"
-        aria-label="Customize Universes"
-        aria-expanded={showUniverseSettings}
-        title="Customize Universes"
-        onclick={() => showUniverseSettings = !showUniverseSettings}
-      >
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          aria-hidden="true"
-        >
-          <path d="M4 6h16M4 12h16M4 18h16"/>
-          <circle cx="8" cy="6" r="2.5" fill="var(--ink)"/>
-          <circle cx="16" cy="12" r="2.5" fill="var(--ink)"/>
-          <circle cx="10" cy="18" r="2.5" fill="var(--ink)"/>
-        </svg>
-      </button>
-    {/if}
-  </div>
-{/if}
-
-{#if showUniverseSettings && optionalPacks.length}
+{#if showUniverseSettings}
   <section class="universe-settings" aria-label="Customize Universes">
     <div class="settings-heading">
       <h2>Customize Universes</h2>
@@ -404,7 +707,7 @@ async function pickPack(id: string) {
           <span class="legacy-title">{p.Name}</span>
           <span class="legacy-description">
             {p.Routes.find((r) => r.Id === 'release')?.Count ?? 0}
-            movies · {p.Routes.length} viewing routes
+            entries · {p.Routes.length} viewing routes
           </span>
         </div>
 
@@ -422,6 +725,27 @@ async function pickPack(id: string) {
       </div>
     {/each}
 
+
+    {#if !embedded && session}
+      <div class="universe-option">
+        <div class="legacy-copy">
+          <span class="legacy-title">Account</span>
+          <span class="legacy-description">
+            {session.userName ?? 'Jellyfin user'}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          class="settings-signout"
+          onclick={() => {
+            showUniverseSettings = false;
+            doSignOut();
+          }}
+        >Sign out</button>
+      </div>
+    {/if}
+
     <button
       type="button"
       class="settings-done"
@@ -436,42 +760,55 @@ async function pickPack(id: string) {
 
     <div class="page">
       {#if path.Finale}
-        <Ticker finale={path.Finale} />
+        <Ticker finale={path.Finale} customTarget={customCountdown} />
       {/if}
 
-      {#if packId === 'mcu' && pack.Routes.some((r) => r.Id === 'release-legacy')}
-        <div class="legacy-option">
-          <div class="legacy-copy">
-            <span class="legacy-title">Include Legacy Marvel Movies</span>
-            <span class="legacy-description">
-              Add 10 classic Marvel movies before the MCU.
-            </span>
-          </div>
 
-          <button
-            type="button"
-            class="legacy-switch"
-            class:enabled={includeLegacy}
-            role="switch"
-            aria-checked={includeLegacy}
-            aria-label="Include Legacy Marvel Movies"
-            onclick={() => toggleLegacy(!includeLegacy)}
-          >
-            <span></span>
-          </button>
-        </div>
-      {/if}
 
       <div class="controls">
-        <div class="routes" role="tablist" aria-label="Routes">
+        <div
+          class="routes"
+          class:many-routes={visibleRoutes.length > 4}
+          role="tablist"
+          aria-label="Routes"
+        >
           {#each visibleRoutes as r (r.Id)}
             <button role="tab" class:active={r.Id === routeId} aria-selected={r.Id === routeId} onclick={() => pickRoute(r.Id)}>
               <span class="r-name">{r.Name}</span>
-              <span class="r-count">{r.Count}</span>
+              <span class="r-count">{r.Id === routeId ? path.Progress.Total : r.Count}</span>
             </button>
           {/each}
         </div>
-        <PlaylistButton token={session!.token} {packId} {routeId} owned={path.Progress.Owned} />
+        <div class="personalization-actions">
+          <button
+            class="btn customize-path"
+            onclick={() => showPathCustomizer = true}
+            disabled={!fullPath}
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18"
+              fill="none" stroke="currentColor"
+              stroke-width="1.8" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+              <circle cx="8" cy="6" r="2.5" fill="var(--ink)"/>
+              <circle cx="16" cy="12" r="2.5" fill="var(--ink)"/>
+              <circle cx="10" cy="18" r="2.5" fill="var(--ink)"/>
+            </svg>
+            Personalize
+            {#if fullPath && fullPath.Nodes.length > path.Nodes.length}
+              <span class="excluded-count">
+                {fullPath.Nodes.length - path.Nodes.length} hidden
+              </span>
+            {/if}
+          </button>
+
+          <PlaylistButton
+            token={session!.token}
+            {packId}
+            {routeId}
+            owned={path.Progress.Owned}
+            excludedKeys={activeExcludedKeys}
+          />
+        </div>
       </div>
 
 
@@ -511,17 +848,44 @@ async function pickPack(id: string) {
     <Finale
       finale={path.Finale}
       characters={path.FinaleIntroduces ?? []}
+      customTarget={customCountdown}
     />
   {/if}
 </section>
 
     </div>
 
+    {#if showPathCustomizer && fullPath}
+      <PathCustomizer
+        nodes={fullPath.Nodes}
+        {excludedKeys}
+      collections={pack?.Collections ?? []}
+      {collectionPreferences}
+        legacyEnabled={
+          packId === 'mcu' &&
+          pack.Routes.some(r => r.Id === 'release-legacy')
+            ? includeLegacy
+            : undefined
+        }
+        packName={pack.Name}
+        routeName={fullPath.Route.Name}
+        releaseDate={path.Finale?.ReleaseDate}
+        {customCountdown}
+        oncountdownchange={updateCountdown}
+        onapply={applyCustomization}
+        onclose={() => showPathCustomizer = false}
+      />
+    {/if}
+
     {#if selected}
       <NodeCard node={selected} onclose={() => (selected = null)} />
     {/if}
   {/if}
 </div>
+
+{#if phase === 'ready' && path}
+  <BackToTop />
+{/if}
 
 <style>
   .app {
@@ -535,34 +899,7 @@ async function pickPack(id: string) {
     border-radius: 8px;
     overflow: hidden;
   }
-  .brandbar {
-    position: absolute;
-    z-index: 3;
-    top: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: max(16px, env(safe-area-inset-top)) max(20px, 4vw) 0;
-  }
-  .brand {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: 22px;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-  }
-  .who {
-    border: 1px solid var(--line-strong);
-    background: rgba(10, 10, 11, 0.5);
-    border-radius: 4px;
-    padding: 6px 12px;
-    color: var(--muted);
-    cursor: pointer;
-    font-size: 13px;
-    backdrop-filter: blur(6px);
-  }
+
   .page {
     max-width: 1180px;
     margin: 0 auto;
@@ -646,6 +983,46 @@ async function pickPack(id: string) {
       display: none;
     }
   }
+  .routes.many-routes {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scroll-snap-type: x proximity;
+  }
+
+  .routes.many-routes button {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+
+  .routes.many-routes .r-name {
+    white-space: nowrap;
+  }
+
+  @container controls (max-width: 680px) {
+    .routes.many-routes {
+      gap: 20px;
+      padding-bottom: 4px;
+    }
+
+    .routes.many-routes button {
+      flex: 0 0 auto;
+      min-width: max-content;
+      justify-content: flex-start;
+    }
+
+    .routes.many-routes .r-name {
+      font-size: 17px;
+      white-space: nowrap;
+      text-align: left;
+    }
+
+    .routes.many-routes .r-count {
+      display: inline;
+    }
+  }
+
   .board {
     position: relative;
     display: grid;
@@ -681,66 +1058,9 @@ async function pickPack(id: string) {
       opacity: 0.35;
     }
   }
-.franchise-selector {
-  position: relative;
-  z-index: 4;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 26px;
-  padding: 60px 18px 0;
-  background: var(--ink);
-  border-bottom: 1px solid var(--line);
-}
 
-.embedded .franchise-selector {
-  padding-top: 18px;
-}
 
-.franchise-selector button {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 22px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0 0 12px;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  background: none;
-  color: var(--dim);
-  cursor: pointer;
-  transition: color 0.15s ease,
-              border-color 0.15s ease;
-}
 
-.franchise-selector button:hover {
-  color: var(--muted);
-}
-
-.franchise-selector button.active {
-  color: var(--fg);
-  border-bottom-color: var(--red);
-}
-
-@media (max-width: 600px) {
-  .franchise-selector {
-    gap: 16px;
-  }
-
-  .franchise-selector button {
-    font-size: 16px;
-  }
-}
-  .legacy-option {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 14px 18px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.025);
-  }
 
   .legacy-copy {
     display: grid;
@@ -795,14 +1115,8 @@ async function pickPack(id: string) {
     outline: 2px solid var(--fg);
     outline-offset: 4px;
   }
-  .franchise-selector .universe-settings-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 8px 12px;
-  }
 
-  .universe-settings-button:focus-visible,
+
   .settings-close:focus-visible,
   .settings-done:focus-visible {
     outline: 2px solid var(--fg);
@@ -900,4 +1214,56 @@ async function pickPack(id: string) {
       font-size: 22px;
     }
   }
+  .personalization-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+
+  .customize-path {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .customize-path:hover {
+    border-color: var(--red);
+  }
+
+  .excluded-count {
+    font-family: var(--body);
+    font-size: 11px;
+    color: var(--amber);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .personalization-actions :global(.playlist) {
+    padding-bottom: 0;
+  }
+
+
+
+
+
+
+
+
+  .settings-signout {
+    padding: 7px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 5px;
+    background: var(--ink);
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .settings-signout:hover {
+    color: var(--fg);
+    border-color: var(--red);
+  }
+
 </style>

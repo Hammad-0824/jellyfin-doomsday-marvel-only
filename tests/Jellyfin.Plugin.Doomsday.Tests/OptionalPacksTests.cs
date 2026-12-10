@@ -76,21 +76,22 @@ public class OptionalPacksTests
     }
 
     [Fact]
-    public void SonyUniverseHasSixMovies()
+    public void SonyUniverseHasSixMoviesAndOneSeries()
     {
         var pack = Registry.Get("ssu")!;
 
-        Assert.Equal(6, pack.Nodes.Count());
-        Assert.All(pack.Nodes, n => Assert.Equal(NodeType.Movie, n.Type));
+        Assert.Equal(7, pack.Nodes.Count());
+        Assert.Equal(6, pack.Nodes.Count(n => n.Type == NodeType.Movie));
+        Assert.Single(pack.Nodes, n => n.Type == NodeType.Tv);
     }
 
     [Fact]
-    public void SonyUniverseHasFourRoutes()
+    public void SonyUniverseHasFiveRoutes()
     {
         var pack = Registry.Get("ssu")!;
 
         Assert.Equal(
-            new[] { "beyond", "release", "saga", "venom" },
+            new[] { "beyond", "release", "saga", "spider-noir", "venom" },
             pack.Routes.Keys.OrderBy(k => k).ToArray());
     }
 
@@ -107,7 +108,8 @@ public class OptionalPacksTests
                 "morbius",
                 "madame-web",
                 "venom-last-dance",
-                "kraven"
+                "kraven",
+                "spider-noir-s1"
             },
             pack.Routes["release"].Keys.ToArray());
     }
@@ -143,13 +145,14 @@ public class OptionalPacksTests
     }
 
     [Fact]
-    public void SonySagaKeepsBothGroupsTogether()
+    public void SonySagaKeepsAllThreeGroupsTogether()
     {
         var pack = Registry.Get("ssu")!;
 
         Assert.Equal(
             pack.Routes["venom"].Keys
                 .Concat(pack.Routes["beyond"].Keys)
+                .Concat(pack.Routes["spider-noir"].Keys)
                 .ToArray(),
             pack.Routes["saga"].Keys.ToArray());
     }
@@ -166,12 +169,16 @@ public class OptionalPacksTests
         Assert.Equal(
             3,
             pack.Nodes.Count(n => n.Group == "Beyond Venom"));
+
+        Assert.Single(
+            pack.Nodes,
+            n => n.Group == "Spider-Noir");
     }
 
     [Theory]
     [InlineData("fantastic-four")]
     [InlineData("ssu")]
-    public void FullRoutesCoverEveryMovie(string packId)
+    public void FullRoutesCoverEveryEntry(string packId)
     {
         var pack = Registry.Get(packId)!;
 

@@ -44,3 +44,6 @@ mcu-original.json
 *.pdb
 .svelte-kit/
 __pycache__/
+
+# Local catalogue generation data
+catalogue/

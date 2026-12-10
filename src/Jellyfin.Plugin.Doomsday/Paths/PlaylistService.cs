@@ -44,8 +44,9 @@ public sealed class PlaylistService
     /// <param name="user">The Jellyfin user.</param>
     /// <param name="packId">Pack id.</param>
     /// <param name="routeId">Route id.</param>
+    /// <param name="excludedKeys">Optional title keys to exclude from the selected route.</param>
     /// <returns>The result, or null if the pack or route doesn't exist.</returns>
-    public async Task<PlaylistSyncResult?> SyncAsync(User user, string packId, string routeId)
+    public async Task<PlaylistSyncResult?> SyncAsync(User user, string packId, string routeId, IReadOnlyCollection<string>? excludedKeys = null)
     {
         ArgumentNullException.ThrowIfNull(user);
         var pack = _packs.Get(packId);
@@ -54,7 +55,7 @@ public sealed class PlaylistService
             return null;
         }
 
-        var ids = _paths.GetPlayableItems(user, packId, routeId) ?? [];
+        var ids = _paths.GetPlayableItems(user, packId, routeId, excludedKeys) ?? [];
         var name = PlaylistName(pack, route);
         if (ids.Count == 0)
         {

@@ -4,7 +4,13 @@
   import type { Finale } from './types';
 
   // A marquee strip for the finale: the one place Doom green lives.
-  let { finale }: { finale: Finale } = $props();
+  let {
+    finale,
+    customTarget = null,
+  }: {
+    finale: Finale;
+    customTarget?: string | null;
+  } = $props();
 </script>
 
 <section class="ticker" aria-label="Countdown to {finale.Title}">
@@ -13,7 +19,7 @@
     <p class="title">{finale.Title}</p>
     <p class="date">In theaters {formatDate(finale.ReleaseDate)}</p>
   </div>
-  <div class="clock"><Countdown date={finale.ReleaseDate} title={finale.Title} /></div>
+  <div class="clock"><Countdown date={finale.ReleaseDate} title={finale.Title} {customTarget} /></div>
 </section>
 
 <style>

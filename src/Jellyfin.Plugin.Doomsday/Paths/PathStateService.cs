@@ -35,15 +35,19 @@ public sealed class PathStateService
             p.Id,
             p.Name,
             p.Routes.Select(r => new RouteSummary(r.Key, r.Value.Name, r.Value.Description, r.Value.Keys.Count)).ToList(),
-            p.Finale))
+            p.Finale)
+        {
+            Collections = p.Collections,
+        })
         .ToList();
 
     /// <summary>Builds the user's state for one route, or null if the pack or route doesn't exist.</summary>
     /// <param name="user">The Jellyfin user; library access and parental controls apply.</param>
     /// <param name="packId">Pack id.</param>
     /// <param name="routeId">Route id.</param>
+    /// <param name="excludedKeys">Optional title keys to exclude from the selected route.</param>
     /// <returns>The route state.</returns>
-    public PathState? GetState(User user, string packId, string routeId)
+    public PathState? GetState(User user, string packId, string routeId, IReadOnlyCollection<string>? excludedKeys = null)
     {
         var pack = _packs.Get(packId);
         if (pack is null || !pack.Routes.TryGetValue(routeId, out var route))
@@ -51,8 +55,7 @@ public sealed class PathStateService
             return null;
         }
 
-        var nodesByKey = pack.Nodes.ToDictionary(n => n.Key, StringComparer.Ordinal);
-        var routeNodes = route.Keys.Select(k => nodesByKey[k]).ToList();
+        var routeNodes = RouteSelection.Resolve(pack, route, excludedKeys);
         var owned = FindOwned(user, routeNodes);
 
         // One batch read of watch data for every matched movie.
@@ -87,7 +90,7 @@ public sealed class PathStateService
 
         return new PathState(
             pack.Id,
-            new RouteSummary(routeId, route.Name, route.Description, route.Keys.Count),
+            new RouteSummary(routeId, route.Name, route.Description, routeNodes.Count),
             states,
             progress,
             next is int i ? states[i].Key : null,
@@ -104,8 +107,9 @@ public sealed class PathStateService
     /// <param name="user">The Jellyfin user.</param>
     /// <param name="packId">Pack id.</param>
     /// <param name="routeId">Route id.</param>
+    /// <param name="excludedKeys">Optional title keys to exclude from the selected route.</param>
     /// <returns>Item ids in order, or null if the pack or route doesn't exist.</returns>
-    public IReadOnlyList<Guid>? GetPlayableItems(User user, string packId, string routeId)
+    public IReadOnlyList<Guid>? GetPlayableItems(User user, string packId, string routeId, IReadOnlyCollection<string>? excludedKeys = null)
     {
         var pack = _packs.Get(packId);
         if (pack is null || !pack.Routes.TryGetValue(routeId, out var route))
@@ -113,8 +117,7 @@ public sealed class PathStateService
             return null;
         }
 
-        var nodesByKey = pack.Nodes.ToDictionary(n => n.Key, StringComparer.Ordinal);
-        var routeNodes = route.Keys.Select(k => nodesByKey[k]).ToList();
+        var routeNodes = RouteSelection.Resolve(pack, route, excludedKeys);
         var owned = FindOwned(user, routeNodes);
 
         var ids = new List<Guid>();
@@ -150,11 +153,16 @@ public sealed class PathStateService
             IsVirtualItem = false,
         })
             .OfType<Episode>()
-            .Where(e => node.Seasons is null || (e.ParentIndexNumber is int s && node.Seasons.Contains(s)))
+            .Where(e => EpisodeSelection.Includes(node, e.ParentIndexNumber, e.IndexNumber))
             .ToList();
 
     private Dictionary<(NodeType Type, int Tmdb), BaseItem> FindOwned(User user, IReadOnlyList<PathNode> nodes)
     {
+        if (nodes.Count == 0)
+        {
+            return new Dictionary<(NodeType, int), BaseItem>();
+        }
+
         var ids = nodes.Select(n => n.Tmdb.ToString(System.Globalization.CultureInfo.InvariantCulture)).Distinct().ToArray();
         var items = _libraryManager.GetItemList(new InternalItemsQuery(user)
         {
@@ -190,7 +198,15 @@ public sealed class PathStateService
 
     private NodeState SeriesState(User user, PathNode node, Series series)
     {
-        var episodes = GetEpisodes(user, node, series).ToList<BaseItem>();
+        var episodes = GetEpisodes(user, node, series)
+            .OrderBy(e => e.ParentIndexNumber ?? 0)
+            .ThenBy(e => e.IndexNumber ?? 0)
+            .ToList<BaseItem>();
+
+        if (node.EpisodeRange is not null && episodes.Count == 0)
+        {
+            return ToState(node, NodeStatus.Missing, null, new EpisodeProgress(0, 0));
+        }
 
         var data = episodes.Count > 0 ? _userDataManager.GetUserDataBatch(episodes, user) : [];
         var watched = 0;
@@ -205,7 +221,15 @@ public sealed class PathStateService
         }
 
         var status = StatusRules.ForSeasons(episodes.Count, watched, resume);
-        return ToState(node, status, series.Id, new EpisodeProgress(watched, episodes.Count));
+        var nextEpisode = episodes.FirstOrDefault(
+            ep => !data.TryGetValue(ep.Id, out var d) || !d.Played)
+            ?? episodes.FirstOrDefault();
+
+        return ToState(node, status, series.Id, new EpisodeProgress(watched, episodes.Count))
+            with
+            {
+                PlaybackItemId = node.EpisodeRange is not null ? nextEpisode?.Id : null,
+            };
     }
 
     /// <summary>
@@ -232,5 +256,10 @@ public sealed class PathStateService
         new(item.HasImage(ImageType.Backdrop, 0), item.HasImage(ImageType.Logo, 0));
 
     private static NodeState ToState(PathNode node, NodeStatus status, Guid? itemId, EpisodeProgress? episodes) =>
-        new(node.Key, node.Title, node.Year, node.Type, node.Group, node.Seasons, node.Tmdb, status, itemId, episodes);
+        new(node.Key, node.Title, node.Year, node.Type, node.Group, node.Seasons, node.Tmdb, status, itemId, episodes)
+        {
+            Collections = node.Collections,
+            EpisodeRange = node.EpisodeRange,
+            Poster = node.Poster,
+        };
 }

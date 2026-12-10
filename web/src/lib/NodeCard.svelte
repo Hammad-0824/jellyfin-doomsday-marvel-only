@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { itemUrl, posterUrl } from './api';
-  import { lockedPosterUrl } from './art';
+  import { itemUrl } from './api';
+  import { nodePosterUrl, recoverPoster } from './art';
   import type { NodeState } from './types';
 
   let { node, onclose }: { node: NodeState; onclose: () => void } = $props();
@@ -18,7 +18,21 @@
     }
   });
 
-  const seasons = $derived(node.Seasons?.length ? `Season ${node.Seasons.join(', ')}` : null);
+  const seasons = $derived.by(() => {
+    if (!node.Seasons?.length) return null;
+
+    const label = node.Seasons.length === 1 && node.Seasons[0] === 0
+      ? 'Specials'
+      : `Season ${node.Seasons.join(', ')}`;
+
+    if (!node.EpisodeRange) return label;
+
+    const { Start, End } = node.EpisodeRange;
+
+    return Start === End
+      ? `${label} - Episode ${Start}`
+      : `${label} - Episodes ${Start}-${End}`;
+  });
   const owned = $derived(!!node.ItemId && node.Status !== 'missing');
 </script>
 
@@ -28,9 +42,9 @@
 <div class="sheet {node.Status}" role="dialog" aria-modal="true" aria-labelledby="dd-card-title">
   <div class="art">
     {#if owned}
-      <img src={posterUrl(node.ItemId!, 320)} alt="" />
+      <img src={nodePosterUrl(node, 320)} onerror={(e) => recoverPoster(e, node, 320)} alt="" />
     {:else}
-      <img class="locked-art" src={lockedPosterUrl(node.Type, node.Tmdb)} alt="" />
+      <img class="locked-art" src={nodePosterUrl(node, 320)} onerror={(e) => recoverPoster(e, node, 320)} alt="" />
       <div class="locked" aria-hidden="true">
         <svg viewBox="0 0 40 40" width="34" height="34"><path d="M12 18v-5a8 8 0 0 1 16 0v5M9 18h22v16H9z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" /></svg>
       </div>
@@ -46,7 +60,7 @@
   </div>
   <div class="actions">
     {#if owned}
-      <a class="btn primary" href={itemUrl(node.ItemId!)} target="_top">
+      <a class="btn primary" href={itemUrl(node.PlaybackItemId ?? node.ItemId!)} target="_top">
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
         {node.Status === 'watched' ? 'Watch again' : node.Status === 'inProgress' ? 'Continue' : 'Watch'} in Jellyfin
       </a>

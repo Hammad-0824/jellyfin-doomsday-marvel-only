@@ -13,6 +13,9 @@ public sealed record PathPack
 
     public PackFinale? Finale { get; init; }
 
+    /// <summary>Gets optional content collections within this pack.</summary>
+    public IReadOnlyList<PackCollection>? Collections { get; init; }
+
     public required IReadOnlyList<PathNode> Nodes { get; init; }
 
     public required IReadOnlyDictionary<string, PathRoute> Routes { get; init; }
@@ -29,15 +32,41 @@ public sealed record PathNode
 
     public IReadOnlyList<int>? Seasons { get; init; }
 
+    /// <summary>Gets an optional inclusive episode range within one season.</summary>
+    public EpisodeRange? EpisodeRange { get; init; }
+
     public required string Title { get; init; }
 
     public required int Year { get; init; }
 
+    /// <summary>Gets an optional curated TMDB poster file.</summary>
+    public string? Poster { get; init; }
+
+
     public string? Group { get; init; }
+
+    /// <summary>Gets the collection IDs this title belongs to.</summary>
+    public IReadOnlyList<string>? Collections { get; init; }
 
     /// <summary>Gets the characters who first appear in this title, by release.</summary>
     public IReadOnlyList<PackCharacter>? Introduces { get; init; }
 }
+
+/// <summary>An inclusive range of episode numbers within a season.</summary>
+/// <param name="Start">First episode number.</param>
+/// <param name="End">Last episode number.</param>
+public sealed record EpisodeRange(int Start, int End);
+
+/// <summary>An optional collection of titles within a pack.</summary>
+/// <param name="Id">Unique collection identifier.</param>
+/// <param name="Name">Display name.</param>
+/// <param name="DefaultEnabled">Whether the collection is enabled initially.</param>
+/// <param name="Description">Optional explanation of the collection.</param>
+public sealed record PackCollection(
+    string Id,
+    string Name,
+    bool DefaultEnabled = true,
+    string? Description = null);
 
 /// <summary>A character debut, curated in the pack.</summary>
 /// <param name="Name">The name fans know, e.g. "Iron Man".</param>

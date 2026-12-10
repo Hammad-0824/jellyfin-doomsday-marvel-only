@@ -29,7 +29,7 @@ export function configureEmbedded(): void {
 }
 
 const CLIENT = 'Doomsday';
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 
 function deviceId(): string {
   const key = 'doomsday_device_id';
@@ -67,16 +67,69 @@ export async function request<T>(path: string, init: RequestInit & { token?: str
   return (text ? JSON.parse(text) : undefined) as T;
 }
 
+function personalizationBody(excludedKeys: readonly string[]): string {
+  return JSON.stringify({
+    excludedKeys: [...new Set(excludedKeys)],
+  });
+}
+
 export const api = {
-  me: (token: string) => request<{ UserId: string; Name: string }>('/Doomsday/api/me', { token }),
-  packs: (token: string) => request<PackSummary[]>('/Doomsday/api/packs', { token }),
-  route: (token: string, pack: string, route: string) =>
-    request<PathState>(`/Doomsday/api/packs/${encodeURIComponent(pack)}/routes/${encodeURIComponent(route)}`, { token }),
-  syncPlaylist: (token: string, pack: string, route: string) =>
-    request<PlaylistSyncResult>(`/Doomsday/api/packs/${encodeURIComponent(pack)}/routes/${encodeURIComponent(route)}/playlist`, {
-      token,
-      method: 'POST',
-    }),
+  me: (token: string) =>
+    request<{ UserId: string; Name: string }>(
+      '/Doomsday/api/me', { token }
+    ),
+
+  packs: (token: string) =>
+    request<PackSummary[]>(
+      '/Doomsday/api/packs', { token }
+    ),
+
+  route: (
+    token: string,
+    pack: string,
+    route: string,
+    excludedKeys: readonly string[] = []
+  ) => {
+    const path = `/Doomsday/api/packs/${encodeURIComponent(pack)}/routes/${encodeURIComponent(route)}`;
+
+    if (excludedKeys.length === 0) {
+      return request<PathState>(path, { token });
+    }
+
+    return request<PathState>(
+      `${path}/personalized`,
+      {
+        token,
+        method: 'POST',
+        body: personalizationBody(excludedKeys),
+      }
+    );
+  },
+
+  syncPlaylist: (
+    token: string,
+    pack: string,
+    route: string,
+    excludedKeys: readonly string[] = []
+  ) => {
+    const path = `/Doomsday/api/packs/${encodeURIComponent(pack)}/routes/${encodeURIComponent(route)}/playlist`;
+
+    if (excludedKeys.length === 0) {
+      return request<PlaylistSyncResult>(
+        path,
+        { token, method: 'POST' }
+      );
+    }
+
+    return request<PlaylistSyncResult>(
+      `${path}/personalized`,
+      {
+        token,
+        method: 'POST',
+        body: personalizationBody(excludedKeys),
+      }
+    );
+  },
 };
 
 /** Link to a playlist (or any item) in Jellyfin's web client. */
@@ -95,3 +148,96 @@ export function itemUrl(itemId: string): string {
   if (embedded) return `#/details?id=${itemId}`;
   return `${serverBase}/web/#/details?id=${itemId}`;
 }
+
+/** Link to the connected Jellyfin server's homepage. */
+export function jellyfinHomeUrl(): string {
+  if (embedded) return '#/home';
+  return `${serverBase}/web/#/home`;
+}
+
+
+/** Personalization settings synchronized through Jellyfin. */
+export type PreferenceValue =
+  | string
+  | boolean
+  | null
+  | string[]
+  | Record<string, boolean>;
+
+export type PreferenceSettings = Record<string, PreferenceValue>;
+
+export interface ServerPreferences {
+  SchemaVersion: number;
+  Revision: number;
+  UpdatedAt: string | null;
+  Settings: PreferenceSettings;
+}
+
+
+type PreferenceResponse = Partial<ServerPreferences> & {
+  schemaVersion?: number;
+  revision?: number;
+  updatedAt?: string | null;
+  settings?: PreferenceSettings;
+};
+
+function normalizePreferences(
+  value: PreferenceResponse
+): ServerPreferences {
+  const settings = value.Settings ?? value.settings;
+  const revision = value.Revision ?? value.revision;
+
+  if (!settings || typeof settings !== 'object'
+      || Array.isArray(settings)
+      || typeof revision !== 'number') {
+    throw new Error('Invalid server preference response.');
+  }
+
+  return {
+    SchemaVersion: value.SchemaVersion ?? value.schemaVersion ?? 1,
+    Revision: revision,
+    UpdatedAt: value.UpdatedAt ?? value.updatedAt ?? null,
+    Settings: settings
+  };
+}
+
+export const preferenceApi = {
+  async get(token: string): Promise<ServerPreferences | null> {
+    try {
+      const result = await request<PreferenceResponse>(
+        '/Doomsday/api/preferences',
+        { token, cache: 'no-store' }
+      );
+      return normalizePreferences(result);
+    } catch (error) {
+      if (error instanceof HttpError && error.status === 404) {
+        return null;
+      }
+      throw error;
+    }
+  },
+
+  async initialize(token: string, settings: PreferenceSettings) {
+    const result = await request<PreferenceResponse>(
+      '/Doomsday/api/preferences/initialize',
+      {
+        token,
+        method: 'POST',
+        body: JSON.stringify({ settings })
+      }
+    );
+    return normalizePreferences(result);
+  },
+
+  async update(token: string, settings: PreferenceSettings) {
+    const result = await request<PreferenceResponse>(
+      '/Doomsday/api/preferences',
+      {
+        token,
+        method: 'PUT',
+        body: JSON.stringify({ settings })
+      }
+    );
+    return normalizePreferences(result);
+  }
+};
