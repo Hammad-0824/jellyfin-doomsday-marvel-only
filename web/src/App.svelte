@@ -17,6 +17,7 @@ import Milestone from './lib/Milestone.svelte';
 
   const ROUTE_KEY = 'doomsday_route';
 const PACK_KEY = 'doomsday_pack';
+  const LEGACY_KEY = 'doomsday_legacy';
 
   let session = $state<Session | null>(null);
   let phase = $state<'loading' | 'login' | 'ready' | 'error'>('loading');
@@ -24,10 +25,28 @@ const PACK_KEY = 'doomsday_pack';
   let packs = $state<PackSummary[]>([]);
   let packId = $state(readPack());
   let routeId = $state(readRoute());
+  let includeLegacy = $state(readLegacy());
   let path = $state<PathState | null>(null);
   let selected = $state<NodeState | null>(null);
 
   const pack = $derived(packs.find((p) => p.Id === packId) ?? packs[0]);
+  const visibleRoutes = $derived.by(() => {
+    if (!pack) return [];
+    if (pack.Id !== 'mcu') return pack.Routes;
+
+    return pack.Routes
+      .filter((r) => !r.Id.endsWith('-legacy'))
+      .map((r) => {
+        const extended = pack.Routes.find(
+          (x) => x.Id === `${r.Id}-legacy`
+        );
+
+        return includeLegacy && extended
+          ? { ...extended, Name: r.Name }
+          : r;
+      });
+  });
+
   const nextUp = $derived(path?.Nodes.find((n) => n.Key === path?.NextUpKey));
   // Contiguous runs of the same group (phase) become chapters, in route order.
   const chapters = $derived.by(() => {
@@ -46,6 +65,44 @@ const PACK_KEY = 'doomsday_pack';
     const all = (path?.Nodes ?? []).flatMap((n) => (n.Introduces ?? []).map(() => n.Status));
     return { met: all.filter((st) => st === 'watched').length, total: all.length };
   });
+  function readLegacy(): boolean {
+    try {
+      return localStorage.getItem(LEGACY_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  }
+
+  function resolveRoute(p: PackSummary, id: string): string {
+    if (p.Id !== 'mcu') return id;
+
+    const base = id.replace(/-legacy$/, '');
+    const extended = `${base}-legacy`;
+
+    if (includeLegacy &&
+        p.Routes.some((r) => r.Id === extended)) {
+      return extended;
+    }
+
+    return base;
+  }
+
+  async function toggleLegacy(enabled: boolean) {
+    if (includeLegacy === enabled || packId !== 'mcu') return;
+
+    includeLegacy = enabled;
+
+    try {
+      localStorage.setItem(LEGACY_KEY, String(enabled));
+    } catch {
+      /* ignore */
+    }
+
+    if (pack) {
+      await pickRoute(resolveRoute(pack, routeId));
+    }
+  }
+
 function readPack(): string {
   try {
     return localStorage.getItem(PACK_KEY) ?? 'mcu';
@@ -68,6 +125,8 @@ async function pickPack(id: string) {
   routeId =
     p.Routes.find((r) => r.Id === 'release')?.Id
     ?? p.Routes[0].Id;
+
+  routeId = resolveRoute(p, routeId);
 
   try {
     localStorage.setItem(PACK_KEY, packId);
@@ -114,8 +173,9 @@ async function pickPack(id: string) {
     if (!packs.some((p) => p.Id === packId)) packId = packs[0].Id;
     const p = packs.find((x) => x.Id === packId)!;
     if (!p.Routes.some((r) => r.Id === routeId)) routeId = p.Routes[0].Id;
+    routeId = resolveRoute(p, routeId);
     await loadRoute();
-    phase = 'ready';
+    if (path) phase = 'ready';
   }
 
   async function loadRoute() {
@@ -128,6 +188,10 @@ async function pickPack(id: string) {
   }
 
   async function pickRoute(id: string) {
+    if (id === routeId && path) return;
+
+    phase = 'loading';
+    path = null;
     routeId = id;
     selected = null;
     try {
@@ -136,6 +200,7 @@ async function pickPack(id: string) {
       /* ignore */
     }
     await loadRoute();
+    if (path) phase = 'ready';
   }
 
   function fail(e: unknown) {
@@ -200,9 +265,32 @@ async function pickPack(id: string) {
         <Ticker finale={path.Finale} />
       {/if}
 
+      {#if packId === 'mcu' && pack.Routes.some((r) => r.Id === 'release-legacy')}
+        <div class="legacy-option">
+          <div class="legacy-copy">
+            <span class="legacy-title">Include Legacy Marvel Movies</span>
+            <span class="legacy-description">
+              Add 10 classic Marvel movies before the MCU.
+            </span>
+          </div>
+
+          <button
+            type="button"
+            class="legacy-switch"
+            class:enabled={includeLegacy}
+            role="switch"
+            aria-checked={includeLegacy}
+            aria-label="Include Legacy Marvel Movies"
+            onclick={() => toggleLegacy(!includeLegacy)}
+          >
+            <span></span>
+          </button>
+        </div>
+      {/if}
+
       <div class="controls">
         <div class="routes" role="tablist" aria-label="Routes">
-          {#each pack.Routes as r (r.Id)}
+          {#each visibleRoutes as r (r.Id)}
             <button role="tab" class:active={r.Id === routeId} aria-selected={r.Id === routeId} onclick={() => pickRoute(r.Id)}>
               <span class="r-name">{r.Name}</span>
               <span class="r-count">{r.Count}</span>
@@ -227,7 +315,7 @@ async function pickPack(id: string) {
     {:else}
 
       <Chapter
-        index={chapters.slice(0, ci).filter(c => !(packId === 'spiderman' && c.nodes.length === 1 && c.nodes[0].Key === 'no-way-home')).length}
+        index={ch.title === 'Marvel Legacy' ? -1 : chapters.slice(0, ci).filter(c => c.title !== 'Marvel Legacy' && !(packId === 'spiderman' && c.nodes.length === 1 && c.nodes[0].Key === 'no-way-home')).length}
         title={ch.title}
         nodes={ch.nodes}
         onselect={(n) => (selected = n)}
@@ -469,4 +557,68 @@ async function pickPack(id: string) {
     font-size: 16px;
   }
 }
+  .legacy-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .legacy-copy {
+    display: grid;
+    gap: 4px;
+  }
+
+  .legacy-title {
+    color: var(--fg);
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .legacy-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .legacy-switch {
+    position: relative;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: #414148;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .legacy-switch span {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.2s ease;
+  }
+
+  .legacy-switch.enabled {
+    background: var(--red);
+  }
+
+  .legacy-switch.enabled span {
+    transform: translateX(20px);
+  }
+
+  .legacy-switch:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 4px;
+  }
 </style>

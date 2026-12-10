@@ -4,8 +4,17 @@ const PALETTE = ['#6fb4ff', '#b48cff', '#ffcf5a', '#3fe0d0', '#ff7a8a', '#42e39b
 
 export function realmColors(groups: (string | undefined)[]): Map<string, string> {
   const map = new Map<string, string>();
+  let paletteIndex = 0;
+
   for (const g of groups) {
-    if (g && !map.has(g)) map.set(g, PALETTE[map.size % PALETTE.length]);
+    if (!g || map.has(g)) continue;
+
+    if (g === 'Marvel Legacy') {
+      map.set(g, '#e2a65c');
+    } else {
+      map.set(g, PALETTE[paletteIndex % PALETTE.length]);
+      paletteIndex++;
+    }
   }
   return map;
 }

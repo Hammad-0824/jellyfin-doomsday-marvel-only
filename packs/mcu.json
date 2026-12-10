@@ -2,7 +2,7 @@
     "$schema":  "./schema.json",
     "id":  "mcu",
     "name":  "Marvel Cinematic Universe",
-    "version":  1,
+    "version":  2,
     "finale":  {
                    "title":  "Avengers: Doomsday",
                    "tmdb":  1003596,
@@ -18,6 +18,206 @@
                                   ]
                },
     "nodes":  [
+                  {
+                      "key":  "legacy-howard",
+                      "tmdb":  10658,
+                      "type":  "movie",
+                      "title":  "Howard the Duck",
+                      "year":  1986,
+                      "group":  "Marvel Legacy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Howard the Duck (Legacy)",
+                                             "actor":  "Chip Zien"
+                                         },
+                                         {
+                                             "name":  "Beverly Switzler",
+                                             "actor":  "Lea Thompson"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "legacy-blade",
+                      "tmdb":  36647,
+                      "type":  "movie",
+                      "title":  "Blade",
+                      "year":  1998,
+                      "group":  "Marvel Legacy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Blade (Legacy)",
+                                             "actor":  "Wesley Snipes"
+                                         },
+                                         {
+                                             "name":  "Abraham Whistler",
+                                             "actor":  "Kris Kristofferson"
+                                         },
+                                         {
+                                             "name":  "Deacon Frost",
+                                             "actor":  "Stephen Dorff"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "legacy-blade-2",
+                      "tmdb":  36586,
+                      "type":  "movie",
+                      "title":  "Blade II",
+                      "year":  2002,
+                      "group":  "Marvel Legacy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Nomak",
+                                             "actor":  "Luke Goss"
+                                         },
+                                         {
+                                             "name":  "Nyssa",
+                                             "actor":  "Leonor Varela"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "legacy-daredevil",
+                      "tmdb":  9480,
+                      "type":  "movie",
+                      "title":  "Daredevil",
+                      "year":  2003,
+                      "group":  "Marvel Legacy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Daredevil (Legacy)",
+                                             "actor":  "Ben Affleck"
+                                         },
+                                         {
+                                             "name":  "Elektra (Legacy)",
+                                             "actor":  "Jennifer Garner"
+                                         },
+                                         {
+                                             "name":  "Kingpin (Legacy)",
+                                             "actor":  "Michael Clarke Duncan"
+                                         },
+                                         {
+                                             "name":  "Bullseye (Legacy)",
+                                             "actor":  "Colin Farrell"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "legacy-punisher",
+                      "tmdb":  7220,
+                      "type":  "movie",
+                      "title":  "The Punisher",
+                      "year":  2004,
+                      "group":  "Marvel Legacy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Punisher (Thomas Jane)",
+                                             "actor":  "Thomas Jane"
+                                         },
+                                         {
+                                             "name":  "Howard Saint",
+                                             "actor":  "John Travolta"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "legacy-blade-trinity",
+                      "tmdb":  36648,
+                      "type":  "movie",
+                      "title":  "Blade: Trinity",
+                      "year":  2004,
+                      "group":  "Marvel Legacy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Hannibal King",
+                                             "actor":  "Ryan Reynolds"
+                                         },
+                                         {
+                                             "name":  "Abigail Whistler",
+                                             "actor":  "Jessica Biel"
+                                         },
+                                         {
+                                             "name":  "Drake",
+                                             "actor":  "Dominic Purcell"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "legacy-elektra",
+                      "tmdb":  9947,
+                      "type":  "movie",
+                      "title":  "Elektra",
+                      "year":  2005,
+                      "group":  "Marvel Legacy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Stick (Legacy)",
+                                             "actor":  "Terence Stamp"
+                                         },
+                                         {
+                                             "name":  "Kirigi",
+                                             "actor":  "Will Yun Lee"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "legacy-ghost-rider",
+                      "tmdb":  1250,
+                      "type":  "movie",
+                      "title":  "Ghost Rider",
+                      "year":  2007,
+                      "group":  "Marvel Legacy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Ghost Rider",
+                                             "actor":  "Nicolas Cage"
+                                         },
+                                         {
+                                             "name":  "Blackheart",
+                                             "actor":  "Wes Bentley"
+                                         },
+                                         {
+                                             "name":  "Roxanne Simpson",
+                                             "actor":  "Eva Mendes"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "legacy-punisher-war-zone",
+                      "tmdb":  13056,
+                      "type":  "movie",
+                      "title":  "Punisher: War Zone",
+                      "year":  2008,
+                      "group":  "Marvel Legacy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Punisher (Ray Stevenson)",
+                                             "actor":  "Ray Stevenson"
+                                         },
+                                         {
+                                             "name":  "Jigsaw",
+                                             "actor":  "Dominic West"
+                                         }
+                                     ]
+                  },
+                  {
+                      "key":  "legacy-ghost-rider-2",
+                      "tmdb":  71676,
+                      "type":  "movie",
+                      "title":  "Ghost Rider: Spirit of Vengeance",
+                      "year":  2011,
+                      "group":  "Marvel Legacy",
+                      "introduces":  [
+                                         {
+                                             "name":  "Moreau",
+                                             "actor":  "Idris Elba"
+                                         },
+                                         {
+                                             "name":  "Roarke",
+                                             "actor":  "Ciaran Hinds"
+                                         }
+                                     ]
+                  },
                   {
                       "key":  "iron-man",
                       "tmdb":  1726,
@@ -1246,6 +1446,188 @@
                                                    "fantastic-four",
                                                    "brand-new-day"
                                                ]
-                                  }
+                                  },
+                   "release-legacy":  {
+                                          "name":  "Release order + Legacy",
+                                          "description":  "Includes the optional Marvel Legacy chapter.",
+                                          "keys":  [
+                                                       "legacy-howard",
+                                                       "legacy-blade",
+                                                       "legacy-blade-2",
+                                                       "legacy-daredevil",
+                                                       "legacy-punisher",
+                                                       "legacy-blade-trinity",
+                                                       "legacy-elektra",
+                                                       "legacy-ghost-rider",
+                                                       "legacy-punisher-war-zone",
+                                                       "legacy-ghost-rider-2",
+                                                       "iron-man",
+                                                       "incredible-hulk",
+                                                       "iron-man-2",
+                                                       "thor",
+                                                       "captain-america-first-avenger",
+                                                       "avengers",
+                                                       "iron-man-3",
+                                                       "thor-dark-world",
+                                                       "winter-soldier",
+                                                       "guardians",
+                                                       "age-of-ultron",
+                                                       "ant-man",
+                                                       "civil-war",
+                                                       "doctor-strange",
+                                                       "guardians-2",
+                                                       "spider-man-homecoming",
+                                                       "thor-ragnarok",
+                                                       "black-panther",
+                                                       "infinity-war",
+                                                       "ant-man-wasp",
+                                                       "captain-marvel",
+                                                       "endgame",
+                                                       "far-from-home",
+                                                       "wandavision",
+                                                       "falcon-winter-soldier",
+                                                       "loki-s1",
+                                                       "black-widow",
+                                                       "what-if-s1",
+                                                       "shang-chi",
+                                                       "eternals",
+                                                       "hawkeye",
+                                                       "no-way-home",
+                                                       "moon-knight",
+                                                       "multiverse-of-madness",
+                                                       "ms-marvel",
+                                                       "love-and-thunder",
+                                                       "werewolf-by-night",
+                                                       "wakanda-forever",
+                                                       "guardians-holiday-special",
+                                                       "quantumania",
+                                                       "guardians-3",
+                                                       "loki-s2",
+                                                       "what-if-s2",
+                                                       "deadpool-wolverine",
+                                                       "agatha",
+                                                       "what-if-s3",
+                                                       "brave-new-world",
+                                                       "daredevil-born-again-s1",
+                                                       "thunderbolts",
+                                                       "fantastic-four",
+                                                       "eyes-of-wakanda",
+                                                       "marvel-zombies",
+                                                       "wonder-man",
+                                                       "daredevil-born-again-s2",
+                                                       "punisher-one-last-kill",
+                                                       "brand-new-day",
+                                                       "visionquest"
+                                                   ]
+                                      },
+                   "chronological-legacy":  {
+                                                "name":  "Chronological + Legacy",
+                                                "description":  "Includes the optional Marvel Legacy chapter.",
+                                                "keys":  [
+                                                             "legacy-howard",
+                                                             "legacy-blade",
+                                                             "legacy-blade-2",
+                                                             "legacy-daredevil",
+                                                             "legacy-punisher",
+                                                             "legacy-blade-trinity",
+                                                             "legacy-elektra",
+                                                             "legacy-ghost-rider",
+                                                             "legacy-punisher-war-zone",
+                                                             "legacy-ghost-rider-2",
+                                                             "eyes-of-wakanda",
+                                                             "captain-america-first-avenger",
+                                                             "captain-marvel",
+                                                             "iron-man",
+                                                             "iron-man-2",
+                                                             "incredible-hulk",
+                                                             "thor",
+                                                             "avengers",
+                                                             "thor-dark-world",
+                                                             "iron-man-3",
+                                                             "winter-soldier",
+                                                             "guardians",
+                                                             "guardians-2",
+                                                             "age-of-ultron",
+                                                             "ant-man",
+                                                             "civil-war",
+                                                             "black-widow",
+                                                             "black-panther",
+                                                             "spider-man-homecoming",
+                                                             "doctor-strange",
+                                                             "thor-ragnarok",
+                                                             "ant-man-wasp",
+                                                             "infinity-war",
+                                                             "endgame",
+                                                             "loki-s1",
+                                                             "what-if-s1",
+                                                             "what-if-s2",
+                                                             "what-if-s3",
+                                                             "marvel-zombies",
+                                                             "wandavision",
+                                                             "falcon-winter-soldier",
+                                                             "shang-chi",
+                                                             "eternals",
+                                                             "far-from-home",
+                                                             "no-way-home",
+                                                             "multiverse-of-madness",
+                                                             "hawkeye",
+                                                             "moon-knight",
+                                                             "wakanda-forever",
+                                                             "ms-marvel",
+                                                             "love-and-thunder",
+                                                             "werewolf-by-night",
+                                                             "guardians-holiday-special",
+                                                             "quantumania",
+                                                             "guardians-3",
+                                                             "loki-s2",
+                                                             "deadpool-wolverine",
+                                                             "agatha",
+                                                             "brave-new-world",
+                                                             "daredevil-born-again-s1",
+                                                             "thunderbolts",
+                                                             "wonder-man",
+                                                             "punisher-one-last-kill",
+                                                             "daredevil-born-again-s2",
+                                                             "brand-new-day",
+                                                             "visionquest",
+                                                             "fantastic-four"
+                                                         ]
+                                            },
+                   "essentials-legacy":  {
+                                             "name":  "Road to Doomsday + Legacy",
+                                             "description":  "Includes the optional Marvel Legacy chapter.",
+                                             "keys":  [
+                                                          "legacy-howard",
+                                                          "legacy-blade",
+                                                          "legacy-blade-2",
+                                                          "legacy-daredevil",
+                                                          "legacy-punisher",
+                                                          "legacy-blade-trinity",
+                                                          "legacy-elektra",
+                                                          "legacy-ghost-rider",
+                                                          "legacy-punisher-war-zone",
+                                                          "legacy-ghost-rider-2",
+                                                          "iron-man",
+                                                          "captain-america-first-avenger",
+                                                          "avengers",
+                                                          "winter-soldier",
+                                                          "guardians",
+                                                          "civil-war",
+                                                          "thor-ragnarok",
+                                                          "black-panther",
+                                                          "infinity-war",
+                                                          "endgame",
+                                                          "loki-s1",
+                                                          "wandavision",
+                                                          "no-way-home",
+                                                          "multiverse-of-madness",
+                                                          "loki-s2",
+                                                          "deadpool-wolverine",
+                                                          "brave-new-world",
+                                                          "thunderbolts",
+                                                          "fantastic-four",
+                                                          "brand-new-day"
+                                                      ]
+                                         }
                }
 }

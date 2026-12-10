@@ -18,21 +18,112 @@ public class PackTests
     }
 
     [Fact]
-    public void McuPackHasTheThreeRoutes()
+    public void McuPackHasStandardAndLegacyRoutes()
     {
         var mcu = Registry.Get("mcu");
         Assert.NotNull(mcu);
-        Assert.Equal(["chronological", "essentials", "release"], mcu.Routes.Keys.Order());
-        Assert.Equal(new DateOnly(2026, 12, 18), mcu.Finale!.ReleaseDate);
+
+        Assert.Equal(
+            ["chronological", "chronological-legacy",
+             "essentials", "essentials-legacy",
+             "release", "release-legacy"],
+            mcu.Routes.Keys.Order());
+
+        Assert.Equal(new DateOnly(2026, 12, 18),
+            mcu.Finale!.ReleaseDate);
     }
 
     [Fact]
-    public void FullRoutesCoverEveryNode()
+    public void StandardFullRoutesCoverEveryNonLegacyNode()
+    {
+        var mcu = Registry.Get("mcu")!;
+
+        var standard = mcu.Nodes
+            .Where(n => n.Group != "Marvel Legacy")
+            .Select(n => n.Key)
+            .Order()
+            .ToList();
+
+        Assert.Equal(57, standard.Count);
+        Assert.Equal(standard, mcu.Routes["release"].Keys.Order());
+        Assert.Equal(standard, mcu.Routes["chronological"].Keys.Order());
+    }
+
+    [Fact]
+    public void ExtendedFullRoutesCoverEveryNode()
     {
         var mcu = Registry.Get("mcu")!;
         var all = mcu.Nodes.Select(n => n.Key).Order().ToList();
-        Assert.Equal(all, mcu.Routes["release"].Keys.Order());
-        Assert.Equal(all, mcu.Routes["chronological"].Keys.Order());
+
+        Assert.Equal(67, all.Count);
+        Assert.Equal(all, mcu.Routes["release-legacy"].Keys.Order());
+        Assert.Equal(all, mcu.Routes["chronological-legacy"].Keys.Order());
+    }
+
+    [Fact]
+    public void LegacyChapterContainsExactlyTenMovies()
+    {
+        var mcu = Registry.Get("mcu")!;
+
+        var legacy = mcu.Nodes
+            .Where(n => n.Group == "Marvel Legacy")
+            .ToList();
+
+        Assert.Equal(10, legacy.Count);
+        Assert.All(legacy, n => Assert.Equal(NodeType.Movie, n.Type));
+
+        Assert.Equal(
+            ["legacy-howard", "legacy-blade", "legacy-blade-2",
+             "legacy-daredevil", "legacy-punisher",
+             "legacy-blade-trinity", "legacy-elektra",
+             "legacy-ghost-rider", "legacy-punisher-war-zone",
+             "legacy-ghost-rider-2"],
+            legacy.Select(n => n.Key));
+
+        var years = legacy.Select(n => n.Year).ToList();
+        Assert.Equal(years.Order(), years);
+    }
+
+    [Theory]
+    [InlineData("release", 57)]
+    [InlineData("chronological", 57)]
+    [InlineData("essentials", 20)]
+    public void LegacyRoutesPreserveOriginalViewingOrder(
+        string routeId, int standardCount)
+    {
+        var mcu = Registry.Get("mcu")!;
+
+        var legacy = mcu.Nodes
+            .Where(n => n.Group == "Marvel Legacy")
+            .Select(n => n.Key)
+            .ToList();
+
+        var standard = mcu.Routes[routeId];
+        var extended = mcu.Routes[$"{routeId}-legacy"];
+
+        Assert.Equal(standardCount, standard.Keys.Count);
+        Assert.Equal(standardCount + 10, extended.Keys.Count);
+
+        Assert.DoesNotContain(standard.Keys, k => legacy.Contains(k));
+        Assert.Equal(legacy, extended.Keys.Take(10));
+        Assert.Equal(standard.Keys, extended.Keys.Skip(10));
+    }
+
+    [Theory]
+    [InlineData("release")]
+    [InlineData("chronological")]
+    [InlineData("essentials")]
+    public void LegacyPlaylistsHaveDistinctNames(string routeId)
+    {
+        var mcu = Registry.Get("mcu")!;
+
+        var standard = Paths.PlaylistService.PlaylistName(
+            mcu, mcu.Routes[routeId]);
+
+        var extended = Paths.PlaylistService.PlaylistName(
+            mcu, mcu.Routes[$"{routeId}-legacy"]);
+
+        Assert.NotEqual(standard, extended);
     }
 
     [Fact]

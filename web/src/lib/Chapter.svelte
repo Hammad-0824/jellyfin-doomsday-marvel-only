@@ -32,7 +32,7 @@
       .toUpperCase();
 </script>
 
-<header class="chapter" class:has-scene={!!scene}>
+<header class="chapter" class:has-scene={!!scene} class:legacy={title === 'Marvel Legacy'}>
   {#if scene?.ItemId}
     <img class="scene" src={backdropUrl(scene.ItemId, 1600)} alt="" loading="lazy" />
   {/if}
@@ -275,5 +275,20 @@
     .hero {
       font-size: 14px;
     }
+  }
+  .chapter.legacy {
+    border-color: rgba(226, 166, 92, 0.4);
+  }
+
+  .chapter.legacy .num {
+    color: #e2a65c;
+  }
+
+  .chapter.legacy .facts span + span::before {
+    background: #e2a65c;
+  }
+
+  .chapter.legacy .met .face {
+    box-shadow: 0 0 0 3px #e2a65c;
   }
 </style>
