@@ -8,6 +8,7 @@
   import PlaylistButton from './lib/PlaylistButton.svelte';
   import Hero from './lib/Hero.svelte';
   import PathCustomizer from './lib/PathCustomizer.svelte';
+  import BackToTop from './lib/BackToTop.svelte';
   import { readExclusions, saveExclusions, readCountdown, saveCountdown } from './lib/preferences';
   import Ticker from './lib/Ticker.svelte';
   import Chapter from './lib/Chapter.svelte';
@@ -629,6 +630,10 @@ async function pickPack(id: string) {
     {/if}
   {/if}
 </div>
+
+{#if phase === 'ready' && path}
+  <BackToTop />
+{/if}
 
 <style>
   .app {
